@@ -12,6 +12,14 @@ double-keyed transcription.
 
 ## How this benchmark differs
 
+- **Diplomatic transcription, with no silent cleanup.** 36 Kurrent and Sütterlin pages were
+  independently double-keyed by hand and 17 were keyed by an external or specialist keyer,
+  all adjudicated against full-resolution scans with no OCR, HTR, or AI. Original spelling,
+  capitalization, dialect, punctuation, and unexpanded abbreviations stay as written; Fraktur
+  print keeps long `ſ` in the diplomatic layer (`cer_dipl`). The primary normalized metric
+  (`cer_norm`) folds `ſ` to `s` symmetrically on gold and output with no spelling modernization
+  and no abbreviation expansion, so models are scored on faithful reading rather than silent
+  cleanup. Fabrication rate (`fab_rate`) and `[unleserlich]` abstention are measured directly.
 - **The ground truth is sealed.** The transcriptions of the 53 pages are not
   published, and no other transcription of these pages is known to be online.
   No model can have them in its training data. Common Kurrent test sets, such as
@@ -24,6 +32,10 @@ double-keyed transcription.
   of minutes.
 - **The size is standard.** The 53 pages hold about 1,700 lines and 13,000
   words. The READ 2016 test set has 50 pages and 1,140 lines.
+
+**Hugging Face collection:** [German handwriting: Kurrent and Sütterlin](https://huggingface.co/collections/13fragments/german-handwriting-kurrent-and-sutterlin-6afdcf54bc1c33e08c19ac1b)
+ties together this benchmark, the open 1B model, its offline GGUF files, the browser demo Space,
+and the 26,325-page [Bavarian medical survey](https://huggingface.co/datasets/13fragments/bavarian-physikatsberichte) corpus.
 
 **Release: Kurrent Pages Benchmark v1.0** = ground truth v1.0 + harness tag `v1.0.0` +
 `BENCHMARK_PROTOCOL.md` with §10 up to the tag date.

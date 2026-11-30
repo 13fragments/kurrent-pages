@@ -50,6 +50,8 @@ outputs for scoring.
   [13fragments/kurrent-pages](https://github.com/13fragments/kurrent-pages)
 - Leaderboard as a web page:
   [13fragments/kurrent-pages-leaderboard](https://huggingface.co/spaces/13fragments/kurrent-pages-leaderboard)
+- Collection (benchmark, open 1B model, offline GGUF, demo Space, worked archive corpus):
+  [German handwriting: Kurrent and Sütterlin](https://huggingface.co/collections/13fragments/german-handwriting-kurrent-and-sutterlin-6afdcf54bc1c33e08c19ac1b)
 - How to submit: [`SUBMITTING.md`](https://github.com/13fragments/kurrent-pages/blob/main/SUBMITTING.md).
   Send the outputs to `kurrent-pages@13fragments.com`.
 - Ground truth and entity annotations are **not** published. Scoring happens
@@ -57,6 +59,11 @@ outputs for scoring.
 
 ## How this benchmark differs
 
+- **Diplomatic transcription, with no silent cleanup.** 36 Kurrent and Sütterlin pages were
+  double-keyed by hand and 17 keyed by an external or specialist keyer against full-resolution
+  scans, with no OCR, HTR, or AI. Original spelling, capitalization, dialect, and unexpanded
+  abbreviations stay as written; Fraktur print preserves long `ſ` (`cer_dipl`), and `cer_norm`
+  folds `ſ` to `s` symmetrically with no modernization, alongside `fab_rate` and `[unleserlich]` checks.
 - **The ground truth is sealed.** The transcriptions of the 53 pages are not
   published, and no other transcription of these pages is known to be online.
   No model can have them in its training data. Common Kurrent test sets, such as
