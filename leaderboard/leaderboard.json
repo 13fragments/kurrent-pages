@@ -1,6 +1,6 @@
 {
   "benchmark": "Kurrent Pages Benchmark v1.0",
-  "harness_tag": "v1.0.0-rc1 (rows added in v1.0.4: v1.0.4; in v1.0.5 and v1.0.6: v1.0.5; in v1.0.7: v1.0.7)",
+  "harness_tag": "v1.0.8 (every row rescored from its stored outputs on 2026-12-01; each engine ran with the harness tag of the release that added it)",
   "metric_note": "cer_norm: normalized character error rate (protocol §4, §5); lower is better.",
   "rows": [
     {
@@ -8,7 +8,7 @@
       "category": "open VLM, fine-tuned on Kurrent; run by the maintainer at the author's request",
       "access": "open weights",
       "run_id": "20261119-121555_hgh_fp_v16_sealed",
-      "harness_commit": "a142ddfef0cc3982957b6264d2351119aece2e46",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.07511737089201878,
@@ -90,7 +90,7 @@
           "wer_norm_median": 0.25510204081632654,
           "nls_norm_median": 0.9320557491289199,
           "ro_cost_median": 0.0006971449734758106,
-          "entity_recall_median": 0.875,
+          "entity_recall_median": 0.9375,
           "entity_pages": 5,
           "seg_fail_rate": 0.0
         },
@@ -150,7 +150,7 @@
           "wer_norm_median": 0.5842315579157684,
           "nls_norm_median": 0.7966339530216182,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.3696581196581197,
+          "entity_recall_median": 0.42521367521367526,
           "entity_pages": 12,
           "seg_fail_rate": 0.0
         }
@@ -171,7 +171,7 @@
       "category": "open VLM, fine-tuned on Kurrent",
       "access": "open weights",
       "run_id": "20261117-114437_merge_gold_sealed",
-      "harness_commit": "822aa0a08e1dabc0173b47a712e01c268ce5af0c",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.08990719257540604,
@@ -313,7 +313,7 @@
           "wer_norm_median": 0.5479213768687453,
           "nls_norm_median": 0.7878425152654227,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.29273504273504275,
+          "entity_recall_median": 0.3611111111111111,
           "entity_pages": 12,
           "seg_fail_rate": 0.0
         }
@@ -334,7 +334,7 @@
       "category": "commercial reference, run 2026-09-24",
       "access": "commercial service",
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "cb479c34846600d781a12b345b641ea2c0b60fba",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.13132400430570507,
@@ -343,7 +343,7 @@
         "wer_norm_median": 0.32608695652173914,
         "nls_norm_median": 0.8716744913928013,
         "ro_cost_median": 0.0,
-        "entity_recall_median": 0.85,
+        "entity_recall_median": 0.8571428571428571,
         "entity_pages": 53,
         "seg_fail_rate": 0.018867924528301886
       },
@@ -355,7 +355,7 @@
         "wer_norm_median": 0.32608695652173914,
         "nls_norm_median": 0.8716744913928013,
         "ro_cost_median": 0.0,
-        "entity_recall_median": 0.825,
+        "entity_recall_median": 0.8535714285714285,
         "entity_pages": 33,
         "seg_fail_rate": 0.0
       },
@@ -380,7 +380,7 @@
           "wer_norm_median": 0.21192411924119242,
           "nls_norm_median": 0.9214458464384045,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.6944444444444444,
+          "entity_recall_median": 0.7361111111111112,
           "entity_pages": 2,
           "seg_fail_rate": 0.0
         },
@@ -416,7 +416,7 @@
           "wer_norm_median": 0.3333333333333333,
           "nls_norm_median": 0.871923937360179,
           "ro_cost_median": 0.01610845295055824,
-          "entity_recall_median": 0.875,
+          "entity_recall_median": 0.9375,
           "entity_pages": 5,
           "seg_fail_rate": 0.2
         },
@@ -476,7 +476,7 @@
           "wer_norm_median": 0.4911320563494477,
           "nls_norm_median": 0.8335933115668799,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.7583333333333333,
+          "entity_recall_median": 0.8138888888888889,
           "entity_pages": 12,
           "seg_fail_rate": 0.0
         }
@@ -497,7 +497,7 @@
       "category": "commercial reference, run 2026-09-24",
       "access": "commercial service",
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "cb479c34846600d781a12b345b641ea2c0b60fba",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.1690427698574338,
@@ -543,7 +543,7 @@
           "wer_norm_median": 0.38277197057684864,
           "nls_norm_median": 0.8157839260233078,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.5277777777777778,
+          "entity_recall_median": 0.5555555555555556,
           "entity_pages": 2,
           "seg_fail_rate": 0.0
         },
@@ -579,7 +579,7 @@
           "wer_norm_median": 0.38666666666666666,
           "nls_norm_median": 0.8613861386138614,
           "ro_cost_median": 0.006384142173615881,
-          "entity_recall_median": 0.875,
+          "entity_recall_median": 0.9375,
           "entity_pages": 5,
           "seg_fail_rate": 0.2
         },
@@ -639,7 +639,7 @@
           "wer_norm_median": 0.5254441988045525,
           "nls_norm_median": 0.7894071738681001,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.3205128205128205,
+          "entity_recall_median": 0.37606837606837606,
           "entity_pages": 12,
           "seg_fail_rate": 0.0
         }
@@ -660,7 +660,7 @@
       "category": "open VLM, zero-shot",
       "access": "open weights",
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "cb479c34846600d781a12b345b641ea2c0b60fba",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.25826131164209454,
@@ -669,7 +669,7 @@
         "wer_norm_median": 0.56,
         "nls_norm_median": 0.7421981004070557,
         "ro_cost_median": 0.0,
-        "entity_recall_median": 0.5882352941176471,
+        "entity_recall_median": 0.6111111111111112,
         "entity_pages": 53,
         "seg_fail_rate": 0.03773584905660377
       },
@@ -681,7 +681,7 @@
         "wer_norm_median": 0.6230366492146597,
         "nls_norm_median": 0.7417386883579055,
         "ro_cost_median": 0.0,
-        "entity_recall_median": 0.5084033613445378,
+        "entity_recall_median": 0.5378151260504201,
         "entity_pages": 33,
         "seg_fail_rate": 0.0
       },
@@ -802,7 +802,7 @@
           "wer_norm_median": 0.6604430379746835,
           "nls_norm_median": 0.6460272926327887,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.09401709401709402,
+          "entity_recall_median": 0.12179487179487179,
           "entity_pages": 12,
           "seg_fail_rate": 0.0
         }
@@ -823,7 +823,7 @@
       "category": "open VLM, zero-shot; run by the maintainer",
       "access": "open weights",
       "run_id": "20261126-081705_batch3_a2_sealed",
-      "harness_commit": "b40c5733bb964ea9f8b2a45fe92c76df70673e25",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.2901591895803184,
@@ -893,7 +893,7 @@
           "wer_norm_median": 0.7391304347826086,
           "nls_norm_median": 0.6036866359447004,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.3333333333333333,
+          "entity_recall_median": 0.42857142857142855,
           "entity_pages": 3,
           "seg_fail_rate": 0.0
         },
@@ -905,7 +905,7 @@
           "wer_norm_median": 0.6224489795918368,
           "nls_norm_median": 0.7123655913978495,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.75,
+          "entity_recall_median": 0.8125,
           "entity_pages": 5,
           "seg_fail_rate": 0.0
         },
@@ -953,7 +953,7 @@
           "wer_norm_median": 0.49077868852459017,
           "nls_norm_median": 0.7203418359425446,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.3,
+          "entity_recall_median": 0.4,
           "entity_pages": 6,
           "seg_fail_rate": 0.0
         },
@@ -986,7 +986,7 @@
       "category": "open CRNN pipeline; run by the maintainer",
       "access": "open source",
       "run_id": "20261119-054405_batch1_lines_sealed",
-      "harness_commit": "77c3f787ea73c5fe6e06f5e284541ce1f92d85b4",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.2917933130699088,
@@ -1007,7 +1007,7 @@
         "wer_norm_median": 0.6666666666666666,
         "nls_norm_median": 0.6908998474834773,
         "ro_cost_median": 0.0,
-        "entity_recall_median": 0.26666666666666666,
+        "entity_recall_median": 0.28205128205128205,
         "entity_pages": 33,
         "seg_fail_rate": 0.0
       },
@@ -1032,7 +1032,7 @@
           "wer_norm_median": 0.8901277584204413,
           "nls_norm_median": 0.613390955037909,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.08333333333333333,
+          "entity_recall_median": 0.1111111111111111,
           "entity_pages": 2,
           "seg_fail_rate": 0.0
         },
@@ -1128,7 +1128,7 @@
           "wer_norm_median": 0.7692111635019753,
           "nls_norm_median": 0.6620292609838274,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.1047008547008547,
+          "entity_recall_median": 0.14316239316239315,
           "entity_pages": 12,
           "seg_fail_rate": 0.0
         }
@@ -1149,7 +1149,7 @@
       "category": "open VLM, zero-shot; run by the maintainer",
       "access": "open weights",
       "run_id": "20261126-100222_batch3_a3_sealed",
-      "harness_commit": "b40c5733bb964ea9f8b2a45fe92c76df70673e25",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.34570135746606334,
@@ -1279,7 +1279,7 @@
           "wer_norm_median": 0.5177595628415301,
           "nls_norm_median": 0.6413679745656851,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.2,
+          "entity_recall_median": 0.30000000000000004,
           "entity_pages": 6,
           "seg_fail_rate": 0.16666666666666666
         },
@@ -1291,7 +1291,7 @@
           "wer_norm_median": 0.7811348563006633,
           "nls_norm_median": 0.5528715960795634,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.038461538461538464,
+          "entity_recall_median": 0.07692307692307693,
           "entity_pages": 12,
           "seg_fail_rate": 0.08333333333333333
         }
@@ -1312,7 +1312,7 @@
       "category": "open VLM, zero-shot; run by the maintainer",
       "access": "open weights",
       "run_id": "20261119-073625_batch1_vlm_sealed",
-      "harness_commit": "77c3f787ea73c5fe6e06f5e284541ce1f92d85b4",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.35888252148997135,
@@ -1475,7 +1475,7 @@
       "category": "open VLM, zero-shot; run by the maintainer",
       "access": "open weights",
       "run_id": "20261119-073625_batch1_vlm_sealed",
-      "harness_commit": "77c3f787ea73c5fe6e06f5e284541ce1f92d85b4",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.37470997679814383,
@@ -1521,7 +1521,7 @@
           "wer_norm_median": 0.2597754548974061,
           "nls_norm_median": 0.863384687203271,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.375,
+          "entity_recall_median": 0.4027777777777778,
           "entity_pages": 2,
           "seg_fail_rate": 0.0
         },
@@ -1638,7 +1638,7 @@
       "category": "open VLM, zero-shot",
       "access": "open weights",
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "cb479c34846600d781a12b345b641ea2c0b60fba",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.4398699891657638,
@@ -1768,7 +1768,7 @@
           "wer_norm_median": 0.7450756131655865,
           "nls_norm_median": 0.5035952021189085,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.35,
+          "entity_recall_median": 0.375,
           "entity_pages": 6,
           "seg_fail_rate": 0.0
         },
@@ -1780,7 +1780,7 @@
           "wer_norm_median": 0.8620901639344263,
           "nls_norm_median": 0.4930540640437147,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.038461538461538464,
+          "entity_recall_median": 0.07692307692307693,
           "entity_pages": 12,
           "seg_fail_rate": 0.0
         }
@@ -1801,7 +1801,7 @@
       "category": "open VLM, zero-shot",
       "access": "open weights",
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "cb479c34846600d781a12b345b641ea2c0b60fba",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.460841768779968,
@@ -1964,7 +1964,7 @@
       "category": "open VLM, zero-shot",
       "access": "open weights",
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "cb479c34846600d781a12b345b641ea2c0b60fba",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.4646171693735499,
@@ -2094,7 +2094,7 @@
           "wer_norm_median": 0.8420349251603706,
           "nls_norm_median": 0.47201509851344414,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.25,
+          "entity_recall_median": 0.3333333333333333,
           "entity_pages": 6,
           "seg_fail_rate": 0.16666666666666666
         },
@@ -2127,7 +2127,7 @@
       "category": "open OCR model, zero-shot; run by the maintainer",
       "access": "open weights",
       "run_id": "20261125-202609_batch3_b2_sealed",
-      "harness_commit": "b40c5733bb964ea9f8b2a45fe92c76df70673e25",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.538163001293661,
@@ -2173,7 +2173,7 @@
           "wer_norm_median": 0.5860627177700348,
           "nls_norm_median": 0.7371125878730441,
           "ro_cost_median": 0.0034113628671943175,
-          "entity_recall_median": 0.41666666666666663,
+          "entity_recall_median": 0.4444444444444444,
           "entity_pages": 2,
           "seg_fail_rate": 0.0
         },
@@ -2290,7 +2290,7 @@
       "category": "open VLM, zero-shot",
       "access": "open weights",
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "cb479c34846600d781a12b345b641ea2c0b60fba",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.5395256916996047,
@@ -2336,7 +2336,7 @@
           "wer_norm_median": 0.5252806813782424,
           "nls_norm_median": 0.7288799812549164,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.3194444444444444,
+          "entity_recall_median": 0.3472222222222222,
           "entity_pages": 2,
           "seg_fail_rate": 0.0
         },
@@ -2453,7 +2453,7 @@
       "category": "open VLM, zero-shot",
       "access": "open weights",
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "cb479c34846600d781a12b345b641ea2c0b60fba",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.5810526315789474,
@@ -2499,7 +2499,7 @@
           "wer_norm_median": 0.4712349980642664,
           "nls_norm_median": 0.7523171173376998,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.4305555555555556,
+          "entity_recall_median": 0.45833333333333337,
           "entity_pages": 2,
           "seg_fail_rate": 0.0
         },
@@ -2616,7 +2616,7 @@
       "category": "open CRNN pipeline",
       "access": "open source",
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "cb479c34846600d781a12b345b641ea2c0b60fba",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.7141223556317896,
@@ -2779,7 +2779,7 @@
       "category": "open OCR model, zero-shot; run by the maintainer",
       "access": "open weights",
       "run_id": "20261125-202609_batch3_b2_sealed",
-      "harness_commit": "b40c5733bb964ea9f8b2a45fe92c76df70673e25",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.7478510028653295,
@@ -2942,7 +2942,7 @@
       "category": "open OCR model, zero-shot; run by the maintainer",
       "access": "open weights",
       "run_id": "20261125-175130_batch3_b1_sealed",
-      "harness_commit": "b40c5733bb964ea9f8b2a45fe92c76df70673e25",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.8023715415019763,
@@ -3105,7 +3105,7 @@
       "category": "open CRNN pipeline",
       "access": "open source",
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "cb479c34846600d781a12b345b641ea2c0b60fba",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.8403954802259888,
@@ -3268,7 +3268,7 @@
       "category": "open OCR model, zero-shot; run by the maintainer",
       "access": "open weights",
       "run_id": "20261125-175130_batch3_b1_sealed",
-      "harness_commit": "b40c5733bb964ea9f8b2a45fe92c76df70673e25",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.8682411435674332,
@@ -3431,7 +3431,7 @@
       "category": "open CRNN pipeline",
       "access": "open source",
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "cb479c34846600d781a12b345b641ea2c0b60fba",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.9066125290023201,
@@ -3597,7 +3597,7 @@
       "category": "frontier VLM reference, run 2026-10-31",
       "access": "commercial service",
       "run_id": "20261031-155542_fable51_max_sealed",
-      "harness_commit": "cb479c34846600d781a12b345b641ea2c0b60fba",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.054989816700611,
@@ -3606,7 +3606,7 @@
         "wer_norm_median": 0.15492957746478872,
         "nls_norm_median": 0.945010183299389,
         "ro_cost_median": 0.0,
-        "entity_recall_median": 0.9444444444444444,
+        "entity_recall_median": 1.0,
         "entity_pages": 53,
         "seg_fail_rate": 0.0
       },
@@ -3618,7 +3618,7 @@
         "wer_norm_median": 0.1984732824427481,
         "nls_norm_median": 0.9422310756972112,
         "ro_cost_median": 0.0,
-        "entity_recall_median": 0.9393382352941176,
+        "entity_recall_median": 0.9508928571428572,
         "entity_pages": 33,
         "seg_fail_rate": 0.0
       },
@@ -3727,7 +3727,7 @@
           "wer_norm_median": 0.19645402708481824,
           "nls_norm_median": 0.8777174286291739,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.8166666666666667,
+          "entity_recall_median": 0.9166666666666667,
           "entity_pages": 6,
           "seg_fail_rate": 0.0
         },
@@ -3739,7 +3739,7 @@
           "wer_norm_median": 0.42400589937035565,
           "nls_norm_median": 0.8608120641966311,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.7043650793650793,
+          "entity_recall_median": 0.7321428571428572,
           "entity_pages": 12,
           "seg_fail_rate": 0.0
         }
@@ -3760,7 +3760,7 @@
       "category": "frontier VLM reference, run 2026-11-06",
       "access": "commercial service",
       "run_id": "20261106-210056_gpt6_astra_max_sealed",
-      "harness_commit": "cb479c34846600d781a12b345b641ea2c0b60fba",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.07020057306590258,
@@ -3926,7 +3926,7 @@
       "category": "open VLM, fine-tuned on Kurrent; published by the benchmark maintainer",
       "access": "open weights",
       "run_id": "20261117-114437_merge_gold_sealed",
-      "harness_commit": "822aa0a08e1dabc0173b47a712e01c268ce5af0c",
+      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.07128169979437972,
@@ -4056,7 +4056,7 @@
           "wer_norm_median": 0.2813897168405365,
           "nls_norm_median": 0.8286225669326572,
           "ro_cost_median": 0.0001693958215697386,
-          "entity_recall_median": 0.75,
+          "entity_recall_median": 0.7916666666666667,
           "entity_pages": 6,
           "seg_fail_rate": 0.0
         },
@@ -4068,7 +4068,7 @@
           "wer_norm_median": 0.492948472877108,
           "nls_norm_median": 0.8324882589152738,
           "ro_cost_median": 0.0,
-          "entity_recall_median": 0.3333333333333333,
+          "entity_recall_median": 0.5,
           "entity_pages": 12,
           "seg_fail_rate": 0.0
         }

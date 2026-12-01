@@ -211,7 +211,7 @@ def write_and_plot_recall_cer(rows_all: list[dict]) -> None:
     recall_offsets: dict[str, tuple[int, int, str]] = {
         "LightOnOCR-HGH (img step)": (-10, 18, "start"),
         "LightOnOCR-HGH (uncropped)": (-4, 34, "start"),
-        "German Genius": (12, -8, "start"),
+        "German Genius": (0, -10, "middle"),
         "Text Titan II": (12, 8, "start"),
         "CHURRO 3B": (-10, 4, "end"),
         "Gemma 4 31B": (-10, -4, "end"),
@@ -232,7 +232,7 @@ def write_and_plot_recall_cer(rows_all: list[dict]) -> None:
         "DeepSeek-OCR": (0, 28, "end"),
         "Calamari 2.3.1 (7.7M)": (-4, -30, "end"),
         "Claude Fable 5.1 ‡": (12, -4, "start"),
-        "GPT-6-Astra ‡": (12, 8, "start"),
+        "GPT-6-Astra ‡": (12, 2, "start"),
     }
 
     w, h = 920, 500

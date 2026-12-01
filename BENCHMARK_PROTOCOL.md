@@ -253,7 +253,11 @@ Per page, then aggregated per stratum (median and mean) and overall. All code in
 5. **Entity recall / precision (headline):** gold entities (person, place, date)
    matched against hypothesis text: an entity counts as recalled if its normalized
    form (or any recorded variant) appears in normalized hypothesis within
-   Levenshtein distance ≤ 1 per token (dates: exact after digit normalization).
+   Levenshtein distance ≤ 1 per token (dates: exact on a canonical key — full
+   day/month/year triple with Arabic or Roman month, adjacent day and month word
+   or month word and 4-digit year, or normalized digits when no month token is
+   present; §10 2026-10-17 and 2026-11-28). Punctuation and hyphen or dash strokes at
+   the edge of a person or place token do not count (§10 2026-12-01).
    Precision counterpart: capitalized-token n-grams in fabricated spans that look
    like person/place names, manually adjudicated for the report (count published
    with the adjudication list).
@@ -1741,6 +1745,69 @@ lucky subset while most pages collapsed.
   repository. The SHA-256 of `gold/v1_entities.sha256` itself is the entity set hash recorded on 2026-10-18
   (`0b76da03…`). From this date on, anyone can check that a later ground-truth release or audit uses the same
   files. The ground truth stays sealed. No page, ground truth, metric definition, or score changed.
+* **2026-11-28 — Partial date keys without a year or day (accepted 2026-12-01, see §10 2026-12-01; §5.5, §11).**
+  Draft amendment on local branch `partial-date-keys`; not ratified or merged. Found on development pages only
+  (`entity-dev-v2`, search half, 351 pages; no confirm-half or gold files were opened). In `harness/entities.py`,
+  `_date_key()` returned `None` whenever a date string contained a recognized month token without a full
+  day/month/year triple, so date labels without a year (such as `"31. Juli"` or `"26. Januar"`) or without a day
+  (such as `"Januar 1887"`) could never be recalled, even when scoring the reference text against itself.
+  Under this rule, `("full", ...)` and `("digits", ...)` stay unchanged and the full-date triple is checked first.
+  When no full-date triple matches and the span holds exactly two date tokens with no intervening or extra words,
+  `_date_key()` emits `("day_month", mm, dd)` for an Arabic day `1`–`31` (1–2 digits, including attached German
+  ordinal suffixes `te`, `ten`, `ter`, `tes`, `tem`, `ste`, `sten`, `ster`, `stes`, `stem` with or without a dot)
+  followed by a month word from `_MONTHS` (including `_HISTORICAL_MONTHS`), or `("month_year", yyyy, mm)` for a
+  month word followed by a 4-digit year (`1000`–`9999`). Both partial keys reject Roman-numeral months (single
+  letters such as `v.` and `x` cause false hits in German text), and `month_year` rejects 2-digit years (they
+  collide with month-first day dates such as `"Nov. 12."` and prose counts). Month-only labels stay unreachable,
+  and numeric `dd.mm.` without a year stays on the exact-digit fallback. A partial label matches a full-date
+  hypothesis via contiguous sub-spans in `_form_recalled()`; a full-date label does not match a partial
+  hypothesis. The rule applies identically to gold and to every engine. On the dev search half (351 annotated
+  pages, reference scored against reference), reachable date labels increase from 114/217 to 179/217 (+65: all 63
+  day+month-word labels and both 2 month-word+year labels; persons stay 893/906 and places 686/689, with 0 key
+  changes across all 116 previously non-`None` date forms and 0 recall regressions); 38 Wikisource date labels
+  remain unreachable (18 Roman-numeral dates, 10 ranges, 4 inverted month+day forms, 3 prose dates, 1 Latin
+  calendar formula, 1 qualified month+year, and 1 compound noun). Affected gold date labels have **not** been
+  counted; the owner must count them before accepting this change. Published scores and the leaderboard were
+  computed under the old rule, so rescoring existing runs or bumping the benchmark version (§11: scores are
+  comparable only within a version) is an owner decision. No page IDs, images, GT, or thresholds changed.
+* **2026-12-01 — Edge punctuation in person and place matching; entity rescore with the partial date keys;
+  release v1.0.8 (§5.5, §10 2026-11-28, §11).** Owner decisions in session (2026-12-01): accept, and release
+  together with the 2026-11-28 partial date keys as one entity rescore; then "rescore everything and release 1.0.8".
+  - **Problem.** Found on development pages (entity dev v2, search half, 351 pages). In `harness/entities.py`,
+    person and place tokens kept attached punctuation, so a comma or period after a name used the one-edit budget
+    of §5.5 (`Müler,` against `Müller`: distance 2, missed). The reference text scored against itself missed 5 of
+    its own development entities.
+  - **Rule.** Before a person or place comparison, the harness strips the characters of `_EDGE_PUNCTUATION` and
+    the strokes `-`, `=`, `⸗`, `–`, `—` from both edges of every entity token and every hypothesis token, and drops
+    tokens left empty. Punctuation inside a token stays. The rule applies identically to gold and to every engine;
+    dates keep their own path. The closing quotes `”` and `’` are not in the set (release review, 2026-12-01). They
+    occur at a word edge 8 times in the stored outputs of the 25 leaderboard rows, and a diagnostic scoring with
+    them added changed no v1.0.8 aggregate; a later version can add them.
+  - **Why the strokes.** One gold person label is keyed with a line-end filler stroke after a period. In running
+    text, §4 step 2 drops that stroke, so without the strokes in the set the label no longer matched its own
+    reference text. With them, all 373 gold labels (212 persons, 107 places, 54 dates) match their own reference
+    text, as before.
+  - **Development pages.** Search half, 1,595 person and place labels, pooled: 62 to 73 more matches per engine
+    over three engines and 0 losses (Kurrent Transcriber 1B 0.816 → 0.855, LightOnOCR-HGH 0.757 → 0.803). The
+    gains are one-letter misreads followed by punctuation and initials written with a period.
+  - **Partial date keys on gold.** All 54 gold date labels are full dates (the ingest rejected partial dates), so
+    the 2026-11-28 rule changes no gold label.
+  - **Gold rescore.** The stored outputs of each of the 25 leaderboard rows were copied to
+    `evals/release_v1/rescore_v108/` and scored with `harness report --aggregates-only` from a clean worktree of
+    `8164af9`, as `docs/release/RESCORE_V1.md` describes. No engine ran again and no maintainer model made a gold
+    request, so the gold-use rule of the 2026-11-26 entry is not touched. A second scoring from a scratch copy of
+    the same tree gave the same aggregates. Every OCR metric, kill check, fabrication proxy, and gap equals the
+    published aggregates; only entity recall changes.
+  - **Changed values.** The overall entity recall median changes for three rows: Transkribus German Genius 0.850 →
+    0.857, CHURRO 3B 0.588 → 0.611, and Claude Fable 5.1 0.944 → 1.000. The value for Claude Fable 5.1 is a median
+    over pages: it finds every label on 23 of the 45 pages with at least one gold label, and 294 of the 373 labels
+    pooled. The hard-strata median changes for four rows: German Genius 0.825 → 0.854, CHURRO 3B 0.508 → 0.538,
+    kraken-german-xix-v1 0.267 → 0.282, and Claude Fable 5.1 0.939 → 0.951. 16 of the 25 rows change in at least
+    one stratum or summary median. The CER order does not change.
+  - **Pareto chart.** German Genius now has the entity recall of Text Titan II (0.857) at a lower median CER, so
+    Text Titan II leaves the ranked Pareto frontier of entity recall against CER.
+  - **Version.** The benchmark version stays v1.0. OCR scores compare across v1.0.0 to v1.0.8; entity recall
+    compares only from v1.0.8 on.
 
 ## 11. Release, versioning, and distribution (added 2026-07-09)
 

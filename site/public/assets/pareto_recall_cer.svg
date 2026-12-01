@@ -30,17 +30,17 @@
 <text x="870.3" y="432.0" font-size="11" fill="#5b635c" text-anchor="middle">1.0</text>
 <text x="485.0" y="454.0" font-size="12" fill="#5b635c" text-anchor="middle">Median normalized CER (lower is better)</text>
 <text x="24" y="250.0" font-size="12" fill="#5b635c" transform="rotate(-90 24 250.0)" text-anchor="middle">Median entity recall (higher is better)</text>
-<polyline fill="none" stroke="#25604c" stroke-width="2.2" stroke-dasharray="5,4" points="143.1,142.5 187.3,137.6 216.9,135.5"/>
+<polyline fill="none" stroke="#25604c" stroke-width="2.2" stroke-dasharray="5,4" points="143.1,142.5 187.3,135.5"/>
 <circle cx="143.1" cy="142.5" r="6" fill="#25604c" stroke="#fdfdfb" stroke-width="1.8"/>
 <text x="133.1" y="160.5" font-size="10.5" font-weight="700" fill="#25604c" text-anchor="start">LightOnOCR-HGH (img step)</text>
 <circle cx="154.7" cy="142.5" r="4.5" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.6"/>
 <text x="150.7" y="176.5" font-size="10.5" font-weight="400" fill="#5b635c" text-anchor="start">LightOnOCR-HGH (uncropped)</text>
-<rect x="182.3" y="132.6" width="10" height="10" rx="1.5" fill="#25604c" stroke="#fdfdfb" stroke-width="1.5"/>
-<text x="199.3" y="129.6" font-size="10.5" font-weight="700" fill="#25604c" text-anchor="start">German Genius</text>
-<rect x="211.9" y="130.5" width="10" height="10" rx="1.5" fill="#25604c" stroke="#fdfdfb" stroke-width="1.5"/>
-<text x="228.9" y="143.5" font-size="10.5" font-weight="700" fill="#25604c" text-anchor="start">Text Titan II</text>
-<circle cx="287.1" cy="214.0" r="4.5" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.6"/>
-<text x="277.1" y="218.0" font-size="10.5" font-weight="400" fill="#5b635c" text-anchor="end">CHURRO 3B</text>
+<rect x="182.3" y="130.5" width="10" height="10" rx="1.5" fill="#25604c" stroke="#fdfdfb" stroke-width="1.5"/>
+<text x="187.3" y="125.5" font-size="10.5" font-weight="700" fill="#25604c" text-anchor="middle">German Genius</text>
+<rect x="211.9" y="130.5" width="10" height="10" rx="1.5" fill="#7c847d" stroke="#fdfdfb" stroke-width="1.5"/>
+<text x="228.9" y="143.5" font-size="10.5" font-weight="500" fill="#141815" text-anchor="start">Text Titan II</text>
+<circle cx="287.1" cy="207.4" r="4.5" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.6"/>
+<text x="277.1" y="211.4" font-size="10.5" font-weight="400" fill="#5b635c" text-anchor="end">CHURRO 3B</text>
 <circle cx="312.1" cy="191.1" r="4.5" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.6"/>
 <text x="302.1" y="187.1" font-size="10.5" font-weight="400" fill="#5b635c" text-anchor="end">Gemma 4 31B</text>
 <circle cx="313.4" cy="269.0" r="4.5" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.6"/>
@@ -72,10 +72,10 @@
 <circle cx="766.7" cy="385.7" r="4.5" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.6"/>
 <circle cx="796.8" cy="385.7" r="4.5" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.6"/>
 <text x="792.8" y="355.7" font-size="10.5" font-weight="400" fill="#5b635c" text-anchor="end">Calamari 2.3.1 (7.7M)</text>
-<polygon points="127.2,104.1 133.2,110.1 127.2,116.1 121.2,110.1" fill="#f6f1da" stroke="#7a5300" stroke-width="1.8"/>
-<text x="139.2" y="106.1" font-size="10.5" font-weight="600" fill="#7a5300" text-anchor="start">Claude Fable 5.1 ‡</text>
+<polygon points="127.2,87.8 133.2,93.8 127.2,99.8 121.2,93.8" fill="#f6f1da" stroke="#7a5300" stroke-width="1.8"/>
+<text x="139.2" y="89.8" font-size="10.5" font-weight="600" fill="#7a5300" text-anchor="start">Claude Fable 5.1 ‡</text>
 <polygon points="139.2,107.3 145.2,113.3 139.2,119.3 133.2,113.3" fill="#f6f1da" stroke="#7a5300" stroke-width="1.8"/>
-<text x="151.2" y="121.3" font-size="10.5" font-weight="600" fill="#7a5300" text-anchor="start">GPT-6-Astra ‡</text>
+<text x="151.2" y="115.3" font-size="10.5" font-weight="600" fill="#7a5300" text-anchor="start">GPT-6-Astra ‡</text>
 <circle cx="36" cy="472" r="5" fill="#25604c"/>
 <text x="48" y="476" font-size="11" fill="#141815">Ranked frontier: open weights (●) &amp; commercial (■)</text>
 <polygon points="365,466 371,472 365,478 359,472" fill="#f6f1da" stroke="#7a5300" stroke-width="1.6"/>

@@ -1,6 +1,6 @@
 # Leaderboard: Kurrent Pages Benchmark v1.0
 
-Held-out set of 53 scored pages, ground truth v1.0, scored with harness v1.0.0-rc1 (rows added in v1.0.4: v1.0.4; in v1.0.5 and v1.0.6: v1.0.5; in v1.0.7: v1.0.7). Aggregates only: no page scores and no outputs are published. `cer_norm` is the normalized character error rate (protocol §4, §5); lower is better. Entity recall is the share of gold persons, places, and dates found in the output (§5.5). Seg-fail is the share of pages with `cer_norm` above 0.75 or an empty output (§5.4). Licence: CC BY 4.0.
+Held-out set of 53 scored pages, ground truth v1.0, scored with harness v1.0.8 (every row rescored from its stored outputs on 2026-12-01; each engine ran with the harness tag of the release that added it). Aggregates only: no page scores and no outputs are published. `cer_norm` is the normalized character error rate (protocol §4, §5); lower is better. Entity recall is the share of gold persons, places, and dates found in the output (§5.5). Seg-fail is the share of pages with `cer_norm` above 0.75 or an empty output (§5.4). Licence: CC BY 4.0.
 
 ## Overall and hard strata
 
@@ -8,11 +8,11 @@ Held-out set of 53 scored pages, ground truth v1.0, scored with harness v1.0.0-r
 |---|---|---|---|---|---|---|---|---|---|
 | LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), with the image step of Kurrent Transcriber 1B | open VLM, fine-tuned on Kurrent; run by the maintainer at the author's request | 53 | **0.075** | 0.135 | 0.833 | 0% | 0.085 | 0.750 | 2 |
 | LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), uncropped scans, maintainer settings | open VLM, fine-tuned on Kurrent | 53 | **0.090** | 0.134 | 0.833 | 0% | 0.098 | 0.750 | 2 |
-| Transkribus German Genius (Super Model, model ID 265149) | commercial reference, run 2026-09-24 | 53 | **0.131** | 0.186 | 0.850 | 2% | 0.128 | 0.825 | 2 |
+| Transkribus German Genius (Super Model, model ID 265149) | commercial reference, run 2026-09-24 | 53 | **0.131** | 0.186 | 0.857 | 2% | 0.128 | 0.854 | 2 |
 | Transkribus Text Titan II (model ID 579509) | commercial reference, run 2026-09-24 | 53 | **0.169** | 0.214 | 0.857 | 2% | 0.150 | 0.804 | 1 |
-| CHURRO 3B (stanford-oval/churro-3B) | open VLM, zero-shot | 53 | **0.258** | 0.412 | 0.588 | 4% | 0.266 | 0.508 | 4 |
+| CHURRO 3B (stanford-oval/churro-3B) | open VLM, zero-shot | 53 | **0.258** | 0.412 | 0.611 | 4% | 0.266 | 0.538 | 4 |
 | Gemma 4 31B (google/gemma-4-31B-it, revision 842da379), benchmark zero-shot settings | open VLM, zero-shot; run by the maintainer | 53 | **0.290** | 0.271 | 0.667 | 0% | 0.328 | 0.658 | 1 |
-| Kraken 7.0, kraken-german-xix-v1 model (dh-unibe/kraken-german-xix-v1, revision 945658d6) | open CRNN pipeline; run by the maintainer | 53 | **0.292** | 0.294 | 0.400 | 2% | 0.309 | 0.267 | 2 |
+| Kraken 7.0, kraken-german-xix-v1 model (dh-unibe/kraken-german-xix-v1, revision 945658d6) | open CRNN pipeline; run by the maintainer | 53 | **0.292** | 0.294 | 0.400 | 2% | 0.309 | 0.282 | 2 |
 | Qwen3.5-27B (Qwen/Qwen3.5-27B, revision 81a287ca), benchmark zero-shot settings | open VLM, zero-shot; run by the maintainer | 53 | **0.346** | 0.369 | 0.650 | 6% | 0.403 | 0.500 | 2 |
 | LightOnOCR-3-1B (lightonai/LightOnOCR-3-1B, revision 23d54408), model card settings | open VLM, zero-shot; run by the maintainer | 53 | **0.359** | 0.380 | 0.500 | 6% | 0.363 | 0.333 | 5 |
 | LightOnOCR-3-4B (lightonai/LightOnOCR-3-4B, revision b71010f0), model card settings | open VLM, zero-shot; run by the maintainer | 53 | **0.375** | 0.355 | 0.562 | 4% | 0.397 | 0.567 | 0 |
@@ -64,22 +64,22 @@ Pages per stratum in brackets.
 
 | Engine | suetterlin (13) | ugly_kurrent (12) | tidy_kurrent (2, indicative) | twentieth_century_kurrent (6) | nineteenth_c_civilian (5) | degraded_fraktur (5) | mixed_print_handwriting (3, indicative) | table_registry (3, indicative) | marginalia (2, indicative) | latin_cursive_1940s (2, indicative) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), with the image step of Kurrent Transcriber 1B | 0.929 | 0.370 | 1.000 | 0.917 | 0.875 | 0.869 | 0.444 | 0.857 | 0.143 | 0.694 |
-| LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), uncropped scans, maintainer settings | 0.929 | 0.293 | 1.000 | 0.917 | 0.733 | 0.869 | 0.571 | 0.857 | 0.143 | 0.694 |
-| Transkribus German Genius (Super Model, model ID 265149) | 1.000 | 0.758 | 1.000 | 0.633 | 0.875 | 0.917 | 0.571 | 0.857 | 0.714 | 0.694 |
-| Transkribus Text Titan II (model ID 579509) | 1.000 | 0.321 | 1.000 | 0.550 | 0.875 | 0.929 | 0.429 | 0.750 | 0.143 | 0.528 |
-| CHURRO 3B (stanford-oval/churro-3B) | 0.667 | 0.094 | 0.750 | 0.450 | 0.067 | 1.000 | 0.400 | 0.688 | 0.429 | 0.514 |
-| Gemma 4 31B (google/gemma-4-31B-it, revision 842da379), benchmark zero-shot settings | 0.750 | 0.038 | 1.000 | 0.300 | 0.750 | 0.964 | 0.333 | 0.688 | 0.143 | 0.444 |
-| Kraken 7.0, kraken-german-xix-v1 model (dh-unibe/kraken-german-xix-v1, revision 945658d6) | 0.333 | 0.105 | 0.750 | 0.400 | 0.500 | 0.653 | 0.143 | 0.429 | 0.000 | 0.083 |
-| Qwen3.5-27B (Qwen/Qwen3.5-27B, revision 81a287ca), benchmark zero-shot settings | 0.750 | 0.038 | 1.000 | 0.200 | 0.688 | 1.000 | 0.400 | 0.812 | 0.000 | 0.528 |
+| LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), with the image step of Kurrent Transcriber 1B | 0.929 | 0.425 | 1.000 | 0.917 | 0.938 | 0.869 | 0.444 | 0.857 | 0.143 | 0.694 |
+| LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), uncropped scans, maintainer settings | 0.929 | 0.361 | 1.000 | 0.917 | 0.733 | 0.869 | 0.571 | 0.857 | 0.143 | 0.694 |
+| Transkribus German Genius (Super Model, model ID 265149) | 1.000 | 0.814 | 1.000 | 0.633 | 0.938 | 0.917 | 0.571 | 0.857 | 0.714 | 0.736 |
+| Transkribus Text Titan II (model ID 579509) | 1.000 | 0.376 | 1.000 | 0.550 | 0.938 | 0.929 | 0.429 | 0.750 | 0.143 | 0.556 |
+| CHURRO 3B (stanford-oval/churro-3B) | 0.667 | 0.122 | 0.750 | 0.450 | 0.067 | 1.000 | 0.400 | 0.688 | 0.429 | 0.514 |
+| Gemma 4 31B (google/gemma-4-31B-it, revision 842da379), benchmark zero-shot settings | 0.750 | 0.038 | 1.000 | 0.400 | 0.812 | 0.964 | 0.429 | 0.688 | 0.143 | 0.444 |
+| Kraken 7.0, kraken-german-xix-v1 model (dh-unibe/kraken-german-xix-v1, revision 945658d6) | 0.333 | 0.143 | 0.750 | 0.400 | 0.500 | 0.653 | 0.143 | 0.429 | 0.000 | 0.111 |
+| Qwen3.5-27B (Qwen/Qwen3.5-27B, revision 81a287ca), benchmark zero-shot settings | 0.750 | 0.077 | 1.000 | 0.300 | 0.688 | 1.000 | 0.400 | 0.812 | 0.000 | 0.528 |
 | LightOnOCR-3-1B (lightonai/LightOnOCR-3-1B, revision 23d54408), model card settings | 0.500 | 0.000 | 1.000 | 0.333 | 0.667 | 0.792 | 0.286 | 0.750 | 0.000 | 0.444 |
-| LightOnOCR-3-4B (lightonai/LightOnOCR-3-4B, revision b71010f0), model card settings | 0.667 | 0.000 | 0.500 | 0.367 | 0.688 | 0.853 | 0.222 | 0.667 | 0.000 | 0.375 |
-| olmOCR-2-7B-1025 (BF16) | 0.643 | 0.038 | 0.500 | 0.350 | 0.533 | 0.980 | 0.400 | 0.562 | 0.000 | 0.542 |
+| LightOnOCR-3-4B (lightonai/LightOnOCR-3-4B, revision b71010f0), model card settings | 0.667 | 0.000 | 0.500 | 0.367 | 0.688 | 0.853 | 0.222 | 0.667 | 0.000 | 0.403 |
+| olmOCR-2-7B-1025 (BF16) | 0.643 | 0.077 | 0.500 | 0.375 | 0.533 | 0.980 | 0.400 | 0.562 | 0.000 | 0.542 |
 | Qwen3.5-4B | 0.529 | 0.000 | 0.250 | 0.450 | 0.000 | 0.857 | 0.000 | 0.667 | 0.000 | 0.514 |
-| Qwen3.5-4B, script-hint prompt | 0.667 | 0.000 | 0.250 | 0.250 | 0.000 | 0.815 | 0.111 | 0.667 | 0.143 | 0.444 |
-| GLM-OCR (zai-org/GLM-OCR, revision 2e85a628), GLM-OCR SDK 0.1.5 defaults | 0.214 | 0.000 | 0.500 | 0.000 | 0.500 | 0.690 | 0.222 | 0.375 | 0.000 | 0.417 |
-| Qwen3-VL-4B-Instruct, script-hint prompt | 0.250 | 0.000 | 0.500 | 0.000 | 0.467 | 0.768 | 0.286 | 0.562 | 0.000 | 0.319 |
-| Qwen3-VL-4B-Instruct | 0.250 | 0.000 | 0.500 | 0.000 | 0.000 | 0.768 | 0.200 | 0.571 | 0.000 | 0.431 |
+| Qwen3.5-4B, script-hint prompt | 0.667 | 0.000 | 0.250 | 0.333 | 0.000 | 0.815 | 0.111 | 0.667 | 0.143 | 0.444 |
+| GLM-OCR (zai-org/GLM-OCR, revision 2e85a628), GLM-OCR SDK 0.1.5 defaults | 0.214 | 0.000 | 0.500 | 0.000 | 0.500 | 0.690 | 0.222 | 0.375 | 0.000 | 0.444 |
+| Qwen3-VL-4B-Instruct, script-hint prompt | 0.250 | 0.000 | 0.500 | 0.000 | 0.467 | 0.768 | 0.286 | 0.562 | 0.000 | 0.347 |
+| Qwen3-VL-4B-Instruct | 0.250 | 0.000 | 0.500 | 0.000 | 0.000 | 0.768 | 0.200 | 0.571 | 0.000 | 0.458 |
 | Kraken 7.0, rec_bohemica model (Zenodo 11673242) | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.069 |
 | dots.ocr (dots-studio/dots.ocr, revision c0111ce6), authors' parser defaults | 0.333 | 0.000 | 0.500 | 0.333 | 0.600 | 1.000 | 0.286 | 0.500 | 0.000 | 0.403 |
 | DeepSeek-OCR-2 (deepseek-ai/DeepSeek-OCR-2, revision aaa02f38), "Free OCR." prompt | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.208 | 0.000 | 0.286 | 0.000 | 0.000 |
@@ -93,7 +93,7 @@ General-purpose frontier models, each a single run on one date through the vendo
 
 | Engine | Category | n | `cer_norm` median | `cer_norm` mean | Entity recall median | Seg-fail | Hard strata (33) `cer_norm` median | Hard strata entity recall median | Fabrication proxy, pages > 0.10 (unadjudicated) |
 |---|---|---|---|---|---|---|---|---|---|
-| Claude Fable 5.1 (claude-fable-5-1, effort max, Claude Code CLI) | frontier VLM reference, run 2026-10-31 | 53 | **0.055** | 0.113 | 0.944 | 0% | 0.058 | 0.939 | 0 |
+| Claude Fable 5.1 (claude-fable-5-1, effort max, Claude Code CLI) | frontier VLM reference, run 2026-10-31 | 53 | **0.055** | 0.113 | 1.000 | 0% | 0.058 | 0.951 | 0 |
 | GPT-6-Astra (gpt-6-astra, reasoning effort max, Codex CLI) | frontier VLM reference, run 2026-11-06 | 53 | **0.070** | 0.128 | 0.933 | 0% | 0.106 | 0.870 | 0 |
 
 `cer_norm` median per stratum:
@@ -199,11 +199,19 @@ General-purpose frontier models, each a single run on one date through the vendo
   truth has text, the mark costs its 13 characters. So an engine that marks a spot instead
   of guessing pays this cost. LightOnOCR-HGH writes ▨, which its output map turns into
   `[unleserlich]`. A later protocol version may score the mark differently.
-- **Unchanged rows.** For engines without the new keys, the OCR metrics and the public
-  aggregates use unchanged code. The earlier rows keep their scores.
+- **Entity match (v1.0.8).** Harness v1.0.8 changes only the entity match (§10, 2026-11-28
+  and 2026-12-01). Common punctuation, quote marks, and hyphens at the edge of a name no
+  longer count as a misread letter. A date without a year or without a day can match.
+- **Entity rescore (v1.0.8).** Every row was scored again from its stored outputs; no engine
+  ran again. Every OCR metric is unchanged. Entity recall changed for German Genius (0.850 to
+  0.857), CHURRO 3B (0.588 to 0.611), Claude Fable 5.1 (0.944 to 1.000), and in some strata.
+  Entity recall from v1.0.8 does not compare with earlier releases.
+- **Entity recall is a median over pages.** A value of 1.000 means that the engine found
+  every gold person, place, and date on more than half of the pages with at least one gold
+  label. Claude Fable 5.1 found every label on 23 of those 45 pages, and 294 of 373 labels.
 - **Self-reported row.** Kurrent Transcriber 1B is in its own section, outside the
-  rank order, because the maintainer of this benchmark built it (§10, 2026-11-25). Its
-  scores did not change. From v1.0.7, a maintainer model runs on the held-out pages at most
+  rank order, because the maintainer of this benchmark built it (§10, 2026-11-25). The move
+  did not change its scores. From v1.0.7, a maintainer model runs on the held-out pages at most
   once per public release, after it is chosen on development sets (§10, 2026-11-26).
 - **Annex pages** are reported only and are not a fabrication signal (§10, 2026-10-18).
 - **Commercial references.** Transkribus rows ran on 2026-09-24 through the Transkribus

@@ -170,3 +170,23 @@ metrics, and public aggregates use unchanged code. As a check, the recorded runs
 LightOnOCR-HGH (both rows), and LightOnOCR-3-1B were scored again with the v1.0.7 harness: each gave
 its published median. Kurrent Transcriber 1B keeps its published aggregates in the self-reported
 section.
+
+## Release v1.0.8: every row rescored
+
+Release v1.0.8 changes the entity match (§10, 2026-11-28 and 2026-12-01), so every row was scored
+again. The stored outputs of each of the 25 rows (the same copies as above, with `run.json` reduced
+to the engine) were copied to `evals/release_v1/rescore_v108/`. Each copy was scored with
+`harness report --aggregates-only` from a clean worktree of `8164af9`, the harness of tag `v1.0.8`.
+No engine ran again. A second scoring from a scratch copy of the same trees gave the same
+aggregates.
+
+- Every aggregate other than entity recall equals the v1.0.7 aggregate. This covers the error
+  rates, reading-order cost, and seg-fail rate of every group, and the kill check, fabrication
+  proxy, gap, and annex fields.
+- The overall entity recall median changed for three rows: Transkribus German Genius 0.850 →
+  0.857, CHURRO 3B 0.588 → 0.611, and Claude Fable 5.1 0.944 → 1.000. 16 of the 25 rows
+  changed in at least one group.
+- All rows were scored against the GT digest `88ccc5879c1b74c2…`.
+
+The v1.0.7 aggregates stay in `evals/release_v1/public_rc1/`; the v1.0.8 aggregates are in
+`evals/release_v1/public_v108/`.

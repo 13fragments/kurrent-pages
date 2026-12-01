@@ -34,8 +34,8 @@ pages (1565–1948). Only aggregate metrics are published.
 ## Pareto trade-offs (ranked engines)
 
 LightOnOCR-HGH (`1.01B`, with image step) anchors the ranked open-model frontier (`0.075` median `cer_norm`, `0.833`
-entity recall), while Transkribus German Genius (`0.131`, `0.850`) and Text Titan II (`0.169`, `0.857`) trade higher
-CER for slightly higher entity recall. Maintainer-built models (`†`) stay unranked.
+entity recall), while Transkribus German Genius (`0.131`, `0.857`) trades higher CER for slightly higher entity recall.
+Text Titan II (`0.169`, `0.857`) has the same entity recall at a higher CER. Maintainer-built models (`†`) stay unranked.
 
 ![Ranked open-model accuracy versus parameter count](site/public/assets/pareto_size_cer.png)
 
@@ -75,6 +75,10 @@ Rows added in later releases were scored with a later harness tag: the rows adde
 with `v1.0.4`, in v1.0.5 and v1.0.6 with `v1.0.5`, and in v1.0.7 with `v1.0.7`. Each of these
 tags adds opt-in engine settings. For engines without them, the OCR metrics and the public
 aggregates use unchanged code.
+
+Release v1.0.8 rescored every row from its stored outputs with tag `v1.0.8`, which changes only the
+entity match (protocol §10, 2026-12-01). OCR scores stayed the same. Entity recall does not compare
+with earlier releases.
 
 | Document | Contents |
 |---|---|

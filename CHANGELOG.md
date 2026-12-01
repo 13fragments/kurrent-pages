@@ -1,10 +1,27 @@
 # Changelog
 
-## Unreleased
+## v1.0.8
 
+Scoring, leaderboard, and protocol release; the benchmark version stays Kurrent Pages Benchmark
+v1.0. No page, ground truth, prompt, or OCR metric definition changed, and no OCR score changed.
+Entity recall from v1.0.8 does not compare with earlier releases.
+
+- Entities: punctuation and hyphen or dash strokes at the edge of a person or place token no longer
+  use the one-edit budget of §5.5 (§10 2026-12-01). Date labels without a year or without a day
+  now match (§10 2026-11-28); no gold date label is partial, so this rule changes no score.
+- Leaderboard: every row rescored from its stored outputs with harness `8164af9`; no engine ran
+  again. Entity recall changed in 16 of 25 rows; the overall median changed for Transkribus German
+  Genius (0.850 to 0.857), CHURRO 3B (0.588 to 0.611), and Claude Fable 5.1 (0.944 to 1.000).
+- Leaderboard notes: the entity rescore, and what a median entity recall of 1.000 means.
+- Pareto charts and README: Text Titan II leaves the ranked frontier of entity recall against CER.
 - Ground truth: publish the SHA-256 hashes of the 53 frozen ground-truth text files
   (`gold/v1_gt.sha256`) and of the 53 frozen entity lists (`gold/v1_entities.sha256`). The ground
   truth stays sealed and did not change.
+- Website: version 1.0.8 on kurrentpages.org.
+- Protocol: §10 entries for both entity rules, the rescore, and this release.
+- `docs/release/RESCORE_V1.md`: how every row was rescored.
+- Public since 2026-11-27, listed here for the record: the website palette, the scope block, the
+  capability matrix, the Pareto charts, and a removal route for people named on the pages.
 
 ## v1.0.7
 

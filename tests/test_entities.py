@@ -280,3 +280,215 @@ def test_new_month_forms_do_not_widen_matches():
     assert _recall("12. Hornung 1942", "am 12. März 1942") == 0.0
     assert _recall("1942", "Herr Hornung kam 1942") == 1.0
     assert _recall("12. Hornung 1942", "Herr Hornung kam 1942") == 0.0
+
+
+# Partial date keys without a year or without a day (draft §10). Failure modes,
+# written before the code:
+# P1 A day+month or month+year label (including historical German ordinal suffixes
+#    such as "11ten", "3.ten", "26.sten", "7te" and historical month forms in
+#    _HISTORICAL_MONTHS) fails to match itself or its canonical equivalent.
+# P2 Asymmetry breaks: a partial label ("31. Juli" or "Juli 1914") fails to match a
+#    full-date hypothesis ("31. Juli 1914"), or a full-date label falsely matches a
+#    partial hypothesis ("31. Juli").
+# P3 A wrong day, month, or year matches (or a numeral month like "7ber" matches July).
+# P4 Non-adjacent words dropped between the two date parts allow false matches
+#    ("Juli kam er 1914" matching "Juli 1914", or "Dez.heft 1880" matching "Dezember 1880").
+# P5 Roman-numeral month letters cause false hits on German abbreviations and symbols
+#    ("5 v. H.", "4 x 5", "1 i. J.", "v. 1914").
+# P6 Two-digit numbers after a month word are misread as 2-digit years, colliding with
+#    month-first days ("Nov. 12.", "Nov. 26") or prose quantities ("Mai 15 Mark").
+# P7 Digits embedded in longer numbers ("131. Juli", "005. Juli", "Juli 19145",
+#    "Juli 1914ten") or out-of-range days/years ("0. Juli", "32. Juli", "Juli 0014")
+#    produce spurious partial keys.
+# P8 Multi-part labels such as date ranges ("1.sten bis 5. Juny", "November-December 1887")
+#    or Roman-year full dates ("1 Sept. MDCCLXV") silently drop the other part and match
+#    an incomplete or wrong hypothesis.
+# P9 Month-only labels ("Juli") become reachable, or numeric "31.7." widens to month words.
+# P10 Dates that already matched via full-date or digit fallback change keys or regress.
+
+
+@pytest.mark.parametrize(
+    ("form_a", "form_b"),
+    [
+        ("31. Juli", "31. Jul."),  # P1
+        ("26. Januar", "26 . Januar"),
+        ("05. Juli", "5. Juli"),
+        ("11ten December", "11. Dezember"),
+        ("3.ten Novbr.", "3. November"),
+        ("1sten Februar", "1. Februar"),
+        ("26.sten December", "26. Dezember"),
+        ("7te August", "7. August"),
+        ("11.te Maii", "11. Mai"),
+        ("22. Maii", "22. Mai"),
+        ("4. Junii", "4. Juni"),
+        ("20. Septbr", "20. September"),
+        ("13 Sep'", "13. September"),
+        ("13. 7ber", "13. September"),
+        ("10ten 7bris", "10. September"),
+        ("24 Xbris", "24. Dezember"),
+        ("1. Jänner", "1. Januar"),
+        ("12. Mertz", "12. März"),
+        ("12. Hornung", "12. Februar"),
+        ("3. Scheiding", "3. September"),
+        ("1. Julmond", "1. Dezember"),
+    ],
+)
+def test_day_month_labels_match_modern_ordinal_and_historical_forms(form_a, form_b):
+    assert _recall(form_a, f"geschrieben am {form_b} abends") == 1.0
+    assert _recall(form_b, f"geschrieben am {form_a} abends") == 1.0
+
+
+@pytest.mark.parametrize(
+    ("form_a", "form_b"),
+    [
+        ("Januar 1887", "Jan. 1887"),  # P1
+        ("August 1863", "Aug. 1863"),
+        ("März 1895", "Maerz 1895"),
+        ("Jänner 1895", "Januar 1895"),
+        ("Maii 1813", "Mai 1813"),
+        ("7ber 1812", "September 1812"),
+        ("Xber 1812", "Dezember 1812"),
+        ("Hornung 1942", "Februar 1942"),
+        ("Julmond 1941", "Dezember 1941"),
+    ],
+)
+def test_month_year_labels_match_modern_and_historical_forms(form_a, form_b):
+    assert _recall(form_a, f"im {form_b} geschrieben") == 1.0
+    assert _recall(form_b, f"im {form_a} geschrieben") == 1.0
+
+
+def test_partial_label_matches_full_hypothesis_but_not_reverse():
+    assert _recall("31. Juli", "am 31. Juli 1914") == 1.0  # P2
+    assert _recall("31. Juli", "am 31. Jul. 1914") == 1.0
+    assert _recall("31. Juli", "am 31ten Juli 1914") == 1.0
+    assert _recall("Juli 1914", "am 31. Juli 1914") == 1.0
+    assert _recall("31. Juli 1914", "am 31. Juli") == 0.0
+    assert _recall("31. Juli 1914", "im Juli 1914") == 0.0
+    assert _recall("Juli 1914", "im Jahre 1914") == 0.0
+
+
+def test_partial_dates_reject_mismatched_components():
+    assert _recall("31. Juli", "am 30. Juli") == 0.0  # P3
+    assert _recall("31. Juli", "am 31. Juni") == 0.0
+    assert _recall("1. Juli", "am 11. Juli") == 0.0
+    assert _recall("Juli 1914", "im Juli 1915") == 0.0
+    assert _recall("Juli 1914", "im Juni 1914") == 0.0
+    assert _recall("13. 7ber", "am 13. Juli") == 0.0
+    assert _recall("Xber 1812", "im Oktober 1812") == 0.0
+
+
+def test_partial_dates_require_adjacent_tokens():
+    assert _recall("Juli 1914", "Juli kam er 1914") == 0.0  # P4
+    assert _recall("Februar 1942", "Herr Hornung kam 1942") == 0.0
+    assert _recall("31. Juli", "31. kam Juli") == 0.0
+    assert _recall("31. Juli", "31. Tag im Juli") == 0.0
+    assert _recall("3. Juli", "3.test Juli") == 0.0
+    assert _recall("Dezember 1880", "Dez.heft 1880") == 0.0
+
+
+def test_partial_dates_reject_roman_month_letters():
+    assert _recall("5. Mai", "5 v. H.") == 0.0  # P5
+    assert _recall("5. Mai", "am 5 v. M.") == 0.0
+    assert _recall("4. Oktober", "Format 4 x 5") == 0.0
+    assert _recall("1. Januar", "am 1 i. J.") == 0.0
+    assert _recall("Mai 1914", "Brief v. 1914") == 0.0
+    assert _recall("Mai 1914", "Band V 1914") == 0.0
+    assert _recall("23. März", "am 23. III.") == 0.0
+    assert _recall("23. III.", "am 23. III.") == 0.0
+    assert _recall("23. III.", "am 23. März") == 0.0
+
+
+def test_month_year_rejects_two_digit_years_and_month_first_days():
+    assert _recall("Nov. 12.", "Nov. 12. habe ich") == 0.0  # P6
+    assert _recall("Nov. 26", "Nov. 26 schreibe ich") == 0.0
+    assert _recall("Mai 1915", "im Mai 15 Mark") == 0.0
+    assert _recall("Juli 14", "im Juli 14") == 0.0
+
+
+def test_partial_dates_reject_embedded_digits_and_invalid_bounds():
+    assert _recall("31. Juli", "am 131. Juli") == 0.0  # P7
+    assert _recall("31. Juli", "am 1931. Juli") == 0.0
+    assert _recall("31. Juli", "am 031. Juli") == 0.0
+    assert _recall("5. Juli", "am 005. Juli") == 0.0
+    assert _recall("5. Juli", "am 105. Juli") == 0.0
+    assert _recall("0. Juli", "am 0. Juli") == 0.0
+    assert _recall("32. Juli", "am 32. Juli") == 0.0
+    assert _recall("Juli 1914", "im Juli 19145") == 0.0
+    assert _recall("Juli 1914", "im Juli 19140") == 0.0
+    assert _recall("Juli 1914", "im Juli 1914ten") == 0.0
+    assert _recall("Juli 0014", "im Juli 0014") == 0.0
+
+
+def test_multi_part_labels_do_not_collapse_to_partial_keys():
+    assert _recall("1.sten bis 5. Juny", "am 5. Juni") == 0.0  # P8
+    assert _recall("28ten July bis zum 1. August", "am 28. Juli") == 0.0
+    assert _recall("November–December 1887", "im Dezember 1887") == 0.0
+    assert _recall("1 Sept. MDCCLXV", "am 1. September 1999") == 0.0
+    assert _recall("1 Sept. MDCCLXV", "am 1. Sept. MDCCLXVI") == 0.0
+
+
+def test_month_only_and_numeric_day_month_stay_scoped():
+    assert _recall("Juli", "am 31. Juli") == 0.0  # P9
+    assert _recall("Juli", "im Juli 1914") == 0.0
+    assert _recall("Juli", "im Juli") == 0.0
+    assert _recall("31.7.", "am 31. 7.") == 1.0
+    assert _recall("31.7.", "am 31. Juli") == 0.0
+    assert _recall("31.7.", "am 31.8.") == 0.0
+
+
+def test_existing_full_and_fallback_date_forms_keep_behavior():
+    assert _recall("den 27 Februar 1888", "am 27.2.1888") == 1.0  # P10
+    assert _recall("den 27 Februar 1888", "am 27.2.1889") == 0.0
+    assert _recall("d. 16. Juni 44", "16.6.44") == 1.0
+    assert _recall("14to di Febr., 1762", "14.2.1762") == 1.0
+    assert _recall("14to di Febr., 1762", "4.2.1762") == 0.0
+    assert _recall("30stenSeptbr.", "am 30stenSeptbr.") == 1.0
+    assert _recall("30stenSeptbr.", "am 30.") == 1.0
+    assert _recall("30stenSeptbr.", "am 31. September") == 0.0
+    assert _recall("12ten Novembers", "am 12ten Novembers") == 1.0
+
+
+# §10 2026-12-01: punctuation at a token edge is not part of a person or place name.
+
+
+def _place(name):
+    return Entity(type="place", surface=name, normalized=name)
+
+
+@pytest.mark.parametrize("mark", [",", ".", ";", ":", "!", "?"])
+def test_trailing_punctuation_does_not_use_the_edit_budget(mark):
+    text = f"Brief an Herrn Müler{mark} Lehrer"
+    assert score_entities([_person("Müller")], text)["entity_recall"] == 1.0
+
+
+@pytest.mark.parametrize("wrapped", ["(Ulm)", "„Ulm“", "»Ulm«", "(Ulm,", '"Ulm."'])
+def test_brackets_and_quotes_around_a_name_do_not_block_a_match(wrapped):
+    assert score_entities([_place("Ulm")], f"geboren in {wrapped} 1871")["entity_recall"] == 1.0
+
+
+def test_free_standing_comma_does_not_split_a_two_token_name():
+    entity = _person("Johann Müller")
+    assert score_entities([entity], "an Johann , Müller gesandt")["entity_recall"] == 1.0
+    # The Virgel is not edge punctuation: it still separates the tokens.
+    assert score_entities([entity], "an Johann / Müller gesandt")["entity_recall"] == 0.0
+
+
+def test_punctuation_only_tokens_never_match_a_name_token():
+    # Before the rule, "A" matched "." at distance 1.
+    assert score_entities([_person("A")], "Er kam . Dann ging er")["entity_recall"] == 0.0
+
+
+@pytest.mark.parametrize("text", ["Herrn Mülr, Lehrer", "Herrn „Mülr“ Lehrer"])
+def test_two_edit_misread_stays_missed_with_punctuation(text):
+    assert score_entities([_person("Müller")], text)["entity_recall"] == 0.0
+
+
+def test_punctuation_inside_a_token_still_counts():
+    assert score_entities([_person("Müller")], "Herrn Mü.l-ler, Lehrer")["entity_recall"] == 0.0
+
+
+def test_filler_stroke_at_a_name_edge_does_not_block_a_match():
+    # A label keyed with its line-end filler stroke must match the running text, where
+    # the line-end rule drops the stroke (§4 step 2), and the reverse.
+    assert score_entities([_person("Anna Becker.-")], "Gruß\nAnna Becker.-\nLeipzig")["entity_recall"] == 1.0
+    assert score_entities([_person("Anna Becker")], "an Anna Becker.- in Leipzig")["entity_recall"] == 1.0

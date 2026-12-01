@@ -4,7 +4,7 @@
 # `section: frontier` puts a row in the frontier reference section (`frontier_rows`).
 # `section: self_reported` puts a row in the self-reported section (`self_reported_rows`).
 version: "Kurrent Pages Benchmark v1.0"
-harness_tag: "v1.0.0-rc1 (rows added in v1.0.4: v1.0.4; in v1.0.5 and v1.0.6: v1.0.5; in v1.0.7: v1.0.7)"
+harness_tag: "v1.0.8 (every row rescored from its stored outputs on 2026-12-01; each engine ran with the harness tag of the release that added it)"
 rows:
   - aggregates: 20260924-112302_sealed__transkribus_german_genius
     engine: Transkribus German Genius (Super Model, model ID 265149)

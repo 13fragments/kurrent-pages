@@ -1,9 +1,9 @@
 short_name,engine,access,ranked,cer_norm_median,entity_recall_median,pareto_ranked_frontier
 LightOnOCR-HGH (img step),"LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), with the image step of Kurrent Transcriber 1B",open weights,true,0.0751,0.8333,true
 LightOnOCR-HGH (uncropped),"LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), uncropped scans, maintainer settings",open weights,true,0.0899,0.8333,false
-German Genius,"Transkribus German Genius (Super Model, model ID 265149)",commercial service,true,0.1313,0.8500,true
-Text Titan II,Transkribus Text Titan II (model ID 579509),commercial service,true,0.1690,0.8571,true
-CHURRO 3B,CHURRO 3B (stanford-oval/churro-3B),open weights,true,0.2583,0.5882,false
+German Genius,"Transkribus German Genius (Super Model, model ID 265149)",commercial service,true,0.1313,0.8571,true
+Text Titan II,Transkribus Text Titan II (model ID 579509),commercial service,true,0.1690,0.8571,false
+CHURRO 3B,CHURRO 3B (stanford-oval/churro-3B),open weights,true,0.2583,0.6111,false
 Gemma 4 31B,"Gemma 4 31B (google/gemma-4-31B-it, revision 842da379), benchmark zero-shot settings",open weights,true,0.2902,0.6667,false
 Kraken german-xix (4.1M),"Kraken 7.0, kraken-german-xix-v1 model (dh-unibe/kraken-german-xix-v1, revision 945658d6)",open source,true,0.2918,0.4000,false
 Qwen3.5-27B,"Qwen3.5-27B (Qwen/Qwen3.5-27B, revision 81a287ca), benchmark zero-shot settings",open weights,true,0.3457,0.6500,false
@@ -21,6 +21,6 @@ DeepSeek-OCR-2,"DeepSeek-OCR-2 (deepseek-ai/DeepSeek-OCR-2, revision aaa02f38), 
 Tesseract deu_latf,"Tesseract 5.5.2, deu_latf (tessdata_best)",open source,true,0.8404,0.0000,false
 DeepSeek-OCR,"DeepSeek-OCR (deepseek-ai/DeepSeek-OCR, revision 9f30c71f), model card settings, ""Free OCR."" prompt",open weights,true,0.8682,0.0000,false
 Calamari 2.3.1 (7.7M),"Calamari 2.3.1, fraktur_historical",open source,true,0.9066,0.0000,false
-Claude Fable 5.1 ‡,"Claude Fable 5.1 (claude-fable-5-1, effort max, Claude Code CLI)",commercial service,false,0.0550,0.9444,false
+Claude Fable 5.1 ‡,"Claude Fable 5.1 (claude-fable-5-1, effort max, Claude Code CLI)",commercial service,false,0.0550,1.0000,false
 GPT-6-Astra ‡,"GPT-6-Astra (gpt-6-astra, reasoning effort max, Codex CLI)",commercial service,false,0.0702,0.9333,false
 Kurrent Transcriber 1B †,"Kurrent Transcriber 1B (13fragments/kurrent-transcriber-1b, v1)",open weights,false,0.0713,0.8333,false

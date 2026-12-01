@@ -1,8 +1,10 @@
 """Entity recall against hypothesis text (protocol §5.5).
 
 An entity is recalled if its normalized form (or any recorded variant) appears
-in the normalized hypothesis within Levenshtein distance <= 1 per token; dates
-match exactly after canonical day/month/year parsing.
+in the normalized hypothesis within Levenshtein distance <= 1 per token. Dates
+match exactly on a canonical key: full day/month/year triples (Arabic or Roman
+month), adjacent day+month-word or month-word+4-digit-year partial dates, or
+normalized digits when no month token is present.
 """
 
 from __future__ import annotations
@@ -17,10 +19,16 @@ ENTITY_CANDIDATE_VERSION = "entity-risk-v01-draft"
 
 _PUNCT_ONLY = re.compile(r"[^\w]+")
 # A numeral month (7ber, 8bre, 9bris, Xber, 10br: the old Roman count, September to
-# December) is one token, not its digit (§10 2026-10-17).
+# December) is one token, not its digit (§10 2026-10-17). German ordinal day suffixes
+# attached to digits (11ten, 3.ten, 26.sten, 7te) stay part of the day token so they
+# do not break partial-date adjacency.
 _DATE_TOKEN_RE = re.compile(
-    r"(?:10|[789])b(?:e)?r(?:is|e)?(?![a-zäöüß])|\d+|[a-zäöüß]+", re.IGNORECASE
+    r"(?:10|[789])b(?:e)?r(?:is|e)?(?![a-zäöüß])"
+    r"|\d+(?:\.?s?te[nrms]?(?![a-zäöüß]))?"
+    r"|[a-zäöüß]+",
+    re.IGNORECASE,
 )
+_ORDINAL_DAY_RE = re.compile(r"^(\d+)\.?s?te[nrms]?$", re.IGNORECASE)
 _AMOUNT_NUMBER = r"(?:\d{1,3}(?:[./]\d{1,3})+|\d+)(?:[.,]\d{1,2})?(?:,-)?"
 _AMOUNT_CURRENCY = (
     r"(?:RM|DM|Mark|ℳ|Kr?|Fr|Cts|Taler|Thlr|Gulden|fl\.?|fs|Sgr|Pf(?:ennig)?)"
@@ -160,24 +168,83 @@ def _tokens_match(entity_tokens: list[str], window: list[str]) -> bool:
     return all(levenshtein(et, ht) <= 1 for et, ht in zip(entity_tokens, window))
 
 
+# Name edges also drop hyphen and dash strokes: a label keyed with its line-end filler
+# stroke ("Becker.-") must match running text, where §4 step 2 drops that stroke.
+_NAME_EDGE = _EDGE_PUNCTUATION + "-=⸗–—"
+
+
+def _name_tokens(tokens: list[str]) -> list[str]:
+    """§5.5: punctuation at a token edge is not part of a person or place name.
+
+    Applied to entity forms and hypothesis tokens alike, so a comma after a name
+    does not use the one-edit budget. Tokens left empty are dropped.
+    """
+    return [cleaned for cleaned in (t.strip(_NAME_EDGE) for t in tokens) if cleaned]
+
+
+def _normalize_month_token(token: str) -> str:
+    return token.casefold().rstrip(".").replace("ä", "ae")
+
+
+def _month_word_value(token: str) -> str | None:
+    return _MONTHS.get(_normalize_month_token(token))
+
+
 def _month_value(token: str) -> str | None:
-    key = token.casefold().rstrip(".")
-    key = key.replace("ä", "ae")
+    key = _normalize_month_token(token)
     return _MONTHS.get(key) or _ROMAN_MONTHS.get(key)
+
+
+def _partial_date_key(tagged: list[tuple[str, str]]) -> tuple[str, ...] | None:
+    if len(tagged) != 2:
+        return None
+    (first_kind, first_val), (second_kind, second_val) = tagged
+    if (
+        first_kind in {"num", "ordinal"}
+        and second_kind == "month_word"
+        and len(first_val) <= 2
+        and 1 <= int(first_val) <= 31
+    ):
+        return "day_month", second_val, first_val.zfill(2)
+    if (
+        first_kind == "month_word"
+        and second_kind == "num"
+        and len(second_val) == 4
+        and second_val[0] != "0"
+    ):
+        return "month_year", second_val, first_val
+    return None
 
 
 def _date_key(text: str) -> tuple[str, ...] | None:
     tokens = _DATE_TOKEN_RE.findall(text)
     values: list[tuple[str, str]] = []
+    tagged: list[tuple[str, str]] = []
     has_month = False
     for token in tokens:
         if token.isdigit():
             values.append(("num", token))
+            tagged.append(("num", token))
+            continue
+        month_word = _month_word_value(token)
+        if month_word is not None:
+            has_month = True
+            values.append(("month", month_word))
+            tagged.append(("month_word", month_word))
+            continue
+        ordinal = _ORDINAL_DAY_RE.fullmatch(token)
+        if ordinal is not None:
+            digits = ordinal.group(1)
+            values.append(("num", digits))
+            tagged.append(("ordinal", digits))
+            continue
+        month = _month_value(token)
+        if month is not None:
+            has_month = True
+            values.append(("month", month))
+            tagged.append(("roman_month", month))
         else:
-            month = _month_value(token)
-            if month is not None:
-                has_month = True
-                values.append(("month", month))
+            tagged.append(("other", token))
     for start in range(max(0, len(values) - 2)):
         first, second, third = values[start : start + 3]
         if first[0] == "num" and second[0] in {"num", "month"} and third[0] == "num":
@@ -187,6 +254,9 @@ def _date_key(text: str) -> tuple[str, ...] | None:
                 day, month, year = first[1], second[1], third[1]
             if _valid_date_parts(day, month, year):
                 return "full", year, month.zfill(2), day.zfill(2)
+    partial = _partial_date_key(tagged)
+    if partial is not None:
+        return partial
     if has_month:
         return None
     digits = normalization.digit_normalize(text)
@@ -213,13 +283,14 @@ def _form_recalled(form: str, entity_type: str, hyp_tokens: list[str]) -> bool:
                 if _date_key(" ".join(date_tokens[start:end])) == target:
                     return True
         return False
-    entity_tokens = normalization.normalize(form).split()
+    entity_tokens = _name_tokens(normalization.normalize(form).split())
     if not entity_tokens:
         return False
+    name_tokens = _name_tokens(hyp_tokens)
     k = len(entity_tokens)
     return any(
-        _tokens_match(entity_tokens, hyp_tokens[i : i + k])
-        for i in range(len(hyp_tokens) - k + 1)
+        _tokens_match(entity_tokens, name_tokens[i : i + k])
+        for i in range(len(name_tokens) - k + 1)
     )
 
 
