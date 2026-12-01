@@ -76,6 +76,75 @@
 
     <p class="abstract"><span class="run-in">Abstract.</span>An engine receives a raw page image and returns the page text. The 53 scored pages cover Kurrent, Sütterlin, degraded Fraktur, early-modern hands, registers, and marginalia, from 20 volumes in 10 strata. Each output is scored offline against a private, double-keyed transcription with normalized character error rate (CER). The transcriptions are not published, so no model can have them in its training data. Only aggregate scores are published.</p>
 
+    <section class="prose" aria-labelledby="scope">
+      <h2 id="scope"><span class="num">0.1</span> &nbsp;Scope &amp; requirements</h2>
+      <div class="scope-grid">
+        <div class="scope-card">
+          <h3>In scope</h3>
+          <ul>
+            <li>End-to-end transcription from uncropped whole page scans across 10 archival strata (1565–1948).</li>
+            <li>Diplomatic accuracy without silent spelling modernization or abbreviation expansion (<code>cer_norm</code> and long-<code>ſ</code> <code>cer_dipl</code>).</li>
+            <li>Offline open weights, commercial HTR services, and dated frontier VLM snapshots tested on identical images.</li>
+          </ul>
+        </div>
+        <div class="scope-card">
+          <h3>Out of scope</h3>
+          <ul>
+            <li>Pre-segmented line crops (engines receive full page images only).</li>
+            <li>Automatic language cleanup, normalized modern German spelling, or ground-truth redistribution.</li>
+            <li>Ranking maintainer models as benchmark leader (<a href="#disclosure">section 4.0</a>; maintainer entries stay unranked <code>†</code>).</li>
+          </ul>
+        </div>
+      </div>
+      <figure>
+        <p class="caption" id="matrix-1"><span class="figlabel">Table 0.</span>Capability and benchmark requirements across access tiers.</p>
+        <div class="table-scroll">
+          <table aria-labelledby="matrix-1">
+            <thead>
+              <tr>
+                <th class="l">Requirement</th>
+                <th class="l">Open weights (specialist / VLM)</th>
+                <th class="l">Commercial HTR service</th>
+                <th class="l">Frontier VLM snapshot ‡</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="l">Offline on user hardware</td>
+                <td class="l">Yes (4M–31B params)</td>
+                <td class="l">No (hosted service)</td>
+                <td class="l">No (vendor API / CLI)</td>
+              </tr>
+              <tr>
+                <td class="l">Whole-page raw input</td>
+                <td class="l">Yes (some CRNN segment internally)</td>
+                <td class="l">Yes (service line pipeline)</td>
+                <td class="l">Yes (raw page prompt)</td>
+              </tr>
+              <tr>
+                <td class="l">Preserves diplomatic script</td>
+                <td class="l">Varies (scored on <code>cer_dipl</code> / <code>cer_norm</code>)</td>
+                <td class="l">Partial (often normalizes <code>ſ</code>)</td>
+                <td class="l">Prompt-guided</td>
+              </tr>
+              <tr>
+                <td class="l">Sealed unseen ground truth</td>
+                <td class="l">Yes (53 held-out pages)</td>
+                <td class="l">Yes (53 held-out pages)</td>
+                <td class="l">Yes (training disabled)</td>
+              </tr>
+              <tr>
+                <td class="l">Leaderboard status</td>
+                <td class="l">Ranked (maintainer models unranked <code>†</code>)</td>
+                <td class="l">Ranked (dated run)</td>
+                <td class="l">Unranked <code>‡</code> (vendor drift)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </figure>
+    </section>
+
     <section class="prose" aria-labelledby="differs">
       <h2 id="differs"><span class="num">1.0</span> &nbsp;How it differs from other test sets</h2>
       <ul>
@@ -100,6 +169,26 @@
           <p>‡ Not ranked. Vendor models change, so these rows are single dated snapshots.</p>
           <p>Hard-strata CER covers the 33 pages in the hard strata. <a href="/leaderboard/">Full results, per-stratum scores, and metric definitions</a>.</p>
         </figcaption>
+      </figure>
+      <figure>
+        <p class="caption" id="pareto-size"><span class="figlabel">Figure 1.</span>Ranked open-model accuracy versus parameter count (lower-left is better). LightOnOCR-HGH (1.01B, with image step) leads ranked open weights at 0.075 CER.</p>
+        <img class="chart-img" src="/assets/pareto_size_cer.png" alt="Ranked open-model normalized CER versus parameter count Pareto chart" width="920" height="500" loading="lazy">
+        <div class="asset-links">
+          <span>Download data:</span>
+          <a href="/assets/pareto_size_cer.csv">CSV</a>
+          <a href="/assets/pareto_size_cer.png">PNG</a>
+          <a href="/assets/pareto_size_cer.svg">SVG</a>
+        </div>
+      </figure>
+      <figure>
+        <p class="caption" id="pareto-recall"><span class="figlabel">Figure 2.</span>Entity recall versus character error rate across all 22 ranked engines (top-left is better) and unranked frontier snapshots (‡).</p>
+        <img class="chart-img" src="/assets/pareto_recall_cer.png" alt="Entity recall versus normalized CER Pareto frontier across open weights, commercial HTR, and frontier models" width="920" height="500" loading="lazy">
+        <div class="asset-links">
+          <span>Download data:</span>
+          <a href="/assets/pareto_recall_cer.csv">CSV</a>
+          <a href="/assets/pareto_recall_cer.png">PNG</a>
+          <a href="/assets/pareto_recall_cer.svg">SVG</a>
+        </div>
       </figure>
     </section>
 

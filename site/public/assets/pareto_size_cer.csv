@@ -1,0 +1,26 @@
+short_name,engine,access,ranked,params,cer_norm_median,entity_recall_median,pareto_ranked_open
+LightOnOCR-HGH (img step),"LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), with the image step of Kurrent Transcriber 1B",open weights,true,1005647872,0.0751,0.8333,true
+LightOnOCR-HGH (uncropped),"LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), uncropped scans, maintainer settings",open weights,true,1005647872,0.0899,0.8333,false
+German Genius,"Transkribus German Genius (Super Model, model ID 265149)",commercial service,true,,0.1313,0.8500,false
+Text Titan II,Transkribus Text Titan II (model ID 579509),commercial service,true,,0.1690,0.8571,false
+CHURRO 3B,CHURRO 3B (stanford-oval/churro-3B),open weights,true,3754622976,0.2583,0.5882,false
+Gemma 4 31B,"Gemma 4 31B (google/gemma-4-31B-it, revision 842da379), benchmark zero-shot settings",open weights,true,31273088876,0.2902,0.6667,false
+Kraken german-xix (4.1M),"Kraken 7.0, kraken-german-xix-v1 model (dh-unibe/kraken-german-xix-v1, revision 945658d6)",open source,true,4083089,0.2918,0.4000,true
+Qwen3.5-27B,"Qwen3.5-27B (Qwen/Qwen3.5-27B, revision 81a287ca), benchmark zero-shot settings",open weights,true,27781427952,0.3457,0.6500,false
+LightOnOCR-3-1B,"LightOnOCR-3-1B (lightonai/LightOnOCR-3-1B, revision 23d54408), model card settings",open weights,true,1005647872,0.3589,0.5000,false
+LightOnOCR-3-4B,"LightOnOCR-3-4B (lightonai/LightOnOCR-3-4B, revision b71010f0), model card settings",open weights,true,4539265536,0.3747,0.5625,false
+olmOCR-2-7B,olmOCR-2-7B-1025 (BF16),open weights,true,8292166656,0.4399,0.5333,false
+Qwen3.5-4B,Qwen3.5-4B,open weights,true,4659865088,0.4608,0.4000,false
+Qwen3.5-4B (hint),"Qwen3.5-4B, script-hint prompt",open weights,true,4659865088,0.4646,0.4706,false
+GLM-OCR,"GLM-OCR (zai-org/GLM-OCR, revision 2e85a628), GLM-OCR SDK 0.1.5 defaults",open weights,true,1325258240,0.5382,0.2500,false
+Qwen3-VL-4B (hint),"Qwen3-VL-4B-Instruct, script-hint prompt",open weights,true,4437815808,0.5395,0.2500,false
+Qwen3-VL-4B,Qwen3-VL-4B-Instruct,open weights,true,4437815808,0.5811,0.2500,false
+Kraken rec_bohemica (4.0M),"Kraken 7.0, rec_bohemica model (Zenodo 11673242)",open source,true,4047400,0.7141,0.0000,true
+dots.ocr,"dots.ocr (dots-studio/dots.ocr, revision c0111ce6), authors' parser defaults",open weights,true,3039179264,0.7479,0.4000,false
+DeepSeek-OCR-2,"DeepSeek-OCR-2 (deepseek-ai/DeepSeek-OCR-2, revision aaa02f38), ""Free OCR."" prompt",open weights,true,3389119360,0.8024,0.0000,false
+Tesseract deu_latf,"Tesseract 5.5.2, deu_latf (tessdata_best)",open source,true,,0.8404,0.0000,false
+DeepSeek-OCR,"DeepSeek-OCR (deepseek-ai/DeepSeek-OCR, revision 9f30c71f), model card settings, ""Free OCR."" prompt",open weights,true,3336106240,0.8682,0.0000,false
+Calamari 2.3.1 (7.7M),"Calamari 2.3.1, fraktur_historical",open source,true,7740955,0.9066,0.0000,false
+Claude Fable 5.1 ‡,"Claude Fable 5.1 (claude-fable-5-1, effort max, Claude Code CLI)",commercial service,false,,0.0550,0.9444,false
+GPT-6-Astra ‡,"GPT-6-Astra (gpt-6-astra, reasoning effort max, Codex CLI)",commercial service,false,,0.0702,0.9333,false
+Kurrent Transcriber 1B †,"Kurrent Transcriber 1B (13fragments/kurrent-transcriber-1b, v1)",open weights,false,1005647872,0.0713,0.8333,false

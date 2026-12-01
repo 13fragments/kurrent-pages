@@ -57,6 +57,21 @@ outputs for scoring.
 - Ground truth and entity annotations are **not** published. Scoring happens
   offline against the private ground truth; only aggregates are published.
 
+- **Scope:** uncropped held-out archival pages (`1565–1948`) for end-to-end engine benchmarking. Out of scope: training
+  or validation use (strict evaluation-only terms), line-cropped inputs, silent spelling modernization, and ranking
+  maintainer models as benchmark leader (`†` entries stay unranked).
+
+**Try your pipeline on one tiny (`374 KB`) public-domain practice page before downloading this gated split:**
+
+```sh
+curl -sLO https://raw.githubusercontent.com/13fragments/kurrent-pages/main/practice/images/P01.jpg
+```
+
+See all [7 public practice pages](https://github.com/13fragments/kurrent-pages/tree/main/practice), the
+[Pareto trade-off charts on kurrentpages.org](https://kurrentpages.org/#results) ([size CSV](https://kurrentpages.org/assets/pareto_size_cer.csv),
+[recall CSV](https://kurrentpages.org/assets/pareto_recall_cer.csv)), and the full capability matrix on the
+[benchmark repository](https://github.com/13fragments/kurrent-pages#capability--requirements-matrix).
+
 ## How this benchmark differs
 
 - **Diplomatic transcription, with no silent cleanup.** 36 Kurrent and Sütterlin pages were

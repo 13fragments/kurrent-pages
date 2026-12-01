@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" role="img" aria-label="Normalized CER versus parameter count for ranked open models">
+<rect width="920" height="500" rx="8" fill="#fdfdfb" stroke="#dde0d6"/>
+<g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="28" y="34" font-size="18" font-weight="700" fill="#141815">Kurrent Pages v1.0: ranked open-model accuracy vs. size</text>
+<text x="28" y="54" font-size="12" fill="#5b635c">Median normalized CER on 53 sealed pages (lower-left is better). Ranked frontier connects LightOnOCR-HGH (w/ image step) and Kraken.</text>
+<rect x="84.0" y="88.0" width="802.0" height="324.0" fill="#f7f8f4" stroke="#cdd1c5"/>
+<line x1="84.0" y1="412.0" x2="886.0" y2="412.0" stroke="#dde0d6"/>
+<text x="74.0" y="416.0" font-size="11" fill="#5b635c" text-anchor="end">0.00</text>
+<line x1="84.0" y1="343.8" x2="886.0" y2="343.8" stroke="#dde0d6"/>
+<text x="74.0" y="347.8" font-size="11" fill="#5b635c" text-anchor="end">0.20</text>
+<line x1="84.0" y1="275.6" x2="886.0" y2="275.6" stroke="#dde0d6"/>
+<text x="74.0" y="279.6" font-size="11" fill="#5b635c" text-anchor="end">0.40</text>
+<line x1="84.0" y1="207.4" x2="886.0" y2="207.4" stroke="#dde0d6"/>
+<text x="74.0" y="211.4" font-size="11" fill="#5b635c" text-anchor="end">0.60</text>
+<line x1="84.0" y1="139.2" x2="886.0" y2="139.2" stroke="#dde0d6"/>
+<text x="74.0" y="143.2" font-size="11" fill="#5b635c" text-anchor="end">0.80</text>
+<line x1="84.0" y1="105.1" x2="886.0" y2="105.1" stroke="#dde0d6"/>
+<text x="74.0" y="109.1" font-size="11" fill="#5b635c" text-anchor="end">0.90</text>
+<line x1="121.7" y1="88.0" x2="121.7" y2="412.0" stroke="#dde0d6" stroke-dasharray="2,3"/>
+<text x="121.7" y="432.0" font-size="11" fill="#5b635c" text-anchor="middle">4M</text>
+<line x1="195.2" y1="88.0" x2="195.2" y2="412.0" stroke="#dde0d6" stroke-dasharray="2,3"/>
+<text x="195.2" y="432.0" font-size="11" fill="#5b635c" text-anchor="middle">10M</text>
+<line x1="379.9" y1="88.0" x2="379.9" y2="412.0" stroke="#dde0d6" stroke-dasharray="2,3"/>
+<text x="379.9" y="432.0" font-size="11" fill="#5b635c" text-anchor="middle">100M</text>
+<line x1="564.6" y1="88.0" x2="564.6" y2="412.0" stroke="#dde0d6" stroke-dasharray="2,3"/>
+<text x="564.6" y="432.0" font-size="11" fill="#5b635c" text-anchor="middle">1B</text>
+<line x1="652.7" y1="88.0" x2="652.7" y2="412.0" stroke="#dde0d6" stroke-dasharray="2,3"/>
+<text x="652.7" y="432.0" font-size="11" fill="#5b635c" text-anchor="middle">3B</text>
+<line x1="749.3" y1="88.0" x2="749.3" y2="412.0" stroke="#dde0d6" stroke-dasharray="2,3"/>
+<text x="749.3" y="432.0" font-size="11" fill="#5b635c" text-anchor="middle">10B</text>
+<line x1="837.4" y1="88.0" x2="837.4" y2="412.0" stroke="#dde0d6" stroke-dasharray="2,3"/>
+<text x="837.4" y="432.0" font-size="11" fill="#5b635c" text-anchor="middle">30B</text>
+<text x="485.0" y="454.0" font-size="12" fill="#5b635c" text-anchor="middle">Model parameters (log scale)</text>
+<text x="24" y="250.0" font-size="12" fill="#5b635c" transform="rotate(-90 24 250.0)" text-anchor="middle">Median normalized CER (lower is better)</text>
+<polyline fill="none" stroke="#25604c" stroke-width="2.2" stroke-dasharray="5,4" points="122.6,168.4 123.3,312.5 565.0,386.4"/>
+<circle cx="565.0" cy="386.4" r="6" fill="#25604c" stroke="#fdfdfb" stroke-width="1.8"/>
+<text x="575.0" y="394.4" font-size="10.5" font-weight="700" fill="#25604c" text-anchor="start">LightOnOCR-HGH (img step)</text>
+<circle cx="565.0" cy="381.3" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="575.0" y="371.3" font-size="10.5" font-weight="400" fill="#141815" text-anchor="start">LightOnOCR-HGH (uncropped)</text>
+<circle cx="670.7" cy="323.9" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="660.7" y="327.9" font-size="10.5" font-weight="400" fill="#141815" text-anchor="end">CHURRO 3B</text>
+<circle cx="840.7" cy="313.0" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="830.7" y="325.0" font-size="10.5" font-weight="400" fill="#141815" text-anchor="end">Gemma 4 31B</text>
+<circle cx="123.3" cy="312.5" r="6" fill="#25604c" stroke="#fdfdfb" stroke-width="1.8"/>
+<text x="133.3" y="308.5" font-size="10.5" font-weight="700" fill="#25604c" text-anchor="start">Kraken german-xix (4.1M)</text>
+<circle cx="831.2" cy="294.1" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="821.2" y="286.1" font-size="10.5" font-weight="400" fill="#141815" text-anchor="end">Qwen3.5-27B</text>
+<circle cx="565.0" cy="289.6" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="555.0" y="292.6" font-size="10.5" font-weight="400" fill="#141815" text-anchor="end">LightOnOCR-3-1B</text>
+<circle cx="685.9" cy="284.2" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="675.9" y="288.2" font-size="10.5" font-weight="400" fill="#141815" text-anchor="end">LightOnOCR-3-4B</text>
+<circle cx="734.2" cy="262.0" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="744.2" y="266.0" font-size="10.5" font-weight="400" fill="#141815" text-anchor="start">olmOCR-2-7B</text>
+<circle cx="688.0" cy="254.8" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="678.0" y="256.8" font-size="10.5" font-weight="400" fill="#141815" text-anchor="end">Qwen3.5-4B</text>
+<circle cx="688.0" cy="253.5" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<circle cx="587.2" cy="228.5" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="577.2" y="232.5" font-size="10.5" font-weight="400" fill="#141815" text-anchor="end">GLM-OCR</text>
+<circle cx="684.1" cy="228.0" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<circle cx="684.1" cy="213.8" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="694.1" y="216.8" font-size="10.5" font-weight="400" fill="#141815" text-anchor="start">Qwen3-VL-4B</text>
+<circle cx="122.6" cy="168.4" r="6" fill="#25604c" stroke="#fdfdfb" stroke-width="1.8"/>
+<text x="132.6" y="172.4" font-size="10.5" font-weight="700" fill="#25604c" text-anchor="start">Kraken rec_bohemica (4.0M)</text>
+<circle cx="653.7" cy="156.9" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="643.7" y="160.9" font-size="10.5" font-weight="400" fill="#141815" text-anchor="end">dots.ocr</text>
+<circle cx="662.5" cy="138.3" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="672.5" y="142.3" font-size="10.5" font-weight="400" fill="#141815" text-anchor="start">DeepSeek-OCR-2</text>
+<circle cx="661.2" cy="115.9" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="671.2" y="119.9" font-size="10.5" font-weight="400" fill="#141815" text-anchor="start">DeepSeek-OCR</text>
+<circle cx="174.7" cy="102.8" r="4.8" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="184.7" y="106.8" font-size="10.5" font-weight="400" fill="#141815" text-anchor="start">Calamari 2.3.1 (7.7M)</text>
+<circle cx="36" cy="472" r="5" fill="#25604c"/>
+<text x="48" y="476" font-size="11" fill="#141815">Ranked Pareto frontier (open models)</text>
+<circle cx="282" cy="472" r="4.5" fill="#fdfdfb" stroke="#2c5d8a" stroke-width="1.8"/>
+<text x="294" y="476" font-size="11" fill="#5b635c">Other ranked open model</text>
+<text x="28" y="493" font-size="10.5" fill="#5b635c">Prompt-hint labels omitted for clarity; CSV also lists Tesseract 5.5.2 (12.9 MB), commercial, frontier (‡), and unranked maintainer († 0.071).</text>
+</g></svg>

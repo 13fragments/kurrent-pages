@@ -10,6 +10,38 @@ manifest, the evaluation harness, the engine adapters, and the leaderboard. It
 holds no ground truth: the 53 scored pages are scored offline against a private,
 double-keyed transcription.
 
+## Scope
+
+This benchmark evaluates end-to-end transcription from uncropped page images across 53 sealed, double-keyed archival
+pages (1565–1948). Only aggregate metrics are published.
+
+- **In scope:** whole-page transcription quality (`cer_norm` and long-`ſ` `cer_dipl`), hard-strata robustness, named
+  entity recall, and fabrication checks across open weights, commercial HTR, and dated frontier models.
+- **Out of scope:** line-crop evaluation, silent orthographic modernization, redistributing held-out transcriptions, or
+  ranking maintainer models as benchmark leader (maintainer entries remain unranked `†`; see
+  [disclosure](https://kurrentpages.org/#disclosure)).
+
+## Capability & requirements matrix
+
+| Requirement | Open weights | Commercial HTR | Frontier VLM `‡` |
+|---|---|---|---|
+| Runs offline locally | Yes (`4M–31B` params) | No (hosted API) | No (vendor CLI / API) |
+| Whole-page input | Yes | Yes | Yes |
+| Diplomatic long `ſ` preserved | Varies (scored on `cer_dipl`) | Partial (often normalizes `ſ`) | Prompt-guided |
+| Sealed unseen ground truth | Yes (`53` pages) | Yes (`53` pages) | Yes (training off) |
+| Leaderboard status | Ranked (maintainer `†` unranked) | Ranked (dated run) | Unranked `‡` |
+
+## Pareto trade-offs (ranked engines)
+
+LightOnOCR-HGH (`1.01B`, with image step) anchors the ranked open-model frontier (`0.075` median `cer_norm`, `0.833`
+entity recall), while Transkribus German Genius (`0.131`, `0.850`) and Text Titan II (`0.169`, `0.857`) trade higher
+CER for slightly higher entity recall. Maintainer-built models (`†`) stay unranked.
+
+![Ranked open-model accuracy versus parameter count](site/public/assets/pareto_size_cer.png)
+
+Download data: [size vs. CER CSV](site/public/assets/pareto_size_cer.csv) · [PNG](site/public/assets/pareto_size_cer.png) · [SVG](site/public/assets/pareto_size_cer.svg) ·
+[recall vs. CER CSV](site/public/assets/pareto_recall_cer.csv) · [PNG](site/public/assets/pareto_recall_cer.png) · [SVG](site/public/assets/pareto_recall_cer.svg)
+
 ## How this benchmark differs
 
 - **Diplomatic transcription, with no silent cleanup.** 36 Kurrent and Sütterlin pages were
@@ -73,6 +105,15 @@ See [docs/REPOSITORY_BOUNDARIES.md](docs/REPOSITORY_BOUNDARIES.md) before moving
 data between repositories.
 
 ## Quick start
+
+Inspect a single `374 KB` public-domain practice scan (`1829` Kurrent letter) from any directory before downloading the gated evaluation split:
+
+```sh
+curl -sLO https://raw.githubusercontent.com/13fragments/kurrent-pages/main/practice/images/P01.jpg
+uv run https://huggingface.co/13fragments/kurrent-transcriber-1b/resolve/main/transcribe.py --example --raw
+```
+
+Run the local harness checks and page manifest:
 
 ```sh
 uv sync
