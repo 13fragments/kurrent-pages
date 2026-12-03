@@ -1,0 +1,167 @@
+/* Generated from the 13fragments Space style kit. Do not edit this copy. */
+/* 13fragments Space tokens and base elements for static Spaces.
+   The variable names and values are those of Gradio's Soft theme (Gradio 6.29), so a static
+   Space looks like the Gradio demo. Light by default; dark from the system setting or from
+   Hugging Face's ?__theme=dark (pages set data-theme from it). */
+
+:root {
+  --body-background-fill: #f9fafb;
+  --background-fill-secondary: #f3f4f6;
+  --block-background-fill: #ffffff;
+  --border-color-primary: #e5e7eb;
+  --body-text-color: #1f2937;
+  --body-text-color-subdued: #6b7280;
+  --link-text-color: #4f46e5;
+  --link-text-color-hover: #4338ca;
+  --button-primary-background-fill: #6366f1;
+  --button-primary-background-fill-hover: #818cf8;
+  --button-primary-text-color: #ffffff;
+  --button-secondary-background-fill: #ffffff;
+  --button-secondary-text-color: #1f2937;
+  --block-label-background-fill: #e0e7ff;
+  --block-label-text-color: #4f46e5;
+  --input-background-fill: #ffffff;
+  --code-background-fill: #f3f4f6;
+  --table-head-fill: #f9fafb;
+  --row-hover-fill: #f9fafb;
+  --error-text-color: #b91c1c;
+  --font-sans: "Source Sans 3", "Source Sans Pro", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --body-background-fill: #0b0f19;
+    --background-fill-secondary: #111827;
+    --block-background-fill: #1f2937;
+    --border-color-primary: #374151;
+    --body-text-color: #f3f4f6;
+    --body-text-color-subdued: #9ca3af;
+    --link-text-color: #818cf8;
+    --link-text-color-hover: #a5b4fc;
+    --button-primary-background-fill: #4f46e5;
+    --button-primary-background-fill-hover: #6366f1;
+    --button-secondary-background-fill: #4b5563;
+    --button-secondary-text-color: #ffffff;
+    --block-label-background-fill: #4f46e5;
+    --block-label-text-color: #ffffff;
+    --input-background-fill: #374151;
+    --code-background-fill: #111827;
+    --table-head-fill: #111827;
+    --row-hover-fill: #111827;
+    --error-text-color: #f87171;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --body-background-fill: #0b0f19;
+  --background-fill-secondary: #111827;
+  --block-background-fill: #1f2937;
+  --border-color-primary: #374151;
+  --body-text-color: #f3f4f6;
+  --body-text-color-subdued: #9ca3af;
+  --link-text-color: #818cf8;
+  --link-text-color-hover: #a5b4fc;
+  --button-primary-background-fill: #4f46e5;
+  --button-primary-background-fill-hover: #6366f1;
+  --button-secondary-background-fill: #4b5563;
+  --button-secondary-text-color: #ffffff;
+  --block-label-background-fill: #4f46e5;
+  --block-label-text-color: #ffffff;
+  --input-background-fill: #374151;
+  --code-background-fill: #111827;
+  --table-head-fill: #111827;
+  --row-hover-fill: #111827;
+  --error-text-color: #f87171;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--body-background-fill); color: var(--body-text-color);
+  font: 400 15px/1.55 var(--font-sans); }
+main { max-width: 1120px; margin: 0 auto; padding: 16px 16px 40px; display: flex; flex-direction: column;
+  gap: 16px; }
+main.narrow { max-width: 880px; }
+h2 { font-size: 1.25rem; font-weight: 600; margin: 8px 0 0; }
+p { margin: 0 0 10px; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--link-text-color); text-decoration: none; }
+a:hover { color: var(--link-text-color-hover); text-decoration: underline; }
+code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+code { background: var(--code-background-fill); border-radius: 4px; padding: 0 4px; }
+.muted, .note { color: var(--body-text-color-subdued); font-size: 0.92rem; }
+
+button { font: 600 15px/1.2 var(--font-sans); padding: 10px 18px; border-radius: 6px; cursor: pointer;
+  border: 1px solid transparent; background: var(--button-primary-background-fill);
+  color: var(--button-primary-text-color); }
+button:hover:not(:disabled) { background: var(--button-primary-background-fill-hover); }
+button.secondary { background: var(--button-secondary-background-fill); color: var(--button-secondary-text-color);
+  border-color: var(--border-color-primary); font-weight: 400; }
+button.secondary:hover:not(:disabled) { background: var(--background-fill-secondary); }
+button:disabled { opacity: 0.6; cursor: default; }
+.space-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.space-chips button { background: var(--button-secondary-background-fill); color: var(--button-secondary-text-color);
+  border-color: var(--border-color-primary); font-weight: 400; font-size: 0.9rem; padding: 4px 10px; }
+.space-chips button:hover:not(:disabled) { background: var(--background-fill-secondary); }
+
+textarea, input[type="text"], select { width: 100%; font: 400 15px/1.5 var(--font-sans); padding: 10px 12px;
+  color: var(--body-text-color); background: var(--input-background-fill);
+  border: 1px solid var(--border-color-primary); border-radius: 4px; }
+textarea { resize: vertical; }
+textarea:focus, input:focus, select:focus, button:focus-visible { outline: 2px solid var(--link-text-color);
+  outline-offset: 1px; }
+
+.frame { overflow-x: auto; border: 1px solid var(--border-color-primary); border-radius: 8px;
+  background: var(--block-background-fill); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--border-color-primary); text-align: left; }
+th { font: 600 12px/1.3 var(--font-mono); background: var(--table-head-fill); vertical-align: bottom; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--row-hover-fill); }
+
+footer { padding-top: 12px; border-top: 1px solid var(--border-color-primary); font-size: 0.9rem;
+  color: var(--body-text-color-subdued); }
+footer p { margin: 0 0 6px; }
+
+/* 13fragments Space components: header, notice, link bar, panel, label.
+   Shared by the Gradio demo (which supplies these variables through gr.themes.Soft)
+   and the static Spaces (which get them from space-tokens.css). Edit here, then run
+   sync_space_style.py. Do not edit the copies in the Spaces. */
+
+.space-header { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: stretch;
+  border: 1px solid var(--border-color-primary); border-radius: 12px; overflow: hidden;
+  background: var(--block-background-fill); }
+.space-header.plain { grid-template-columns: minmax(0, 1fr); }
+.space-header-text { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.space-header-text h1 { margin: 0; font-size: 2.1rem; line-height: 1.15; font-weight: 600;
+  color: var(--body-text-color); }
+.space-header-text p { margin: 0; font-size: 1.05rem; line-height: 1.5; color: var(--body-text-color); }
+.space-header-text .space-meta { font-size: 0.9rem; color: var(--body-text-color-subdued); }
+.space-header-scan { width: 100%; height: 100%; max-height: 240px; object-fit: cover; object-position: center;
+  display: block; }
+
+.space-notice { padding: 10px 14px; border: 1px solid var(--border-color-primary); border-radius: 8px;
+  background: var(--background-fill-secondary); font-size: 0.95rem; line-height: 1.6;
+  color: var(--body-text-color); }
+.space-links { text-align: center; padding: 8px 0; border: 1px solid var(--border-color-primary);
+  border-radius: 8px; font-size: 0.95rem; color: var(--body-text-color-subdued); }
+.space-links a { margin: 0 12px; font-weight: 600; white-space: nowrap; }
+.space-notice a, .space-links a { color: var(--link-text-color); text-decoration: none; padding: 0; }
+.space-notice a:hover, .space-links a:hover { color: var(--link-text-color-hover); text-decoration: underline; }
+
+.space-panel { background: var(--block-background-fill); border: 1px solid var(--border-color-primary);
+  border-radius: 8px; padding: 16px; }
+.space-label { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 4px;
+  background: var(--block-label-background-fill); color: var(--block-label-text-color);
+  font-size: 12px; font-weight: 600; }
+.space-panel > .space-label:first-child { margin-bottom: 10px; }
+.space-status { margin: 10px 0 0; font-size: 0.92rem; color: var(--body-text-color-subdued); }
+
+@media (max-width: 720px) {
+  .space-header { grid-template-columns: minmax(0, 1fr); }
+  .space-header-scan { max-height: 140px; }
+  .space-header-text { padding: 20px; }
+  .space-header-text h1 { font-size: 1.8rem; }
+  .space-links a { margin: 0 6px; }
+}
