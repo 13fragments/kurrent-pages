@@ -127,6 +127,9 @@ async function main() {
       const kind = table.dataset.results;
       if (kind === "summary") renderMetricTable(table, data, SUMMARY_COLS, false);
       if (kind === "full") renderMetricTable(table, data, FULL_COLS, true);
+      if (kind === "scorecard" && window.KurrentScorecard) {
+        window.KurrentScorecard.render({ table, controls: document.querySelector(`[data-controls="${table.id}"]`), data, idPrefix: table.id });
+      }
       if (kind === "strata") renderStrataTable(table, data.rows);
       if (kind === "strata-unranked") renderStrataTable(table, [...(data.self_reported_rows ?? []), ...(data.frontier_rows ?? [])]);
     }

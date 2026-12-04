@@ -3,111 +3,163 @@
 # scripts/build_leaderboard.py writes leaderboard.json and LEADERBOARD.md from these rows.
 # `section: frontier` puts a row in the frontier reference section (`frontier_rows`).
 # `section: self_reported` puts a row in the self-reported section (`self_reported_rows`).
+# `kind`: handwriting (trained for handwritten text), ocr (document OCR model), vlm (general
+# vision-language model), or print (print OCR engine). `params`: parameter count from the
+# Hugging Face safetensors metadata at the pinned revision or the inspected CRNN checkpoint;
+# null for closed services and engines without a comparable count (as in render_pareto_assets.py).
 version: "Kurrent Pages Benchmark v1.0"
-harness_tag: "v1.0.8 (every row rescored from its stored outputs on 2026-12-01; each engine ran with the harness tag of the release that added it)"
+harness_tag: "v1.0.9 (every row rescored from its stored outputs on 2026-12-03 and 2026-12-04; each engine ran with the harness tag of the release that added it)"
 rows:
   - aggregates: 20260924-112302_sealed__transkribus_german_genius
     engine: Transkribus German Genius (Super Model, model ID 265149)
     category: commercial reference, run 2026-09-24
     access: commercial service
+    kind: handwriting
+    params: null
   - aggregates: 20260924-112302_sealed__transkribus_text_titan_ii
     engine: Transkribus Text Titan II (model ID 579509)
     category: commercial reference, run 2026-09-24
     access: commercial service
+    kind: handwriting
+    params: null
   - aggregates: 20260924-112302_sealed__churro
     engine: CHURRO 3B (stanford-oval/churro-3B)
     category: open VLM, zero-shot
     access: open weights
+    kind: ocr
+    params: 3754622976
   - aggregates: 20260924-112302_sealed__olmocr2_7b
     engine: olmOCR-2-7B-1025 (BF16)
     category: open VLM, zero-shot
     access: open weights
+    kind: ocr
+    params: 8292166656
   - aggregates: 20260924-112302_sealed__qwen35_4b
     engine: Qwen3.5-4B
     category: open VLM, zero-shot
     access: open weights
+    kind: vlm
+    params: 4659865088
   - aggregates: 20260924-112302_sealed__qwen35_4b_hint
     engine: Qwen3.5-4B, script-hint prompt
     category: open VLM, zero-shot
     access: open weights
+    kind: vlm
+    params: 4659865088
   - aggregates: 20260924-112302_sealed__qwen3vl_4b
     engine: Qwen3-VL-4B-Instruct
     category: open VLM, zero-shot
     access: open weights
+    kind: vlm
+    params: 4437815808
   - aggregates: 20260924-112302_sealed__qwen3vl_4b_hint
     engine: Qwen3-VL-4B-Instruct, script-hint prompt
     category: open VLM, zero-shot
     access: open weights
+    kind: vlm
+    params: 4437815808
   - aggregates: 20260924-112302_sealed__kraken_kurrent
     engine: Kraken 7.0, rec_bohemica model (Zenodo 11673242)
     category: open CRNN pipeline
     access: open source
+    kind: handwriting
+    params: 4047400
   - aggregates: 20260924-112302_sealed__tesseract_fraktur
     engine: Tesseract 5.5.2, deu_latf (tessdata_best)
     category: open CRNN pipeline
     access: open source
+    kind: print
+    params: null
   - aggregates: 20260924-112302_sealed__calamari_fraktur
     engine: Calamari 2.3.1, fraktur_historical
     category: open CRNN pipeline
     access: open source
+    kind: print
+    params: 7740955
   # Added in v1.0.4: one sealed gold run, 2026-11-17 (§10), scored with harness v1.0.4.
   - aggregates: 20261117-114437_merge_gold_sealed__lighton_hgh
     engine: LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), uncropped scans, maintainer settings
     category: open VLM, fine-tuned on Kurrent
     access: open weights
+    kind: handwriting
+    params: 1005647872
   # Added in v1.0.6: one sealed gold run at the model author's request, 2026-11-19 (§10), scored with harness v1.0.5.
   - aggregates: 20261119-121555_hgh_fp_v16_sealed__lighton_hgh_fp_v16
     engine: LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), with the image step of Kurrent Transcriber 1B
     category: open VLM, fine-tuned on Kurrent; run by the maintainer at the author's request
     access: open weights
+    kind: handwriting
+    params: 1005647872
   # Added in v1.0.5: maintainer runs of open models, batch 1, 2026-11-19 (§10), scored with harness v1.0.5.
   - aggregates: 20261119-073625_batch1_vlm_sealed__lightonocr3_1b_card
     engine: LightOnOCR-3-1B (lightonai/LightOnOCR-3-1B, revision 23d54408), model card settings
     category: open VLM, zero-shot; run by the maintainer
     access: open weights
+    kind: ocr
+    params: 1005647872
   - aggregates: 20261119-073625_batch1_vlm_sealed__lightonocr3_4b_card
     engine: LightOnOCR-3-4B (lightonai/LightOnOCR-3-4B, revision b71010f0), model card settings
     category: open VLM, zero-shot; run by the maintainer
     access: open weights
+    kind: ocr
+    params: 4539265536
   - aggregates: 20261119-054405_batch1_lines_sealed__kraken_german_xix_v1
     engine: Kraken 7.0, kraken-german-xix-v1 model (dh-unibe/kraken-german-xix-v1, revision 945658d6)
     category: open CRNN pipeline; run by the maintainer
     access: open source
+    kind: handwriting
+    params: 4083089
   # Added in v1.0.7: maintainer runs of open models, batch 3, 2026-11-25 and 2026-11-26 (§10), scored with harness v1.0.7.
   - aggregates: 20261126-081705_batch3_a2_sealed__gemma4_31b
     engine: Gemma 4 31B (google/gemma-4-31B-it, revision 842da379), benchmark zero-shot settings
     category: open VLM, zero-shot; run by the maintainer
     access: open weights
+    kind: vlm
+    params: 31273088876
   - aggregates: 20261126-100222_batch3_a3_sealed__qwen35_27b
     engine: Qwen3.5-27B (Qwen/Qwen3.5-27B, revision 81a287ca), benchmark zero-shot settings
     category: open VLM, zero-shot; run by the maintainer
     access: open weights
+    kind: vlm
+    params: 27781427952
   - aggregates: 20261125-202609_batch3_b2_sealed__glm_ocr_sdk
     engine: GLM-OCR (zai-org/GLM-OCR, revision 2e85a628), GLM-OCR SDK 0.1.5 defaults
     category: open OCR model, zero-shot; run by the maintainer
     access: open weights
+    kind: ocr
+    params: 1325258240
   - aggregates: 20261125-202609_batch3_b2_sealed__dots_ocr_parser
     engine: dots.ocr (dots-studio/dots.ocr, revision c0111ce6), authors' parser defaults
     category: open OCR model, zero-shot; run by the maintainer
     access: open weights
+    kind: ocr
+    params: 3039179264
   - aggregates: 20261125-175130_batch3_b1_sealed__deepseek_ocr2_free
     engine: DeepSeek-OCR-2 (deepseek-ai/DeepSeek-OCR-2, revision aaa02f38), "Free OCR." prompt
     category: open OCR model, zero-shot; run by the maintainer
     access: open weights
+    kind: ocr
+    params: 3389119360
   - aggregates: 20261125-175130_batch3_b1_sealed__deepseek_ocr_free
     engine: DeepSeek-OCR (deepseek-ai/DeepSeek-OCR, revision 9f30c71f), model card settings, "Free OCR." prompt
     category: open OCR model, zero-shot; run by the maintainer
     access: open weights
+    kind: ocr
+    params: 3336106240
   # Frontier reference: a separate section, not ranked with the rows above.
   - aggregates: 20261031-155542_fable51_max_sealed__fable51_max
     engine: Claude Fable 5.1 (claude-fable-5-1, effort max, Claude Code CLI)
     category: frontier VLM reference, run 2026-10-31
     access: commercial service
+    kind: vlm
+    params: null
     section: frontier
   - aggregates: 20261106-210056_gpt6_astra_max_sealed__gpt6_astra_max
     engine: GPT-6-Astra (gpt-6-astra, reasoning effort max, Codex CLI)
     category: frontier VLM reference, run 2026-11-06
     access: commercial service
+    kind: vlm
+    params: null
     section: frontier
   # Self-reported: models that the benchmark maintainer built. A separate section, not ranked (§10, 2026-11-25).
   # Added in v1.0.4 from the sealed run of 2026-11-17 (§10), scored with harness v1.0.4.
@@ -115,4 +167,6 @@ rows:
     engine: Kurrent Transcriber 1B (13fragments/kurrent-transcriber-1b, v1)
     category: open VLM, fine-tuned on Kurrent; published by the benchmark maintainer
     access: open weights
+    kind: handwriting
+    params: 1005647872
     section: self_reported

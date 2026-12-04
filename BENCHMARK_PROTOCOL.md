@@ -1808,6 +1808,40 @@ lucky subset while most pages collapsed.
     Text Titan II leaves the ranked Pareto frontier of entity recall against CER.
   - **Version.** The benchmark version stays v1.0. OCR scores compare across v1.0.0 to v1.0.8; entity recall
     compares only from v1.0.8 on.
+* **2026-12-03 — More metrics for reading; release v1.0.9 (§5, §6, §11).** Owner decisions in session
+  (2026-12-03): "add all the new metrics and expand the table on the benchmark", on the Hugging Face Space,
+  kurrentpages.org, and 13fragments.com. The model is the scorecard of the BHL OCR Leaderboard (finebooks).
+  - **Metrics.** Aggregates for reading only. The rank order stays the median `cer_norm` (§6), and no existing
+    metric changes. Code: `harness/board_metrics.py`; word counts per page in `harness/scoring.py`.
+    - `cer_norm_micro`: the character edits of all scored pages, summed, divided by their summed normalized
+      reference length.
+    - `token_recall_micro` and `token_overextraction_micro`: the normalized words of `cer_norm` on each side,
+      compared as multisets (order-free). Recall is the matched reference words over all reference words;
+      over-extraction is the unmatched output words over all output words. Both are summed over pages before the
+      division. An engine with no output word over-extracts 0.
+    - `cer_norm_median_ci95`: the 2.5th and 97.5th percentiles of the median `cer_norm` over 10,000 bootstrap
+      resamples of the source volumes (20), with a fixed seed. Published only for the overall group and only with
+      at least 5 volumes: like a median, each bound is one page's score or the mean of two.
+    - All of them read the text as scored, after the output map and, on cut pages, the loop guard (§10,
+      2026-10-16). The existing count of loop-guard cuts is shown as a column.
+    - `rows.yml` gets two labels per row: `kind` (handwriting model, document OCR model, general VLM, print OCR
+      engine) and `params` (from the counts of `scripts/render_pareto_assets.py`: safetensors metadata at the
+      pinned revision or the inspected CRNN checkpoint; null for closed services and Tesseract).
+  - **Failure modes checked before the code.** An empty output (recall 0, over-extraction 0, counted in the
+    micro CER as deletions); a run-gap page (scored with an empty output, as for the median); annex pages (scored
+    apart, never in these sums); a missing word count in an old score file (the token metrics are then null, not
+    0); a different bootstrap draw (fixed seed, volumes in sorted order); a change to an existing aggregate (the
+    rescore gate below).
+  - **Not added.** Hallucination on blank pages: the gold set has no blank page, and the two annex pages hold
+    incidental text, so they cannot measure it (§10, 2026-10-18). A furniture-policy column: archival pages have
+    few running heads or page numbers. Per-language columns: the set has one language; the strata do that job.
+    Speed: the stored durations come from different GPUs and services.
+  - **Rescore.** The stored outputs of the 25 leaderboard rows were copied from `evals/release_v1/rescore_v108/`
+    to `rescore_v109/` and scored with `harness report --aggregates-only` from a clean worktree. No engine ran again
+    and no maintainer model made a gold request. Gate: every aggregate published in v1.0.8 is unchanged.
+    Result (2026-12-04, harness commit `c6cb96d`): passed. All 25 rows match v1.0.8 in every published key except
+    the harness commit, and the page-ID check is clean for all 25.
+  - **Version.** The benchmark version stays v1.0; every score compares with v1.0.8.
 
 ## 11. Release, versioning, and distribution (added 2026-07-09)
 

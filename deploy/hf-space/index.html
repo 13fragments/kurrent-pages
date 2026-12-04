@@ -52,6 +52,37 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margi
 dt { font-weight: 600; }
 dd { margin: 0; }
 .status { padding: 16px; color: var(--body-text-color-subdued); text-align: left; }
+/* Scorecard (scorecard.js): filters, sortable headings, 95 % interval bars, detail rows. */
+.scorecard-controls { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 10px; font-size: 14px; }
+.scorecard-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.scorecard-filter-label { color: var(--body-text-color-subdued); margin-right: 4px; }
+.scorecard-filter button { font: inherit; font-size: 13px; color: var(--button-secondary-text-color); background: var(--button-secondary-background-fill);
+  border: 1px solid var(--border-color-primary); border-radius: 8px; padding: 1px 10px; cursor: pointer; }
+.scorecard-filter button:hover { background: var(--row-hover-fill); }
+.scorecard-filter button[aria-pressed="true"] { color: var(--block-label-text-color); background: var(--block-label-background-fill);
+  border-color: color-mix(in oklch, var(--link-text-color) 40%, transparent); }
+th .scorecard-sort { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+th .scorecard-sort:hover { color: var(--link-text-color); }
+.scorecard-arrow { display: inline-block; min-width: 1em; font-size: 9px; padding-left: 3px; color: var(--link-text-color); }
+.ci-cell { display: inline-flex; align-items: center; gap: 8px; }
+.ci-bar { flex: none; overflow: visible; }
+.ci-axis { stroke: var(--border-color-primary); stroke-width: 1; }
+.ci-range { fill: color-mix(in oklch, var(--link-text-color) 22%, transparent); stroke: var(--link-text-color); stroke-width: .6; }
+.ci-median { stroke: var(--body-text-color); stroke-width: 1.4; }
+.scorecard-expand { font: inherit; color: var(--body-text-color); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.scorecard-expand:hover { color: var(--link-text-color); }
+.scorecard-expand::before { content: "▸"; display: inline-block; width: 1em; color: var(--body-text-color-subdued); }
+.scorecard-expand[aria-expanded="true"]::before { content: "▾"; }
+.scorecard-mark { margin-left: .2em; color: var(--amber-text); }
+.scorecard-settings { display: block; padding-left: 1em; font-weight: 400; font-size: 12.5px; color: var(--body-text-color-subdued); }
+tr.group th { text-align: left; font: 600 14px/1.4 var(--font-sans); color: var(--body-text-color-subdued); background: var(--table-head-fill); }
+tr.scorecard-detail td, tr.scorecard-detail:hover td { background: var(--background-fill-secondary); text-align: left; white-space: normal; font-family: var(--font-sans); }
+.scorecard-detail-body { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(280px, 400px); gap: 12px 28px; padding: 4px 0 8px 1em; }
+.scorecard-facts { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 0; font-size: 14px; max-width: none; }
+.scorecard-facts dt { font-weight: 400; color: var(--body-text-color-subdued); }
+table.scorecard-strata { font-size: 13px; }
+table.scorecard-strata th, table.scorecard-strata td { padding: 2px 8px; }
+@media (max-width: 760px) { .scorecard-detail-body { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {
   td.engine { min-width: 160px; }
   dl { grid-template-columns: 1fr; }
@@ -90,6 +121,7 @@ if (theme === "dark" || theme === "light") document.documentElement.dataset.them
   <section>
     <h2>Overall</h2>
     <p class="note" id="meta">Lower CER is better. The best value in each column is green.</p>
+    <div class="scorecard-controls" id="overall-controls"></div>
     <div class="frame"><table id="overall"><tbody><tr><td class="status">Loading the results.</td></tr></tbody></table></div>
   </section>
 
@@ -118,11 +150,17 @@ if (theme === "dark" || theme === "light") document.documentElement.dataset.them
   <section class="space-panel">
     <span class="space-label">Metrics</span>
     <dl>
-      <dt>CER</dt><dd>Normalized character error rate. Lower is better.</dd>
+      <dt>CER</dt><dd>Normalized character error rate, the median over the 53 pages. Lower is better. The rank order uses this number.</dd>
+      <dt>95% interval</dt><dd>The bar after each CER. It spans the range of the median over 10,000 resamples of the 20 source volumes, on a scale from 0 to 1. Where two bars overlap, the order of the two engines is not settled.</dd>
+      <dt>CER micro</dt><dd>All character errors divided by all reference characters. Long pages count more, and one runaway output can lift it above 1.</dd>
+      <dt>Hard strata</dt><dd>The 33 pages in the hard strata.</dd>
+      <dt>Word recall</dt><dd>Share of the words in the ground truth that the output also holds, in any order.</dd>
+      <dt>Extra words</dt><dd>Share of the words in the output that the ground truth does not hold: misreadings, repeats, and invented text.</dd>
       <dt>Entity recall</dt><dd>Share of the persons, places, and dates in the ground truth that appear in the output.</dd>
       <dt>Seg-fail</dt><dd>Share of pages with a CER above 0.75 or an empty output.</dd>
-      <dt>Hard strata</dt><dd>The 33 pages in the hard strata.</dd>
+      <dt>Loop cuts</dt><dd>Pages where the output stopped at the token limit inside a repetition loop. The loop is cut before scoring.</dd>
       <dt>Fabrication flags</dt><dd>Pages where long insertions are more than 10% of the text. A script sets this flag. Nobody has reviewed the flagged pages.</dd>
+      <dt>Kind and size</dt><dd>What the engine was built for, and the parameter count of its pinned revision. Closed services have no count.</dd>
     </dl>
     <p class="note">We publish aggregates only. Page scores, engine outputs, and the ground truth stay private. The benchmark protocol on GitHub has the full definitions.</p>
   </section>
@@ -134,6 +172,7 @@ if (theme === "dark" || theme === "light") document.documentElement.dataset.them
       Public Domain Mark 1.0. It is practice page P05 of the benchmark, not a held-out page.</p>
   </footer>
 </main>
+<script src="scorecard.js"></script>
 <script>
 const DATA_URL = "https://raw.githubusercontent.com/13fragments/kurrent-pages/main/leaderboard/leaderboard.json";
 const STRATA = [
@@ -155,39 +194,13 @@ const el = (tag, attrs = {}, ...kids) => {
   for (const kid of kids) node.append(kid instanceof Node ? kid : document.createTextNode(kid));
   return node;
 };
-const ACCESS_HUE = { "open source": "green", "open weights": "blue", "commercial service": "amber" };
 const fix3 = (x) => (x == null ? "–" : x.toFixed(3));
-const pct = (x) => (x == null ? "–" : Math.round(x * 100) + "%");
 
-// A column is [header, value getter, formatter, "min", "max", or null for the best value].
+// Best value of a column among ranked rows: "min", "max", or null for none.
 function bestOf(rows, get, dir) {
   if (!dir) return undefined;
   const values = rows.map(get).filter((v) => v != null);
   return dir === "min" ? Math.min(...values) : Math.max(...values);
-}
-
-function renderOverall(rows, id = "overall", highlight = true, ranked = true) {
-  const cols = [
-    ["CER median", (r) => r.overall.cer_norm_median, fix3, "min"],
-    ["CER mean", (r) => r.overall.cer_norm_mean, fix3, "min"],
-    ["Entity recall", (r) => r.overall.entity_recall_median, fix3, "max"],
-    ["Seg-fail", (r) => r.overall.seg_fail_rate, pct, "min"],
-    ["Hard strata CER", (r) => r.hard_strata?.cer_norm_median, fix3, "min"],
-    // No best value: zero flags can also mean an engine wrote almost nothing.
-    ["Fabrication flags", (r) => r.fabrication_proxy_unadjudicated?.["pages_above_0.10"], String, null],
-  ];
-  const best = cols.map(([, get, , dir]) => (highlight ? bestOf(rows, get, dir) : undefined));
-  const head = el("tr", {}, ...(ranked ? [el("th", { class: "l" }, "#")] : []), el("th", { class: "l" }, "Engine"),
-    ...cols.map(([label]) => el("th", {}, label)));
-  const body = rows.map((row, i) => el("tr", {},
-    ...(ranked ? [el("td", { class: "l rank" }, String(i + 1))] : []),
-    el("td", { class: "l engine" }, row.engine, el("span", { class: "category" },
-      el("span", { class: "chip " + (ACCESS_HUE[row.access] ?? "") }, row.access), row.category)),
-    ...cols.map(([, get, fmt], c) => {
-      const v = get(row);
-      return el("td", { class: v === best[c] ? "best" : "" }, v == null ? "–" : fmt(v));
-    })));
-  document.getElementById(id).replaceChildren(el("thead", {}, head), el("tbody", {}, ...body));
 }
 
 function renderStrata(rows, target = "strata", highlight = true) {
@@ -214,20 +227,23 @@ async function main() {
     const data = await response.json();
     const rows = [...data.rows].sort((a, b) => a.overall.cer_norm_median - b.overall.cer_norm_median);
     document.getElementById("meta").textContent =
-      `${data.benchmark}, harness ${data.harness_tag}, ${rows.length} engines. Sorted by median CER. Lower CER is better. The best value in each column is green.`;
-    renderOverall(rows);
+      `${data.benchmark}, harness ${data.harness_tag}, ${rows.length} engines. Ranked by median CER. Select a column heading to sort and an engine name for its details. Lower is better, except for the recall columns. The best ranked value in each column is green.`;
+    KurrentScorecard.render({ table: document.getElementById("overall"), controls: document.getElementById("overall-controls"),
+      data, groups: false, idPrefix: "overall" });
     renderStrata(rows);
     const frontier = [...(data.frontier_rows ?? [])].sort((a, b) => a.overall.cer_norm_median - b.overall.cer_norm_median);
     if (frontier.length) {
       document.getElementById("frontier-note").textContent = data.frontier_note ?? "";
-      renderOverall(frontier, "frontier", false);
+      KurrentScorecard.render({ table: document.getElementById("frontier"), data, rowsKey: "frontier_rows", groups: false,
+        filters: false, ranked: false, idPrefix: "frontier" });
       renderStrata(frontier, "frontier-strata", false);
       document.getElementById("frontier-section").hidden = false;
     }
     const selfReported = [...(data.self_reported_rows ?? [])].sort((a, b) => a.overall.cer_norm_median - b.overall.cer_norm_median);
     if (selfReported.length) {
       document.getElementById("self-reported-note").textContent = data.self_reported_note ?? "";
-      renderOverall(selfReported, "self-reported", false, false);
+      KurrentScorecard.render({ table: document.getElementById("self-reported"), data, rowsKey: "self_reported_rows",
+        groups: false, filters: false, ranked: false, idPrefix: "self" });
       renderStrata(selfReported, "self-reported-strata", false);
       document.getElementById("self-reported-section").hidden = false;
     }

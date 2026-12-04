@@ -13,6 +13,7 @@ score_page() produces every §5 metric for one (gold, hypothesis) pair:
 from __future__ import annotations
 
 import re
+from collections import Counter
 
 from harness import normalization
 from harness.adjudication import unadjudicated_fields
@@ -69,6 +70,7 @@ def score_page(
         "wer_norm": wer(gold_norm.split(), hyp_norm.split()),
         "nls_norm": nls(gold_norm, hyp_norm),
     }
+    scores.update(_token_counts(gold_norm.split(), hyp_norm.split()))
     # Clamped at 0 (§5.2 "≥ ~0"): a hypothesis with perfect text but different
     # line wrapping has positive assignment cost at cer_norm 0, which is a
     # wrapping difference, not an ordering error.
@@ -91,6 +93,16 @@ def score_page(
     if entities is not None:
         scores.update(score_entities(entities, hyp_norm))
     return scores
+
+
+def _token_counts(gold_tokens: list[str], hyp_tokens: list[str]) -> dict:
+    """Order-free word evidence for the board metrics (§10, 2026-12-03).
+
+    The multiset overlap of the normalized words that cer_norm scores: a repeated word counts
+    as often as it occurs on both sides. Pooled over pages into token recall and token
+    over-extraction (report.py)."""
+    matched = sum((Counter(gold_tokens) & Counter(hyp_tokens)).values())
+    return {"tok_ref": len(gold_tokens), "tok_hyp": len(hyp_tokens), "tok_matched": matched}
 
 
 # §5.6 allows an explicit "illegible" *statement*; up to this many residual

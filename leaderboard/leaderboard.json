@@ -1,14 +1,16 @@
 {
   "benchmark": "Kurrent Pages Benchmark v1.0",
-  "harness_tag": "v1.0.8 (every row rescored from its stored outputs on 2026-12-01; each engine ran with the harness tag of the release that added it)",
+  "harness_tag": "v1.0.9 (every row rescored from its stored outputs on 2026-12-03 and 2026-12-04; each engine ran with the harness tag of the release that added it)",
   "metric_note": "cer_norm: normalized character error rate (protocol §4, §5); lower is better.",
   "rows": [
     {
       "engine": "LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), with the image step of Kurrent Transcriber 1B",
       "category": "open VLM, fine-tuned on Kurrent; run by the maintainer at the author's request",
       "access": "open weights",
+      "kind": "handwriting",
+      "params": 1005647872,
       "run_id": "20261119-121555_hgh_fp_v16_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.07511737089201878,
@@ -19,7 +21,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.8333333333333334,
         "entity_pages": 53,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.11524710297436418,
+        "token_recall_micro": 0.7521367521367521,
+        "token_overextraction_micro": 0.23568890643505724,
+        "cer_norm_median_ci95": [
+          0.04569507803121249,
+          0.180931744312026
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -31,7 +40,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.75,
         "entity_pages": 33,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.13858332476611493,
+        "token_recall_micro": 0.6784965558550464,
+        "token_overextraction_micro": 0.30174140853752507
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -44,7 +56,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.8685714285714285,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.015345924861424758,
+          "token_recall_micro": 0.9281842818428184,
+          "token_overextraction_micro": 0.06100068540095956
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -56,7 +71,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6944444444444444,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.12911764705882353,
+          "token_recall_micro": 0.7846153846153846,
+          "token_overextraction_micro": 0.26618705035971224
         },
         "marginalia": {
           "n": 2,
@@ -68,7 +86,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.14285714285714285,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.21286889211417515,
+          "token_recall_micro": 0.38320209973753283,
+          "token_overextraction_micro": 0.5768115942028985
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -80,7 +101,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.4444444444444444,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.1441108545034642,
+          "token_recall_micro": 0.7173252279635258,
+          "token_overextraction_micro": 0.2236842105263158
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -92,7 +116,10 @@
           "ro_cost_median": 0.0006971449734758106,
           "entity_recall_median": 0.9375,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.14602655028186942,
+          "token_recall_micro": 0.7312572087658593,
+          "token_overextraction_micro": 0.2811791383219955
         },
         "suetterlin": {
           "n": 13,
@@ -104,7 +131,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.9285714285714286,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.06548719302878268,
+          "token_recall_micro": 0.8774407976734524,
+          "token_overextraction_micro": 0.14285714285714285
         },
         "table_registry": {
           "n": 3,
@@ -116,7 +146,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.8571428571428571,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.16211121583411875,
+          "token_recall_micro": 0.6703296703296703,
+          "token_overextraction_micro": 0.25245098039215685
         },
         "tidy_kurrent": {
           "n": 2,
@@ -128,7 +161,10 @@
           "ro_cost_median": 0.031191346084963108,
           "entity_recall_median": 1.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.0643999099301959,
+          "token_recall_micro": 0.9182763744427934,
+          "token_overextraction_micro": 0.0830860534124629
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -140,7 +176,10 @@
           "ro_cost_median": 0.029601289663564387,
           "entity_recall_median": 0.9166666666666667,
           "entity_pages": 6,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.2619714365723887,
+          "token_recall_micro": 0.6347457627118644,
+          "token_overextraction_micro": 0.34642233856893545
         },
         "ugly_kurrent": {
           "n": 12,
@@ -152,7 +191,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.42521367521367526,
           "entity_pages": 12,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.18981960243594162,
+          "token_recall_micro": 0.557630392788152,
+          "token_overextraction_micro": 0.4164420485175202
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -170,8 +212,10 @@
       "engine": "LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), uncropped scans, maintainer settings",
       "category": "open VLM, fine-tuned on Kurrent",
       "access": "open weights",
+      "kind": "handwriting",
+      "params": 1005647872,
       "run_id": "20261117-114437_merge_gold_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.08990719257540604,
@@ -182,7 +226,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.8333333333333334,
         "entity_pages": 53,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.11391586581129397,
+        "token_recall_micro": 0.7499611499611499,
+        "token_overextraction_micro": 0.23590880303989867,
+        "cer_norm_median_ci95": [
+          0.045940841545365665,
+          0.18200305033045247
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -194,7 +245,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.75,
         "entity_pages": 33,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.13334018710804976,
+        "token_recall_micro": 0.6729559748427673,
+        "token_overextraction_micro": 0.30508736663058605
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -207,7 +261,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.8685714285714285,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.015345924861424758,
+          "token_recall_micro": 0.9281842818428184,
+          "token_overextraction_micro": 0.06100068540095956
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -219,7 +276,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6944444444444444,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.12911764705882353,
+          "token_recall_micro": 0.7846153846153846,
+          "token_overextraction_micro": 0.26618705035971224
         },
         "marginalia": {
           "n": 2,
@@ -231,7 +291,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.14285714285714285,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.2138364779874214,
+          "token_recall_micro": 0.3753280839895013,
+          "token_overextraction_micro": 0.5902578796561605
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -243,7 +306,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5714285714285714,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.12979214780600462,
+          "token_recall_micro": 0.7386018237082067,
+          "token_overextraction_micro": 0.240625
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -255,7 +321,10 @@
           "ro_cost_median": 0.008571428571428577,
           "entity_recall_median": 0.7333333333333333,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.15984724495362793,
+          "token_recall_micro": 0.734717416378316,
+          "token_overextraction_micro": 0.2818489289740699
         },
         "suetterlin": {
           "n": 13,
@@ -267,7 +336,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.9285714285714286,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.05789543174016372,
+          "token_recall_micro": 0.8712089738263399,
+          "token_overextraction_micro": 0.13916256157635468
         },
         "table_registry": {
           "n": 3,
@@ -279,7 +351,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.8571428571428571,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.17200754005655042,
+          "token_recall_micro": 0.6637362637362637,
+          "token_overextraction_micro": 0.26520681265206814
         },
         "tidy_kurrent": {
           "n": 2,
@@ -291,7 +366,10 @@
           "ro_cost_median": 0.037329730946752224,
           "entity_recall_median": 1.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.08353974330105832,
+          "token_recall_micro": 0.9212481426448736,
+          "token_overextraction_micro": 0.08957415565345081
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -303,7 +381,10 @@
           "ro_cost_median": 0.029477721055601494,
           "entity_recall_median": 0.9166666666666667,
           "entity_pages": 6,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.2532903948473817,
+          "token_recall_micro": 0.638135593220339,
+          "token_overextraction_micro": 0.3294746215494212
         },
         "ugly_kurrent": {
           "n": 12,
@@ -315,7 +396,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.3611111111111111,
           "entity_pages": 12,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.18516603470067794,
+          "token_recall_micro": 0.5502253702511268,
+          "token_overextraction_micro": 0.4208742799051169
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -333,8 +417,10 @@
       "engine": "Transkribus German Genius (Super Model, model ID 265149)",
       "category": "commercial reference, run 2026-09-24",
       "access": "commercial service",
+      "kind": "handwriting",
+      "params": null,
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.13132400430570507,
@@ -345,7 +431,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.8571428571428571,
         "entity_pages": 53,
-        "seg_fail_rate": 0.018867924528301886
+        "seg_fail_rate": 0.018867924528301886,
+        "cer_norm_micro": 0.2284783325303649,
+        "token_recall_micro": 0.7484848484848485,
+        "token_overextraction_micro": 0.22576756148529176,
+        "cer_norm_median_ci95": [
+          0.08910212474297464,
+          0.19934994582881907
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -357,7 +450,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.8535714285714285,
         "entity_pages": 33,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.14213015318186492,
+        "token_recall_micro": 0.6780473195567536,
+        "token_overextraction_micro": 0.2921682038455526
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -370,7 +466,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.9166666666666667,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.4221412440977212,
+          "token_recall_micro": 0.92920054200542,
+          "token_overextraction_micro": 0.07736293306424487
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -382,7 +481,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.7361111111111112,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.07705882352941176,
+          "token_recall_micro": 0.8288461538461539,
+          "token_overextraction_micro": 0.1743295019157088
         },
         "marginalia": {
           "n": 2,
@@ -394,7 +496,10 @@
           "ro_cost_median": 0.0029853454924522738,
           "entity_recall_median": 0.7142857142857143,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.1717464925012095,
+          "token_recall_micro": 0.5590551181102362,
+          "token_overextraction_micro": 0.3861671469740634
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -406,7 +511,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5714285714285714,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.12886836027713625,
+          "token_recall_micro": 0.7142857142857143,
+          "token_overextraction_micro": 0.2701863354037267
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -418,7 +526,10 @@
           "ro_cost_median": 0.01610845295055824,
           "entity_recall_median": 0.9375,
           "entity_pages": 5,
-          "seg_fail_rate": 0.2
+          "seg_fail_rate": 0.2,
+          "cer_norm_micro": 0.32533187852336787,
+          "token_recall_micro": 0.6447520184544406,
+          "token_overextraction_micro": 0.18394160583941604
         },
         "suetterlin": {
           "n": 13,
@@ -430,7 +541,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.0775679957750198,
+          "token_recall_micro": 0.8525135022850021,
+          "token_overextraction_micro": 0.17124394184168013
         },
         "table_registry": {
           "n": 3,
@@ -442,7 +556,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.8571428571428571,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.3770028275212064,
+          "token_recall_micro": 0.5142857142857142,
+          "token_overextraction_micro": 0.3177842565597668
         },
         "tidy_kurrent": {
           "n": 2,
@@ -454,7 +571,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.08376491781130375,
+          "token_recall_micro": 0.836552748885587,
+          "token_overextraction_micro": 0.14045801526717558
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -466,7 +586,10 @@
           "ro_cost_median": 0.03879156981196112,
           "entity_recall_median": 0.6333333333333333,
           "entity_pages": 6,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.2580509661159339,
+          "token_recall_micro": 0.6855932203389831,
+          "token_overextraction_micro": 0.33140495867768593
         },
         "ugly_kurrent": {
           "n": 12,
@@ -478,7 +601,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.8138888888888889,
           "entity_pages": 12,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.16781569573710214,
+          "token_recall_micro": 0.5775917578879588,
+          "token_overextraction_micro": 0.3832932279133723
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -496,8 +622,10 @@
       "engine": "Transkribus Text Titan II (model ID 579509)",
       "category": "commercial reference, run 2026-09-24",
       "access": "commercial service",
+      "kind": "handwriting",
+      "params": null,
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.1690427698574338,
@@ -508,7 +636,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.8571428571428571,
         "entity_pages": 53,
-        "seg_fail_rate": 0.018867924528301886
+        "seg_fail_rate": 0.018867924528301886,
+        "cer_norm_micro": 0.25283363338996373,
+        "token_recall_micro": 0.7114996114996115,
+        "token_overextraction_micro": 0.26099588410943425,
+        "cer_norm_median_ci95": [
+          0.08687782805429864,
+          0.22188449848024316
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -520,7 +655,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.8035714285714286,
         "entity_pages": 33,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.17204687981906036,
+        "token_recall_micro": 0.6401617250673854,
+        "token_overextraction_micro": 0.3246445497630332
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -533,7 +671,10 @@
           "ro_cost_median": 0.003628184853277104,
           "entity_recall_median": 0.9285714285714286,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.4243481831246151,
+          "token_recall_micro": 0.948170731707317,
+          "token_overextraction_micro": 0.07501652346331791
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -545,7 +686,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5555555555555556,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.18176470588235294,
+          "token_recall_micro": 0.6557692307692308,
+          "token_overextraction_micro": 0.34296724470134876
         },
         "marginalia": {
           "n": 2,
@@ -557,7 +701,10 @@
           "ro_cost_median": 0.0013185061019235778,
           "entity_recall_median": 0.14285714285714285,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.27527818093855827,
+          "token_recall_micro": 0.3989501312335958,
+          "token_overextraction_micro": 0.5581395348837209
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -569,7 +716,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.42857142857142855,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.18521939953810623,
+          "token_recall_micro": 0.6534954407294833,
+          "token_overextraction_micro": 0.31309904153354634
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -581,7 +731,10 @@
           "ro_cost_median": 0.006384142173615881,
           "entity_recall_median": 0.9375,
           "entity_pages": 5,
-          "seg_fail_rate": 0.2
+          "seg_fail_rate": 0.2,
+          "cer_norm_micro": 0.33987997817785054,
+          "token_recall_micro": 0.6089965397923875,
+          "token_overextraction_micro": 0.23699421965317918
         },
         "suetterlin": {
           "n": 13,
@@ -593,7 +746,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.10377607604964352,
+          "token_recall_micro": 0.8155380141254673,
+          "token_overextraction_micro": 0.20268074735987002
         },
         "table_registry": {
           "n": 3,
@@ -605,7 +761,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.75,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.38407163053722904,
+          "token_recall_micro": 0.4747252747252747,
+          "token_overextraction_micro": 0.35714285714285715
         },
         "tidy_kurrent": {
           "n": 2,
@@ -617,7 +776,10 @@
           "ro_cost_median": 0.0010916425350663214,
           "entity_recall_median": 1.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.14095924341364557,
+          "token_recall_micro": 0.7132243684992571,
+          "token_overextraction_micro": 0.2546583850931677
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -629,7 +791,10 @@
           "ro_cost_median": 0.027408093189460844,
           "entity_recall_median": 0.55,
           "entity_pages": 6,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.26141136936432374,
+          "token_recall_micro": 0.6220338983050847,
+          "token_overextraction_micro": 0.37796610169491524
         },
         "ugly_kurrent": {
           "n": 12,
@@ -641,7 +806,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.37606837606837606,
           "entity_pages": 12,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.19171550040216018,
+          "token_recall_micro": 0.5566645202833226,
+          "token_overextraction_micro": 0.39860869565217394
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -659,8 +827,10 @@
       "engine": "CHURRO 3B (stanford-oval/churro-3B)",
       "category": "open VLM, zero-shot",
       "access": "open weights",
+      "kind": "ocr",
+      "params": 3754622976,
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.25826131164209454,
@@ -671,7 +841,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.6111111111111112,
         "entity_pages": 53,
-        "seg_fail_rate": 0.03773584905660377
+        "seg_fail_rate": 0.03773584905660377,
+        "cer_norm_micro": 0.4015645206278368,
+        "token_recall_micro": 0.6361305361305362,
+        "token_overextraction_micro": 0.42349130342933594,
+        "cer_norm_median_ci95": [
+          0.1904417960755989,
+          0.37694274146905726
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -683,7 +860,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.5378151260504201,
         "entity_pages": 33,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.2924591343682533,
+        "token_recall_micro": 0.5600479185384846,
+        "token_overextraction_micro": 0.4286587228842041
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -696,7 +876,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.04193184151098337,
+          "token_recall_micro": 0.9651084010840109,
+          "token_overextraction_micro": 0.028308321964529332
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -708,7 +891,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.513888888888889,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.2126470588235294,
+          "token_recall_micro": 0.7115384615384616,
+          "token_overextraction_micro": 0.31860036832412525
         },
         "marginalia": {
           "n": 2,
@@ -720,7 +906,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.42857142857142855,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.24238026124818576,
+          "token_recall_micro": 0.3910761154855643,
+          "token_overextraction_micro": 0.5767045454545454
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -732,7 +921,10 @@
           "ro_cost_median": 0.005667170978675196,
           "entity_recall_median": 0.4,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.21524249422632794,
+          "token_recall_micro": 0.6291793313069909,
+          "token_overextraction_micro": 0.3300970873786408
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -744,7 +936,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.06666666666666667,
           "entity_pages": 5,
-          "seg_fail_rate": 0.2
+          "seg_fail_rate": 0.2,
+          "cer_norm_micro": 0.5157301327514093,
+          "token_recall_micro": 0.3829296424452134,
+          "token_overextraction_micro": 0.49696969696969695
         },
         "suetterlin": {
           "n": 13,
@@ -756,7 +951,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6666666666666666,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.2618167414840243,
+          "token_recall_micro": 0.6904860822600748,
+          "token_overextraction_micro": 0.37306676725763865
         },
         "table_registry": {
           "n": 3,
@@ -768,7 +966,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6875,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.3072573044297832,
+          "token_recall_micro": 0.5956043956043956,
+          "token_overextraction_micro": 0.33415233415233414
         },
         "tidy_kurrent": {
           "n": 2,
@@ -780,7 +981,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.75,
           "entity_pages": 2,
-          "seg_fail_rate": 0.5
+          "seg_fail_rate": 0.5,
+          "cer_norm_micro": 2.7721233956316147,
+          "token_recall_micro": 0.6537890044576523,
+          "token_overextraction_micro": 0.8230088495575221
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -792,7 +996,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.45,
           "entity_pages": 6,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.5050406048725847,
+          "token_recall_micro": 0.3864406779661017,
+          "token_overextraction_micro": 0.5589941972920697
         },
         "ugly_kurrent": {
           "n": 12,
@@ -804,7 +1011,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.12179487179487179,
           "entity_pages": 12,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.33287372170515916,
+          "token_recall_micro": 0.46716033483580166,
+          "token_overextraction_micro": 0.48673505482844004
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -822,8 +1032,10 @@
       "engine": "Gemma 4 31B (google/gemma-4-31B-it, revision 842da379), benchmark zero-shot settings",
       "category": "open VLM, zero-shot; run by the maintainer",
       "access": "open weights",
+      "kind": "vlm",
+      "params": 31273088876,
       "run_id": "20261126-081705_batch3_a2_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.2901591895803184,
@@ -834,7 +1046,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.6666666666666666,
         "entity_pages": 53,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.22882065065801152,
+        "token_recall_micro": 0.6261849261849262,
+        "token_overextraction_micro": 0.3826886250478744,
+        "cer_norm_median_ci95": [
+          0.17048710601719197,
+          0.36324324324324325
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -846,7 +1065,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.6583333333333333,
         "entity_pages": 33,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.29006888043590007,
+        "token_recall_micro": 0.5101826894279724,
+        "token_overextraction_micro": 0.4939848507351849
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -859,7 +1081,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.9642857142857143,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.006980086224594539,
+          "token_recall_micro": 0.9735772357723578,
+          "token_overextraction_micro": 0.025101763907734057
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -871,7 +1096,10 @@
           "ro_cost_median": 0.0002756297773063021,
           "entity_recall_median": 0.4444444444444444,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.1261764705882353,
+          "token_recall_micro": 0.8192307692307692,
+          "token_overextraction_micro": 0.21834862385321102
         },
         "marginalia": {
           "n": 2,
@@ -883,7 +1111,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.14285714285714285,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.43492985002418966,
+          "token_recall_micro": 0.2047244094488189,
+          "token_overextraction_micro": 0.7796610169491526
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -895,7 +1126,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.42857142857142855,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.3302540415704388,
+          "token_recall_micro": 0.47720364741641336,
+          "token_overextraction_micro": 0.5078369905956113
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -907,7 +1141,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.8125,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.3597017639570831,
+          "token_recall_micro": 0.47635524798154555,
+          "token_overextraction_micro": 0.5525460455037919
         },
         "suetterlin": {
           "n": 13,
@@ -919,7 +1156,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.75,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.17428043306047003,
+          "token_recall_micro": 0.7095970087245533,
+          "token_overextraction_micro": 0.3098989898989899
         },
         "table_registry": {
           "n": 3,
@@ -931,7 +1171,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6875,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.32186616399622997,
+          "token_recall_micro": 0.6131868131868132,
+          "token_overextraction_micro": 0.422360248447205
         },
         "tidy_kurrent": {
           "n": 2,
@@ -943,7 +1186,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.33821211438865123,
+          "token_recall_micro": 0.5468053491827637,
+          "token_overextraction_micro": 0.480225988700565
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -955,7 +1201,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.4,
           "entity_pages": 6,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.38042565107812937,
+          "token_recall_micro": 0.48389830508474574,
+          "token_overextraction_micro": 0.5233722871452421
         },
         "ugly_kurrent": {
           "n": 12,
@@ -967,7 +1216,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.038461538461538464,
           "entity_pages": 12,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.36475927840974376,
+          "token_recall_micro": 0.3815196394075982,
+          "token_overextraction_micro": 0.6179883945841392
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -985,8 +1237,10 @@
       "engine": "Kraken 7.0, kraken-german-xix-v1 model (dh-unibe/kraken-german-xix-v1, revision 945658d6)",
       "category": "open CRNN pipeline; run by the maintainer",
       "access": "open source",
+      "kind": "handwriting",
+      "params": 4083089,
       "run_id": "20261119-054405_batch1_lines_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.2917933130699088,
@@ -997,7 +1251,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.4,
         "entity_pages": 53,
-        "seg_fail_rate": 0.018867924528301886
+        "seg_fail_rate": 0.018867924528301886,
+        "cer_norm_micro": 0.24186677485609961,
+        "token_recall_micro": 0.48717948717948717,
+        "token_overextraction_micro": 0.4893720987051063,
+        "cer_norm_median_ci95": [
+          0.16028368794326242,
+          0.37883494178030996
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -1009,7 +1270,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.28205128205128205,
         "entity_pages": 33,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.2855967924334327,
+        "token_recall_micro": 0.4101527403414196,
+        "token_overextraction_micro": 0.5627394636015326
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -1022,7 +1286,10 @@
           "ro_cost_median": 0.0020667018098752404,
           "entity_recall_median": 0.6533333333333333,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.08504413878053788,
+          "token_recall_micro": 0.7367886178861789,
+          "token_overextraction_micro": 0.2691532258064516
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -1034,7 +1301,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.1111111111111111,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.38088235294117645,
+          "token_recall_micro": 0.24615384615384617,
+          "token_overextraction_micro": 0.7668488160291439
         },
         "marginalia": {
           "n": 2,
@@ -1046,7 +1316,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.4460570875665215,
+          "token_recall_micro": 0.14960629921259844,
+          "token_overextraction_micro": 0.8277945619335347
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -1058,7 +1331,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.14285714285714285,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.23094688221709006,
+          "token_recall_micro": 0.513677811550152,
+          "token_overextraction_micro": 0.4583333333333333
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -1070,7 +1346,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5,
           "entity_pages": 5,
-          "seg_fail_rate": 0.2
+          "seg_fail_rate": 0.2,
+          "cer_norm_micro": 0.35442807783233315,
+          "token_recall_micro": 0.447520184544406,
+          "token_overextraction_micro": 0.46703296703296704
         },
         "suetterlin": {
           "n": 13,
@@ -1082,7 +1361,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.3333333333333333,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.18972801689992078,
+          "token_recall_micro": 0.5795596177814707,
+          "token_overextraction_micro": 0.4372730939895119
         },
         "table_registry": {
           "n": 3,
@@ -1094,7 +1376,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.42857142857142855,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.4189443920829406,
+          "token_recall_micro": 0.2989010989010989,
+          "token_overextraction_micro": 0.5709779179810726
         },
         "tidy_kurrent": {
           "n": 2,
@@ -1106,7 +1391,10 @@
           "ro_cost_median": 0.00534626917605642,
           "entity_recall_median": 0.75,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.11101103355100203,
+          "token_recall_micro": 0.6864784546805349,
+          "token_overextraction_micro": 0.27699530516431925
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -1118,7 +1406,10 @@
           "ro_cost_median": 0.00919851025067453,
           "entity_recall_median": 0.4,
           "entity_pages": 6,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.35998319798375805,
+          "token_recall_micro": 0.32033898305084746,
+          "token_overextraction_micro": 0.6634016028495102
         },
         "ugly_kurrent": {
           "n": 12,
@@ -1130,7 +1421,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.14316239316239315,
           "entity_pages": 12,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.3405147650235551,
+          "token_recall_micro": 0.3161622665808113,
+          "token_overextraction_micro": 0.6523893805309735
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -1148,8 +1442,10 @@
       "engine": "Qwen3.5-27B (Qwen/Qwen3.5-27B, revision 81a287ca), benchmark zero-shot settings",
       "category": "open VLM, zero-shot; run by the maintainer",
       "access": "open weights",
+      "kind": "vlm",
+      "params": 27781427952,
       "run_id": "20261126-100222_batch3_a3_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.34570135746606334,
@@ -1160,7 +1456,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.65,
         "entity_pages": 53,
-        "seg_fail_rate": 0.05660377358490566
+        "seg_fail_rate": 0.05660377358490566,
+        "cer_norm_micro": 0.30519562847072546,
+        "token_recall_micro": 0.5748251748251748,
+        "token_overextraction_micro": 0.4281960117483382,
+        "cer_norm_median_ci95": [
+          0.2424080980287693,
+          0.4613847844669679
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -1172,7 +1475,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.5,
         "entity_pages": 33,
-        "seg_fail_rate": 0.030303030303030304
+        "seg_fail_rate": 0.030303030303030304,
+        "cer_norm_micro": 0.3723912819985607,
+        "token_recall_micro": 0.4562743336328242,
+        "token_overextraction_micro": 0.5532258064516129
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -1185,7 +1491,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.0056969821391911315,
+          "token_recall_micro": 0.9722222222222222,
+          "token_overextraction_micro": 0.028107009820521504
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -1197,7 +1506,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5277777777777778,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.12058823529411765,
+          "token_recall_micro": 0.7846153846153846,
+          "token_overextraction_micro": 0.21839080459770116
         },
         "marginalia": {
           "n": 2,
@@ -1209,7 +1521,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.5205611998064829,
+          "token_recall_micro": 0.18635170603674542,
+          "token_overextraction_micro": 0.8081081081081081
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -1221,7 +1536,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.4,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.4780600461893764,
+          "token_recall_micro": 0.3252279635258359,
+          "token_overextraction_micro": 0.6603174603174603
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -1233,7 +1551,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6875,
           "entity_pages": 5,
-          "seg_fail_rate": 0.2
+          "seg_fail_rate": 0.2,
+          "cer_norm_micro": 0.5437352245862884,
+          "token_recall_micro": 0.328719723183391,
+          "token_overextraction_micro": 0.5833333333333334
         },
         "suetterlin": {
           "n": 13,
@@ -1245,7 +1566,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.75,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.22979931344071824,
+          "token_recall_micro": 0.656418778562526,
+          "token_overextraction_micro": 0.35272429332240884
         },
         "table_registry": {
           "n": 3,
@@ -1257,7 +1581,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.8125,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.3091423185673893,
+          "token_recall_micro": 0.432967032967033,
+          "token_overextraction_micro": 0.40483383685800606
         },
         "tidy_kurrent": {
           "n": 2,
@@ -1269,7 +1596,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.5681152893492457,
+          "token_recall_micro": 0.4101040118870728,
+          "token_overextraction_micro": 0.6123595505617978
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -1281,7 +1611,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.30000000000000004,
           "entity_pages": 6,
-          "seg_fail_rate": 0.16666666666666666
+          "seg_fail_rate": 0.16666666666666666,
+          "cer_norm_micro": 0.4969196303556427,
+          "token_recall_micro": 0.43389830508474575,
+          "token_overextraction_micro": 0.5894145950280674
         },
         "ugly_kurrent": {
           "n": 12,
@@ -1293,7 +1626,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.07692307692307693,
           "entity_pages": 12,
-          "seg_fail_rate": 0.08333333333333333
+          "seg_fail_rate": 0.08333333333333333,
+          "cer_norm_micro": 0.47345742847294037,
+          "token_recall_micro": 0.35157759175788794,
+          "token_overextraction_micro": 0.6752899197145406
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -1311,8 +1647,10 @@
       "engine": "LightOnOCR-3-1B (lightonai/LightOnOCR-3-1B, revision 23d54408), model card settings",
       "category": "open VLM, zero-shot; run by the maintainer",
       "access": "open weights",
+      "kind": "ocr",
+      "params": 1005647872,
       "run_id": "20261119-073625_batch1_vlm_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.35888252148997135,
@@ -1323,7 +1661,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.5,
         "entity_pages": 53,
-        "seg_fail_rate": 0.05660377358490566
+        "seg_fail_rate": 0.05660377358490566,
+        "cer_norm_micro": 0.3207647640540609,
+        "token_recall_micro": 0.534965034965035,
+        "token_overextraction_micro": 0.44372626646198593,
+        "cer_norm_median_ci95": [
+          0.24726134585289514,
+          0.5180897250361794
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -1335,7 +1680,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.3333333333333333,
         "entity_pages": 33,
-        "seg_fail_rate": 0.09090909090909091
+        "seg_fail_rate": 0.09090909090909091,
+        "cer_norm_micro": 0.425233885062198,
+        "token_recall_micro": 0.39862234201856844,
+        "token_overextraction_micro": 0.5714745653573728
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -1348,7 +1696,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.7916666666666667,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.012112502566208171,
+          "token_recall_micro": 0.948509485094851,
+          "token_overextraction_micro": 0.05277401894451962
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -1360,7 +1711,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.4444444444444444,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.19264705882352942,
+          "token_recall_micro": 0.6942307692307692,
+          "token_overextraction_micro": 0.3621908127208481
         },
         "marginalia": {
           "n": 2,
@@ -1372,7 +1726,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.6052249637155298,
+          "token_recall_micro": 0.2073490813648294,
+          "token_overextraction_micro": 0.7703488372093024
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -1384,7 +1741,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.2857142857142857,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.4484988452655889,
+          "token_recall_micro": 0.3525835866261398,
+          "token_overextraction_micro": 0.6419753086419753
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -1396,7 +1756,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6666666666666666,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.40061829423531553,
+          "token_recall_micro": 0.40253748558246827,
+          "token_overextraction_micro": 0.6020524515393386
         },
         "suetterlin": {
           "n": 13,
@@ -1408,7 +1771,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5,
           "entity_pages": 13,
-          "seg_fail_rate": 0.07692307692307693
+          "seg_fail_rate": 0.07692307692307693,
+          "cer_norm_micro": 0.3278320570372326,
+          "token_recall_micro": 0.5637723307021189,
+          "token_overextraction_micro": 0.48047473200612556
         },
         "table_registry": {
           "n": 3,
@@ -1420,7 +1786,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.75,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.33317624882186614,
+          "token_recall_micro": 0.4043956043956044,
+          "token_overextraction_micro": 0.5093333333333333
         },
         "tidy_kurrent": {
           "n": 2,
@@ -1432,7 +1801,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.42850709299707274,
+          "token_recall_micro": 0.48291233283803864,
+          "token_overextraction_micro": 0.5248538011695907
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -1444,7 +1816,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.3333333333333333,
           "entity_pages": 6,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.5261831419770372,
+          "token_recall_micro": 0.3288135593220339,
+          "token_overextraction_micro": 0.6414048059149723
         },
         "ugly_kurrent": {
           "n": 12,
@@ -1456,7 +1831,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 12,
-          "seg_fail_rate": 0.16666666666666666
+          "seg_fail_rate": 0.16666666666666666,
+          "cer_norm_micro": 0.49695507296334596,
+          "token_recall_micro": 0.29813264649066323,
+          "token_overextraction_micro": 0.637856863511928
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -1474,8 +1852,10 @@
       "engine": "LightOnOCR-3-4B (lightonai/LightOnOCR-3-4B, revision b71010f0), model card settings",
       "category": "open VLM, zero-shot; run by the maintainer",
       "access": "open weights",
+      "kind": "ocr",
+      "params": 4539265536,
       "run_id": "20261119-073625_batch1_vlm_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.37470997679814383,
@@ -1486,7 +1866,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.5625,
         "entity_pages": 53,
-        "seg_fail_rate": 0.03773584905660377
+        "seg_fail_rate": 0.03773584905660377,
+        "cer_norm_micro": 0.2985267642062023,
+        "token_recall_micro": 0.5523698523698524,
+        "token_overextraction_micro": 0.3980524978831499,
+        "cer_norm_median_ci95": [
+          0.22808764940239043,
+          0.45907473309608543
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -1498,7 +1885,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.5669642857142857,
         "entity_pages": 33,
-        "seg_fail_rate": 0.030303030303030304
+        "seg_fail_rate": 0.030303030303030304,
+        "cer_norm_micro": 0.3668397244782564,
+        "token_recall_micro": 0.4272237196765499,
+        "token_overextraction_micro": 0.5288191577208918
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -1511,7 +1901,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.8528571428571429,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.01047012933689181,
+          "token_recall_micro": 0.9600271002710027,
+          "token_overextraction_micro": 0.04094754653130288
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -1523,7 +1916,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.4027777777777778,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.13441176470588234,
+          "token_recall_micro": 0.7596153846153846,
+          "token_overextraction_micro": 0.24329501915708812
         },
         "marginalia": {
           "n": 2,
@@ -1535,7 +1931,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.528785679729076,
+          "token_recall_micro": 0.2047244094488189,
+          "token_overextraction_micro": 0.7319587628865979
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -1547,7 +1946,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.2222222222222222,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.479445727482679,
+          "token_recall_micro": 0.3799392097264438,
+          "token_overextraction_micro": 0.6006389776357828
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -1559,7 +1961,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6875,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.48426986724859067,
+          "token_recall_micro": 0.3737024221453287,
+          "token_overextraction_micro": 0.583547557840617
         },
         "suetterlin": {
           "n": 13,
@@ -1571,7 +1976,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6666666666666666,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.23039345128069713,
+          "token_recall_micro": 0.6256751142501039,
+          "token_overextraction_micro": 0.3817733990147783
         },
         "table_registry": {
           "n": 3,
@@ -1583,7 +1991,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6666666666666666,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.3232799245994345,
+          "token_recall_micro": 0.43956043956043955,
+          "token_overextraction_micro": 0.4805194805194805
         },
         "tidy_kurrent": {
           "n": 2,
@@ -1595,7 +2006,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.4712902499437064,
+          "token_recall_micro": 0.45468053491827637,
+          "token_overextraction_micro": 0.5506607929515418
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -1607,7 +2021,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.3666666666666667,
           "entity_pages": 6,
-          "seg_fail_rate": 0.16666666666666666
+          "seg_fail_rate": 0.16666666666666666,
+          "cer_norm_micro": 0.539904788574629,
+          "token_recall_micro": 0.3364406779661017,
+          "token_overextraction_micro": 0.5152625152625152
         },
         "ugly_kurrent": {
           "n": 12,
@@ -1619,7 +2036,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 12,
-          "seg_fail_rate": 0.08333333333333333
+          "seg_fail_rate": 0.08333333333333333,
+          "cer_norm_micro": 0.4576582787544525,
+          "token_recall_micro": 0.3039278815196394,
+          "token_overextraction_micro": 0.6410646387832699
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -1637,8 +2057,10 @@
       "engine": "olmOCR-2-7B-1025 (BF16)",
       "category": "open VLM, zero-shot",
       "access": "open weights",
+      "kind": "ocr",
+      "params": 8292166656,
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.4398699891657638,
@@ -1649,7 +2071,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.5333333333333333,
         "entity_pages": 53,
-        "seg_fail_rate": 0.018867924528301886
+        "seg_fail_rate": 0.018867924528301886,
+        "cer_norm_micro": 0.3250120445267135,
+        "token_recall_micro": 0.5098679098679099,
+        "token_overextraction_micro": 0.45266494286429226,
+        "cer_norm_median_ci95": [
+          0.2914224826851359,
+          0.510234901613672
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -1661,7 +2090,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.4852941176470588,
         "entity_pages": 33,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.4012542407731058,
+        "token_recall_micro": 0.367026055705301,
+        "token_overextraction_micro": 0.6044222078760491
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -1674,7 +2106,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.98,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.009187025251488401,
+          "token_recall_micro": 0.9613821138211383,
+          "token_overextraction_micro": 0.032719836400818
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -1686,7 +2121,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5416666666666667,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.12558823529411764,
+          "token_recall_micro": 0.7673076923076924,
+          "token_overextraction_micro": 0.22823984526112184
         },
         "marginalia": {
           "n": 2,
@@ -1698,7 +2136,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.5515239477503628,
+          "token_recall_micro": 0.17060367454068243,
+          "token_overextraction_micro": 0.8184357541899442
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -1710,7 +2151,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.4,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.49607390300230947,
+          "token_recall_micro": 0.3069908814589666,
+          "token_overextraction_micro": 0.6833855799373041
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -1722,7 +2166,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5333333333333333,
           "entity_pages": 5,
-          "seg_fail_rate": 0.2
+          "seg_fail_rate": 0.2,
+          "cer_norm_micro": 0.5702855064557192,
+          "token_recall_micro": 0.2952710495963091,
+          "token_overextraction_micro": 0.5987460815047022
         },
         "suetterlin": {
           "n": 13,
@@ -1734,7 +2181,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6428571428571429,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.28115922894111434,
+          "token_recall_micro": 0.565849605317823,
+          "token_overextraction_micro": 0.44317252657399836
         },
         "table_registry": {
           "n": 3,
@@ -1746,7 +2196,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5625,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.32280867106503297,
+          "token_recall_micro": 0.367032967032967,
+          "token_overextraction_micro": 0.4577922077922078
         },
         "tidy_kurrent": {
           "n": 2,
@@ -1758,7 +2211,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.6507543346093222,
+          "token_recall_micro": 0.30460624071322434,
+          "token_overextraction_micro": 0.6730462519936204
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -1770,7 +2226,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.375,
           "entity_pages": 6,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.47479697563707646,
+          "token_recall_micro": 0.35,
+          "token_overextraction_micro": 0.61652739090065
         },
         "ugly_kurrent": {
           "n": 12,
@@ -1782,7 +2241,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.07692307692307693,
           "entity_pages": 12,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.48569458807307825,
+          "token_recall_micro": 0.24339987121699935,
+          "token_overextraction_micro": 0.7265822784810126
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -1800,8 +2262,10 @@
       "engine": "Qwen3.5-4B",
       "category": "open VLM, zero-shot",
       "access": "open weights",
+      "kind": "vlm",
+      "params": 4659865088,
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.460841768779968,
@@ -1812,7 +2276,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.4,
         "entity_pages": 53,
-        "seg_fail_rate": 0.11320754716981132
+        "seg_fail_rate": 0.11320754716981132,
+        "cer_norm_micro": 0.36420113091766615,
+        "token_recall_micro": 0.477000777000777,
+        "token_overextraction_micro": 0.48211574152184916,
+        "cer_norm_median_ci95": [
+          0.342636903243873,
+          0.528694617900684
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -1824,7 +2295,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.3416666666666667,
         "entity_pages": 33,
-        "seg_fail_rate": 0.09090909090909091
+        "seg_fail_rate": 0.09090909090909091,
+        "cer_norm_micro": 0.45502210342346044,
+        "token_recall_micro": 0.33153638814016173,
+        "token_overextraction_micro": 0.6311229590136621
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -1837,7 +2311,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.8566666666666667,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.009135701088072264,
+          "token_recall_micro": 0.9627371273712737,
+          "token_overextraction_micro": 0.04213009774182676
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -1849,7 +2326,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.513888888888889,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.1514705882352941,
+          "token_recall_micro": 0.7173076923076923,
+          "token_overextraction_micro": 0.31053604436229204
         },
         "marginalia": {
           "n": 2,
@@ -1861,7 +2341,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.5539429124334785,
+          "token_recall_micro": 0.12073490813648294,
+          "token_overextraction_micro": 0.8681948424068768
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -1873,7 +2356,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 3,
-          "seg_fail_rate": 0.3333333333333333
+          "seg_fail_rate": 0.3333333333333333,
+          "cer_norm_micro": 0.6018475750577367,
+          "token_recall_micro": 0.24316109422492402,
+          "token_overextraction_micro": 0.6721311475409836
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -1885,7 +2371,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 5,
-          "seg_fail_rate": 0.4
+          "seg_fail_rate": 0.4,
+          "cer_norm_micro": 0.6766684851791235,
+          "token_recall_micro": 0.19377162629757785,
+          "token_overextraction_micro": 0.6994633273703041
         },
         "suetterlin": {
           "n": 13,
@@ -1897,7 +2386,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5294117647058824,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.3422894111433853,
+          "token_recall_micro": 0.5006231823847113,
+          "token_overextraction_micro": 0.5265225933202358
         },
         "table_registry": {
           "n": 3,
@@ -1909,7 +2401,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6666666666666666,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.3510838831291235,
+          "token_recall_micro": 0.4747252747252747,
+          "token_overextraction_micro": 0.515695067264574
         },
         "tidy_kurrent": {
           "n": 2,
@@ -1921,7 +2416,10 @@
           "ro_cost_median": 0.012496801858503936,
           "entity_recall_median": 0.25,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.5852285521278991,
+          "token_recall_micro": 0.32689450222882616,
+          "token_overextraction_micro": 0.6802325581395349
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -1933,7 +2431,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.45,
           "entity_pages": 6,
-          "seg_fail_rate": 0.16666666666666666
+          "seg_fail_rate": 0.16666666666666666,
+          "cer_norm_micro": 0.561327359283114,
+          "token_recall_micro": 0.27288135593220336,
+          "token_overextraction_micro": 0.7064721969006381
         },
         "ugly_kurrent": {
           "n": 12,
@@ -1945,7 +2446,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 12,
-          "seg_fail_rate": 0.16666666666666666
+          "seg_fail_rate": 0.16666666666666666,
+          "cer_norm_micro": 0.5357922555440653,
+          "token_recall_micro": 0.21474565357372827,
+          "token_overextraction_micro": 0.7241521918941274
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -1963,8 +2467,10 @@
       "engine": "Qwen3.5-4B, script-hint prompt",
       "category": "open VLM, zero-shot",
       "access": "open weights",
+      "kind": "vlm",
+      "params": 4659865088,
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.4646171693735499,
@@ -1975,7 +2481,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.47058823529411764,
         "entity_pages": 53,
-        "seg_fail_rate": 0.09433962264150944
+        "seg_fail_rate": 0.09433962264150944,
+        "cer_norm_micro": 0.45753987372264626,
+        "token_recall_micro": 0.47886557886557884,
+        "token_overextraction_micro": 0.545669001105787,
+        "cer_norm_median_ci95": [
+          0.3447368421052632,
+          0.543467208947636
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -1987,7 +2500,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.44957983193277307,
         "entity_pages": 33,
-        "seg_fail_rate": 0.06060606060606061
+        "seg_fail_rate": 0.06060606060606061,
+        "cer_norm_micro": 0.6416418217333196,
+        "token_recall_micro": 0.3444144953578916,
+        "token_overextraction_micro": 0.6987162693214567
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -2000,7 +2516,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.815,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.02145350030794498,
+          "token_recall_micro": 0.9573170731707317,
+          "token_overextraction_micro": 0.0827653359298929
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -2012,7 +2531,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.4444444444444444,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.15176470588235294,
+          "token_recall_micro": 0.7211538461538461,
+          "token_overextraction_micro": 0.3042671614100185
         },
         "marginalia": {
           "n": 2,
@@ -2024,7 +2546,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.14285714285714285,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.5655539429124334,
+          "token_recall_micro": 0.13385826771653545,
+          "token_overextraction_micro": 0.8555240793201133
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -2036,7 +2561,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.1111111111111111,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.5080831408775982,
+          "token_recall_micro": 0.2917933130699088,
+          "token_overextraction_micro": 0.6903225806451613
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -2048,7 +2576,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 5,
-          "seg_fail_rate": 0.4
+          "seg_fail_rate": 0.4,
+          "cer_norm_micro": 0.6177486815784689,
+          "token_recall_micro": 0.1776239907727797,
+          "token_overextraction_micro": 0.7326388888888888
         },
         "suetterlin": {
           "n": 13,
@@ -2060,7 +2591,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6666666666666666,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.349485080538685,
+          "token_recall_micro": 0.493560448691317,
+          "token_overextraction_micro": 0.5427251732101617
         },
         "table_registry": {
           "n": 3,
@@ -2072,7 +2606,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6666666666666666,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.3374175306314797,
+          "token_recall_micro": 0.4747252747252747,
+          "token_overextraction_micro": 0.5471698113207547
         },
         "tidy_kurrent": {
           "n": 2,
@@ -2084,7 +2621,10 @@
           "ro_cost_median": 0.008515755324265961,
           "entity_recall_median": 0.25,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.5620355775726188,
+          "token_recall_micro": 0.30460624071322434,
+          "token_overextraction_micro": 0.6926536731634183
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -2096,7 +2636,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.3333333333333333,
           "entity_pages": 6,
-          "seg_fail_rate": 0.16666666666666666
+          "seg_fail_rate": 0.16666666666666666,
+          "cer_norm_micro": 0.6015121814617754,
+          "token_recall_micro": 0.25677966101694916,
+          "token_overextraction_micro": 0.7162921348314607
         },
         "ugly_kurrent": {
           "n": 12,
@@ -2108,7 +2651,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 12,
-          "seg_fail_rate": 0.16666666666666666
+          "seg_fail_rate": 0.16666666666666666,
+          "cer_norm_micro": 0.9586349534643226,
+          "token_recall_micro": 0.24114616870573086,
+          "token_overextraction_micro": 0.8077515400410678
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -2126,8 +2672,10 @@
       "engine": "GLM-OCR (zai-org/GLM-OCR, revision 2e85a628), GLM-OCR SDK 0.1.5 defaults",
       "category": "open OCR model, zero-shot; run by the maintainer",
       "access": "open weights",
+      "kind": "ocr",
+      "params": 1325258240,
       "run_id": "20261125-202609_batch3_b2_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.538163001293661,
@@ -2138,7 +2686,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.25,
         "entity_pages": 53,
-        "seg_fail_rate": 0.11320754716981132
+        "seg_fail_rate": 0.11320754716981132,
+        "cer_norm_micro": 0.43849684306615616,
+        "token_recall_micro": 0.3428127428127428,
+        "token_overextraction_micro": 0.6101784767626789,
+        "cer_norm_median_ci95": [
+          0.4084507042253521,
+          0.6426839126919968
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -2150,7 +2705,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.21825396825396826,
         "entity_pages": 33,
-        "seg_fail_rate": 0.09090909090909091
+        "seg_fail_rate": 0.09090909090909091,
+        "cer_norm_micro": 0.5454405263698983,
+        "token_recall_micro": 0.1930218628331836,
+        "token_overextraction_micro": 0.7807077237155495
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -2163,7 +2721,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6904761904761905,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.037312666803531104,
+          "token_recall_micro": 0.8607723577235772,
+          "token_overextraction_micro": 0.14645616392341282
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -2175,7 +2736,10 @@
           "ro_cost_median": 0.0034113628671943175,
           "entity_recall_median": 0.4444444444444444,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.2726470588235294,
+          "token_recall_micro": 0.525,
+          "token_overextraction_micro": 0.5081081081081081
         },
         "marginalia": {
           "n": 2,
@@ -2187,7 +2751,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.5
+          "seg_fail_rate": 0.5,
+          "cer_norm_micro": 0.7203676826318336,
+          "token_recall_micro": 0.03937007874015748,
+          "token_overextraction_micro": 0.9336283185840708
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -2199,7 +2766,10 @@
           "ro_cost_median": 0.02892007522849005,
           "entity_recall_median": 0.2222222222222222,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.6337182448036951,
+          "token_recall_micro": 0.1580547112462006,
+          "token_overextraction_micro": 0.8266666666666667
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -2211,7 +2781,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5,
           "entity_pages": 5,
-          "seg_fail_rate": 0.2
+          "seg_fail_rate": 0.2,
+          "cer_norm_micro": 0.6635751954900891,
+          "token_recall_micro": 0.11303344867358708,
+          "token_overextraction_micro": 0.8461538461538461
         },
         "suetterlin": {
           "n": 13,
@@ -2223,7 +2796,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.21428571428571427,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.46263533139688406,
+          "token_recall_micro": 0.28832571665974244,
+          "token_overextraction_micro": 0.7186866639643291
         },
         "table_registry": {
           "n": 3,
@@ -2235,7 +2811,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.375,
           "entity_pages": 3,
-          "seg_fail_rate": 0.3333333333333333
+          "seg_fail_rate": 0.3333333333333333,
+          "cer_norm_micro": 0.65315739868049,
+          "token_recall_micro": 0.189010989010989,
+          "token_overextraction_micro": 0.6401673640167364
         },
         "tidy_kurrent": {
           "n": 2,
@@ -2247,7 +2826,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5,
           "entity_pages": 2,
-          "seg_fail_rate": 0.5
+          "seg_fail_rate": 0.5,
+          "cer_norm_micro": 0.8029723035352399,
+          "token_recall_micro": 0.05943536404160475,
+          "token_overextraction_micro": 0.8373983739837398
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -2259,7 +2841,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 6,
-          "seg_fail_rate": 0.16666666666666666
+          "seg_fail_rate": 0.16666666666666666,
+          "cer_norm_micro": 0.6293755250630075,
+          "token_recall_micro": 0.14491525423728813,
+          "token_overextraction_micro": 0.833170731707317
         },
         "ugly_kurrent": {
           "n": 12,
@@ -2271,7 +2856,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 12,
-          "seg_fail_rate": 0.08333333333333333
+          "seg_fail_rate": 0.08333333333333333,
+          "cer_norm_micro": 0.5726186372515225,
+          "token_recall_micro": 0.14230521571152607,
+          "token_overextraction_micro": 0.8329554043839759
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -2289,8 +2877,10 @@
       "engine": "Qwen3-VL-4B-Instruct, script-hint prompt",
       "category": "open VLM, zero-shot",
       "access": "open weights",
+      "kind": "vlm",
+      "params": 4437815808,
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.5395256916996047,
@@ -2301,7 +2891,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.25,
         "entity_pages": 53,
-        "seg_fail_rate": 0.1320754716981132
+        "seg_fail_rate": 0.1320754716981132,
+        "cer_norm_micro": 0.5071633237822349,
+        "token_recall_micro": 0.40108780108780107,
+        "token_overextraction_micro": 0.5985378752527609,
+        "cer_norm_median_ci95": [
+          0.4413145539906103,
+          0.6228813559322034
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -2313,7 +2910,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.25,
         "entity_pages": 33,
-        "seg_fail_rate": 0.12121212121212122
+        "seg_fail_rate": 0.12121212121212122,
+        "cer_norm_micro": 0.5461601727151228,
+        "token_recall_micro": 0.24363581910751722,
+        "token_overextraction_micro": 0.7045578354821137
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -2326,7 +2926,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.7678571428571428,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.02427632929583248,
+          "token_recall_micro": 0.9153116531165312,
+          "token_overextraction_micro": 0.09601873536299765
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -2338,7 +2941,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.3472222222222222,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.2741176470588235,
+          "token_recall_micro": 0.5846153846153846,
+          "token_overextraction_micro": 0.4482758620689655
         },
         "marginalia": {
           "n": 2,
@@ -2350,7 +2956,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.5
+          "seg_fail_rate": 0.5,
+          "cer_norm_micro": 0.7513304305757136,
+          "token_recall_micro": 0.04199475065616798,
+          "token_overextraction_micro": 0.901840490797546
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -2362,7 +2971,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.2857142857142857,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.6147806004618938,
+          "token_recall_micro": 0.22188449848024316,
+          "token_overextraction_micro": 0.7392857142857143
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -2374,7 +2986,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.4666666666666667,
           "entity_pages": 5,
-          "seg_fail_rate": 0.2
+          "seg_fail_rate": 0.2,
+          "cer_norm_micro": 1.7781414802691398,
+          "token_recall_micro": 0.16262975778546712,
+          "token_overextraction_micro": 0.9349630996309963
         },
         "suetterlin": {
           "n": 13,
@@ -2386,7 +3001,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.25,
           "entity_pages": 13,
-          "seg_fail_rate": 0.07692307692307693
+          "seg_fail_rate": 0.07692307692307693,
+          "cer_norm_micro": 0.4530631106416689,
+          "token_recall_micro": 0.38595762359783964,
+          "token_overextraction_micro": 0.604344122657581
         },
         "table_registry": {
           "n": 3,
@@ -2398,7 +3016,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5625,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.3887841658812441,
+          "token_recall_micro": 0.3648351648351648,
+          "token_overextraction_micro": 0.5350140056022409
         },
         "tidy_kurrent": {
           "n": 2,
@@ -2410,7 +3031,10 @@
           "ro_cost_median": 0.008246599735961424,
           "entity_recall_median": 0.5,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.67011934249043,
+          "token_recall_micro": 0.2436849925705795,
+          "token_overextraction_micro": 0.75
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -2422,7 +3046,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 6,
-          "seg_fail_rate": 0.3333333333333333
+          "seg_fail_rate": 0.3333333333333333,
+          "cer_norm_micro": 0.6430971716605993,
+          "token_recall_micro": 0.18983050847457628,
+          "token_overextraction_micro": 0.7730496453900709
         },
         "ugly_kurrent": {
           "n": 12,
@@ -2434,7 +3061,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 12,
-          "seg_fail_rate": 0.16666666666666666
+          "seg_fail_rate": 0.16666666666666666,
+          "cer_norm_micro": 0.6134666207055038,
+          "token_recall_micro": 0.14262717321313587,
+          "token_overextraction_micro": 0.8122085629504027
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -2452,8 +3082,10 @@
       "engine": "Qwen3-VL-4B-Instruct",
       "category": "open VLM, zero-shot",
       "access": "open weights",
+      "kind": "vlm",
+      "params": 4437815808,
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.5810526315789474,
@@ -2464,7 +3096,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.25,
         "entity_pages": 53,
-        "seg_fail_rate": 0.1320754716981132
+        "seg_fail_rate": 0.1320754716981132,
+        "cer_norm_micro": 0.5178132210867966,
+        "token_recall_micro": 0.3956487956487956,
+        "token_overextraction_micro": 0.5829989353861272,
+        "cer_norm_median_ci95": [
+          0.4571235651586766,
+          0.6326253367953294
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -2476,7 +3115,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.23214285714285715,
         "entity_pages": 33,
-        "seg_fail_rate": 0.09090909090909091
+        "seg_fail_rate": 0.09090909090909091,
+        "cer_norm_micro": 0.5529711113395702,
+        "token_recall_micro": 0.24603174603174602,
+        "token_overextraction_micro": 0.6860309573858208
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -2489,7 +3131,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.7678571428571428,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.024481625949497023,
+          "token_recall_micro": 0.9146341463414634,
+          "token_overextraction_micro": 0.09698996655518395
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -2501,7 +3146,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.45833333333333337,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.24764705882352941,
+          "token_recall_micro": 0.5980769230769231,
+          "token_overextraction_micro": 0.41760299625468167
         },
         "marginalia": {
           "n": 2,
@@ -2513,7 +3161,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.5
+          "seg_fail_rate": 0.5,
+          "cer_norm_micro": 0.7547169811320755,
+          "token_recall_micro": 0.04461942257217848,
+          "token_overextraction_micro": 0.8988095238095238
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -2525,7 +3176,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.2,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.6332563510392609,
+          "token_recall_micro": 0.23404255319148937,
+          "token_overextraction_micro": 0.7027027027027027
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -2537,7 +3191,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 5,
-          "seg_fail_rate": 0.4
+          "seg_fail_rate": 0.4,
+          "cer_norm_micro": 1.801782142207674,
+          "token_recall_micro": 0.14302191464821223,
+          "token_overextraction_micro": 0.9426456984273821
         },
         "suetterlin": {
           "n": 13,
@@ -2549,7 +3206,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.25,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.4623712701346712,
+          "token_recall_micro": 0.38097216452014954,
+          "token_overextraction_micro": 0.5924444444444444
         },
         "table_registry": {
           "n": 3,
@@ -2561,7 +3221,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5714285714285714,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.38972667295004715,
+          "token_recall_micro": 0.36923076923076925,
+          "token_overextraction_micro": 0.5280898876404494
         },
         "tidy_kurrent": {
           "n": 2,
@@ -2573,7 +3236,10 @@
           "ro_cost_median": 0.008426719065016963,
           "entity_recall_median": 0.5,
           "entity_pages": 2,
-          "seg_fail_rate": 0.5
+          "seg_fail_rate": 0.5,
+          "cer_norm_micro": 0.7811303760414321,
+          "token_recall_micro": 0.16196136701337296,
+          "token_overextraction_micro": 0.707774798927614
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -2585,7 +3251,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 6,
-          "seg_fail_rate": 0.16666666666666666
+          "seg_fail_rate": 0.16666666666666666,
+          "cer_norm_micro": 0.6484178101372164,
+          "token_recall_micro": 0.17372881355932204,
+          "token_overextraction_micro": 0.7769314472252449
         },
         "ugly_kurrent": {
           "n": 12,
@@ -2597,7 +3266,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 12,
-          "seg_fail_rate": 0.16666666666666666
+          "seg_fail_rate": 0.16666666666666666,
+          "cer_norm_micro": 0.6177754797196369,
+          "token_recall_micro": 0.1493882807469414,
+          "token_overextraction_micro": 0.7890909090909091
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -2615,8 +3287,10 @@
       "engine": "Kraken 7.0, rec_bohemica model (Zenodo 11673242)",
       "category": "open CRNN pipeline",
       "access": "open source",
+      "kind": "handwriting",
+      "params": 4047400,
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.7141223556317896,
@@ -2627,7 +3301,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.0,
         "entity_pages": 53,
-        "seg_fail_rate": 0.3018867924528302
+        "seg_fail_rate": 0.3018867924528302,
+        "cer_norm_micro": 0.6085909171590131,
+        "token_recall_micro": 0.09782439782439782,
+        "token_overextraction_micro": 0.907433276964929,
+        "cer_norm_median_ci95": [
+          0.581453634085213,
+          0.7490118577075099
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -2639,7 +3320,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.0,
         "entity_pages": 33,
-        "seg_fail_rate": 0.30303030303030304
+        "seg_fail_rate": 0.30303030303030304,
+        "cer_norm_micro": 0.6636681402282307,
+        "token_recall_micro": 0.07008086253369272,
+        "token_overextraction_micro": 0.9360830374214696
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -2652,7 +3336,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.3835967973722028,
+          "token_recall_micro": 0.20223577235772358,
+          "token_overextraction_micro": 0.8009336445481827
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -2664,7 +3351,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.06944444444444445,
           "entity_pages": 2,
-          "seg_fail_rate": 0.5
+          "seg_fail_rate": 0.5,
+          "cer_norm_micro": 0.7314705882352941,
+          "token_recall_micro": 0.057692307692307696,
+          "token_overextraction_micro": 0.9506578947368421
         },
         "marginalia": {
           "n": 2,
@@ -2676,7 +3366,10 @@
           "ro_cost_median": 0.0003482542302418179,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.5
+          "seg_fail_rate": 0.5,
+          "cer_norm_micro": 0.7397194000967586,
+          "token_recall_micro": 0.03674540682414698,
+          "token_overextraction_micro": 0.966183574879227
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -2688,7 +3381,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 3,
-          "seg_fail_rate": 0.3333333333333333
+          "seg_fail_rate": 0.3333333333333333,
+          "cer_norm_micro": 0.6471131639722864,
+          "token_recall_micro": 0.07598784194528875,
+          "token_overextraction_micro": 0.9404761904761905
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -2700,7 +3396,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 5,
-          "seg_fail_rate": 0.8
+          "seg_fail_rate": 0.8,
+          "cer_norm_micro": 0.8336061102018549,
+          "token_recall_micro": 0.02306805074971165,
+          "token_overextraction_micro": 0.968944099378882
         },
         "suetterlin": {
           "n": 13,
@@ -2712,7 +3411,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 13,
-          "seg_fail_rate": 0.5384615384615384
+          "seg_fail_rate": 0.5384615384615384,
+          "cer_norm_micro": 0.6776472141536837,
+          "token_recall_micro": 0.07644370585791442,
+          "token_overextraction_micro": 0.9389110225763613
         },
         "table_registry": {
           "n": 3,
@@ -2724,7 +3426,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.647502356267672,
+          "token_recall_micro": 0.07032967032967033,
+          "token_overextraction_micro": 0.9111111111111111
         },
         "tidy_kurrent": {
           "n": 2,
@@ -2736,7 +3441,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.5136230578698492,
+          "token_recall_micro": 0.1352154531946508,
+          "token_overextraction_micro": 0.8675400291120815
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -2748,7 +3456,10 @@
           "ro_cost_median": 0.010148340751331808,
           "entity_recall_median": 0.0,
           "entity_pages": 6,
-          "seg_fail_rate": 0.16666666666666666
+          "seg_fail_rate": 0.16666666666666666,
+          "cer_norm_micro": 0.7496499579949594,
+          "token_recall_micro": 0.044915254237288135,
+          "token_overextraction_micro": 0.9604772557792692
         },
         "ugly_kurrent": {
           "n": 12,
@@ -2760,7 +3471,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 12,
-          "seg_fail_rate": 0.08333333333333333
+          "seg_fail_rate": 0.08333333333333333,
+          "cer_norm_micro": 0.646501206480524,
+          "token_recall_micro": 0.06857694784288473,
+          "token_overextraction_micro": 0.9316431322207959
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -2778,8 +3492,10 @@
       "engine": "dots.ocr (dots-studio/dots.ocr, revision c0111ce6), authors' parser defaults",
       "category": "open OCR model, zero-shot; run by the maintainer",
       "access": "open weights",
+      "kind": "ocr",
+      "params": 3039179264,
       "run_id": "20261125-202609_batch3_b2_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.7478510028653295,
@@ -2790,7 +3506,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.4,
         "entity_pages": 53,
-        "seg_fail_rate": 0.49056603773584906
+        "seg_fail_rate": 0.49056603773584906,
+        "cer_norm_micro": 64.64529502751223,
+        "token_recall_micro": 0.37731157731157733,
+        "token_overextraction_micro": 0.4936920029194036,
+        "cer_norm_median_ci95": [
+          0.459790889952884,
+          0.8728325248160202
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -2802,7 +3525,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.30952380952380953,
         "entity_pages": 33,
-        "seg_fail_rate": 0.48484848484848486
+        "seg_fail_rate": 0.48484848484848486,
+        "cer_norm_micro": 119.43900997224222,
+        "token_recall_micro": 0.1934710991314765,
+        "token_overextraction_micro": 0.7018232171705516
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -2815,7 +3541,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.029716690617942926,
+          "token_recall_micro": 0.9678184281842819,
+          "token_overextraction_micro": 0.03250931256349475
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -2827,7 +3556,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.4027777777777778,
           "entity_pages": 2,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 118.13117647058823,
+          "token_recall_micro": 0.5903846153846154,
+          "token_overextraction_micro": 0.44283121597096187
         },
         "marginalia": {
           "n": 2,
@@ -2839,7 +3571,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.5
+          "seg_fail_rate": 0.5,
+          "cer_norm_micro": 0.7919690372520561,
+          "token_recall_micro": 0.07874015748031496,
+          "token_overextraction_micro": 0.845360824742268
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -2851,7 +3586,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.2857142857142857,
           "entity_pages": 3,
-          "seg_fail_rate": 0.6666666666666666
+          "seg_fail_rate": 0.6666666666666666,
+          "cer_norm_micro": 186.8096997690531,
+          "token_recall_micro": 0.25227963525835867,
+          "token_overextraction_micro": 0.7877237851662404
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -2863,7 +3601,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6,
           "entity_pages": 5,
-          "seg_fail_rate": 0.8
+          "seg_fail_rate": 0.8,
+          "cer_norm_micro": 7.10911074740862,
+          "token_recall_micro": 0.17531718569780855,
+          "token_overextraction_micro": 0.7190388170055453
         },
         "suetterlin": {
           "n": 13,
@@ -2875,7 +3616,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.3333333333333333,
           "entity_pages": 13,
-          "seg_fail_rate": 0.38461538461538464
+          "seg_fail_rate": 0.38461538461538464,
+          "cer_norm_micro": 6.313506733562186,
+          "token_recall_micro": 0.26547569588699627,
+          "token_overextraction_micro": 0.6434151785714286
         },
         "table_registry": {
           "n": 3,
@@ -2887,7 +3631,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5,
           "entity_pages": 3,
-          "seg_fail_rate": 0.3333333333333333
+          "seg_fail_rate": 0.3333333333333333,
+          "cer_norm_micro": 3.522148916116871,
+          "token_recall_micro": 0.33186813186813185,
+          "token_overextraction_micro": 0.5479041916167665
         },
         "tidy_kurrent": {
           "n": 2,
@@ -2899,7 +3646,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5,
           "entity_pages": 2,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 1.1751857689709524,
+          "token_recall_micro": 0.1723625557206538,
+          "token_overextraction_micro": 0.7092731829573935
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -2911,7 +3661,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.3333333333333333,
           "entity_pages": 6,
-          "seg_fail_rate": 0.3333333333333333
+          "seg_fail_rate": 0.3333333333333333,
+          "cer_norm_micro": 0.7229067488098572,
+          "token_recall_micro": 0.11186440677966102,
+          "token_overextraction_micro": 0.8378378378378378
         },
         "ugly_kurrent": {
           "n": 12,
@@ -2923,7 +3676,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 12,
-          "seg_fail_rate": 0.5833333333333334
+          "seg_fail_rate": 0.5833333333333334,
+          "cer_norm_micro": 237.73078248879696,
+          "token_recall_micro": 0.12524146812620734,
+          "token_overextraction_micro": 0.7601726263871763
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -2941,8 +3697,10 @@
       "engine": "DeepSeek-OCR-2 (deepseek-ai/DeepSeek-OCR-2, revision aaa02f38), \"Free OCR.\" prompt",
       "category": "open OCR model, zero-shot; run by the maintainer",
       "access": "open weights",
+      "kind": "ocr",
+      "params": 3389119360,
       "run_id": "20261125-175130_batch3_b1_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.8023715415019763,
@@ -2953,7 +3711,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.0,
         "entity_pages": 53,
-        "seg_fail_rate": 0.6415094339622641
+        "seg_fail_rate": 0.6415094339622641,
+        "cer_norm_micro": 1.994142556482491,
+        "token_recall_micro": 0.2094017094017094,
+        "token_overextraction_micro": 0.911624856533858,
+        "cer_norm_median_ci95": [
+          0.7493212669683258,
+          0.8528343522692481
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -2965,7 +3730,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.0,
         "entity_pages": 33,
-        "seg_fail_rate": 0.6363636363636364
+        "seg_fail_rate": 0.6363636363636364,
+        "cer_norm_micro": 1.9804153387478154,
+        "token_recall_micro": 0.0883498053309374,
+        "token_overextraction_micro": 0.9563092417061612
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -2978,7 +3746,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.20833333333333331,
           "entity_pages": 5,
-          "seg_fail_rate": 0.2
+          "seg_fail_rate": 0.2,
+          "cer_norm_micro": 1.3162081708068158,
+          "token_recall_micro": 0.6395663956639567,
+          "token_overextraction_micro": 0.752165922814387
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -2990,7 +3761,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.5
+          "seg_fail_rate": 0.5,
+          "cer_norm_micro": 4.841470588235294,
+          "token_recall_micro": 0.1519230769230769,
+          "token_overextraction_micro": 0.972991452991453
         },
         "marginalia": {
           "n": 2,
@@ -3002,7 +3776,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 6.0595065312046446,
+          "token_recall_micro": 0.028871391076115485,
+          "token_overextraction_micro": 0.9958893871449925
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -3014,7 +3791,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 3,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 10.277598152424943,
+          "token_recall_micro": 0.0851063829787234,
+          "token_overextraction_micro": 0.9927178153446033
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -3026,7 +3806,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 5,
-          "seg_fail_rate": 0.8
+          "seg_fail_rate": 0.8,
+          "cer_norm_micro": 0.9083469721767594,
+          "token_recall_micro": 0.040369088811995385,
+          "token_overextraction_micro": 0.9230769230769231
         },
         "suetterlin": {
           "n": 13,
@@ -3038,7 +3821,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 13,
-          "seg_fail_rate": 0.5384615384615384
+          "seg_fail_rate": 0.5384615384615384,
+          "cer_norm_micro": 1.7821494586744124,
+          "token_recall_micro": 0.0847528043207312,
+          "token_overextraction_micro": 0.9611945976792847
         },
         "table_registry": {
           "n": 3,
@@ -3050,7 +3836,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.2857142857142857,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.5254476908576814,
+          "token_recall_micro": 0.3802197802197802,
+          "token_overextraction_micro": 0.5423280423280423
         },
         "tidy_kurrent": {
           "n": 2,
@@ -3062,7 +3851,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 4.366133753659086,
+          "token_recall_micro": 0.10104011887072809,
+          "token_overextraction_micro": 0.9811634349030471
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -3074,7 +3866,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 6,
-          "seg_fail_rate": 0.8333333333333334
+          "seg_fail_rate": 0.8333333333333334,
+          "cer_norm_micro": 1.9239708765051806,
+          "token_recall_micro": 0.029661016949152543,
+          "token_overextraction_micro": 0.985312631137222
         },
         "ugly_kurrent": {
           "n": 12,
@@ -3086,7 +3881,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 12,
-          "seg_fail_rate": 0.75
+          "seg_fail_rate": 0.75,
+          "cer_norm_micro": 0.8139147420429736,
+          "token_recall_micro": 0.056020605280103025,
+          "token_overextraction_micro": 0.870919881305638
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -3104,8 +3902,10 @@
       "engine": "Tesseract 5.5.2, deu_latf (tessdata_best)",
       "category": "open CRNN pipeline",
       "access": "open source",
+      "kind": "print",
+      "params": null,
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.8403954802259888,
@@ -3116,7 +3916,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.0,
         "entity_pages": 53,
-        "seg_fail_rate": 0.8679245283018868
+        "seg_fail_rate": 0.8679245283018868,
+        "cer_norm_micro": 0.6699799680503081,
+        "token_recall_micro": 0.22066822066822067,
+        "token_overextraction_micro": 0.715516377842332,
+        "cer_norm_median_ci95": [
+          0.8156626506024096,
+          0.8913403042393717
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -3128,7 +3935,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.0,
         "entity_pages": 33,
-        "seg_fail_rate": 0.9696969696969697
+        "seg_fail_rate": 0.9696969696969697,
+        "cer_norm_micro": 0.8796648504163668,
+        "token_recall_micro": 0.015423779574722971,
+        "token_overextraction_micro": 0.975511174512601
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -3141,7 +3951,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.8566666666666667,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.09212687333196469,
+          "token_recall_micro": 0.907520325203252,
+          "token_overextraction_micro": 0.10070493454179255
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -3153,7 +3966,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.041666666666666664,
           "entity_pages": 2,
-          "seg_fail_rate": 0.5
+          "seg_fail_rate": 0.5,
+          "cer_norm_micro": 0.7514705882352941,
+          "token_recall_micro": 0.03076923076923077,
+          "token_overextraction_micro": 0.9742351046698873
         },
         "marginalia": {
           "n": 2,
@@ -3165,7 +3981,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.8122883405902274,
+          "token_recall_micro": 0.015748031496062992,
+          "token_overextraction_micro": 0.9886578449905482
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -3177,7 +3996,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 3,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.8642032332563511,
+          "token_recall_micro": 0.00303951367781155,
+          "token_overextraction_micro": 0.9942857142857143
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -3189,7 +4011,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 5,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.823240589198036,
+          "token_recall_micro": 0.02191464821222607,
+          "token_overextraction_micro": 0.9829136690647482
         },
         "suetterlin": {
           "n": 13,
@@ -3201,7 +4026,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 13,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.9229601267494059,
+          "token_recall_micro": 0.009140008309098464,
+          "token_overextraction_micro": 0.9841269841269841
         },
         "table_registry": {
           "n": 3,
@@ -3213,7 +4041,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 3,
-          "seg_fail_rate": 0.6666666666666666
+          "seg_fail_rate": 0.6666666666666666,
+          "cer_norm_micro": 0.6955702167766258,
+          "token_recall_micro": 0.1076923076923077,
+          "token_overextraction_micro": 0.842443729903537
         },
         "tidy_kurrent": {
           "n": 2,
@@ -3225,7 +4056,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.8464309840126097,
+          "token_recall_micro": 0.007429420505200594,
+          "token_overextraction_micro": 0.9808429118773946
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -3237,7 +4071,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 6,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.8375805096611594,
+          "token_recall_micro": 0.015254237288135594,
+          "token_overextraction_micro": 0.9776119402985075
         },
         "ugly_kurrent": {
           "n": 12,
@@ -3249,7 +4086,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 12,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.8743536711478801,
+          "token_recall_micro": 0.008048937540244688,
+          "token_overextraction_micro": 0.9861495844875346
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -3267,8 +4107,10 @@
       "engine": "DeepSeek-OCR (deepseek-ai/DeepSeek-OCR, revision 9f30c71f), model card settings, \"Free OCR.\" prompt",
       "category": "open OCR model, zero-shot; run by the maintainer",
       "access": "open weights",
+      "kind": "ocr",
+      "params": 3336106240,
       "run_id": "20261125-175130_batch3_b1_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.8682411435674332,
@@ -3279,7 +4121,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.0,
         "entity_pages": 53,
-        "seg_fail_rate": 0.6981132075471698
+        "seg_fail_rate": 0.6981132075471698,
+        "cer_norm_micro": 1.4219641453457412,
+        "token_recall_micro": 0.2664335664335664,
+        "token_overextraction_micro": 0.832216078680824,
+        "cer_norm_median_ci95": [
+          0.7775228051935192,
+          0.911006018916595
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -3291,7 +4140,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.0,
         "entity_pages": 33,
-        "seg_fail_rate": 0.696969696969697
+        "seg_fail_rate": 0.696969696969697,
+        "cer_norm_micro": 1.5779788218361261,
+        "token_recall_micro": 0.07666966157532196,
+        "token_overextraction_micro": 0.9502042404201517
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -3304,7 +4156,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.7678571428571428,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.06882570314103881,
+          "token_recall_micro": 0.9024390243902439,
+          "token_overextraction_micro": 0.12397237750739888
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -3316,7 +4171,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.5
+          "seg_fail_rate": 0.5,
+          "cer_norm_micro": 6.411764705882353,
+          "token_recall_micro": 0.27115384615384613,
+          "token_overextraction_micro": 0.9664445502141837
         },
         "marginalia": {
           "n": 2,
@@ -3328,7 +4186,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.9279148524431543,
+          "token_recall_micro": 0.02099737532808399,
+          "token_overextraction_micro": 0.8095238095238095
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -3340,7 +4201,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 3,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 2.115473441108545,
+          "token_recall_micro": 0.0486322188449848,
+          "token_overextraction_micro": 0.9829059829059829
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -3352,7 +4216,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 5,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.9219858156028369,
+          "token_recall_micro": 0.010380622837370242,
+          "token_overextraction_micro": 0.9861111111111112
         },
         "suetterlin": {
           "n": 13,
@@ -3364,7 +4231,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 13,
-          "seg_fail_rate": 0.5384615384615384
+          "seg_fail_rate": 0.5384615384615384,
+          "cer_norm_micro": 1.7420121468180618,
+          "token_recall_micro": 0.13626921479019527,
+          "token_overextraction_micro": 0.9361495036013238
         },
         "table_registry": {
           "n": 3,
@@ -3376,7 +4246,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.125,
           "entity_pages": 3,
-          "seg_fail_rate": 0.3333333333333333
+          "seg_fail_rate": 0.3333333333333333,
+          "cer_norm_micro": 0.6649387370405277,
+          "token_recall_micro": 0.2021978021978022,
+          "token_overextraction_micro": 0.5639810426540285
         },
         "tidy_kurrent": {
           "n": 2,
@@ -3388,7 +4261,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.8462058095023643,
+          "token_recall_micro": 0.09212481426448738,
+          "token_overextraction_micro": 0.6050955414012739
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -3400,7 +4276,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 6,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 2.6310557266872023,
+          "token_recall_micro": 0.03474576271186441,
+          "token_overextraction_micro": 0.9805410536307546
         },
         "ugly_kurrent": {
           "n": 12,
@@ -3412,7 +4291,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 12,
-          "seg_fail_rate": 0.8333333333333334
+          "seg_fail_rate": 0.8333333333333334,
+          "cer_norm_micro": 1.5568769389865564,
+          "token_recall_micro": 0.02189311010946555,
+          "token_overextraction_micro": 0.9828109201213346
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -3430,8 +4312,10 @@
       "engine": "Calamari 2.3.1, fraktur_historical",
       "category": "open CRNN pipeline",
       "access": "open source",
+      "kind": "print",
+      "params": 7740955,
       "run_id": "20260924-112302_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.9066125290023201,
@@ -3442,7 +4326,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.0,
         "entity_pages": 53,
-        "seg_fail_rate": 0.8867924528301887
+        "seg_fail_rate": 0.8867924528301887,
+        "cer_norm_micro": 0.7633187108552881,
+        "token_recall_micro": 0.07241647241647242,
+        "token_overextraction_micro": 0.839393417198001,
+        "cer_norm_median_ci95": [
+          0.8216970318805671,
+          0.9382857142857143
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -3454,7 +4345,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.0,
         "entity_pages": 33,
-        "seg_fail_rate": 0.9696969696969697
+        "seg_fail_rate": 0.9696969696969697,
+        "cer_norm_micro": 0.8914362084918269,
+        "token_recall_micro": 0.011380652890086853,
+        "token_overextraction_micro": 0.9600630583289543
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -3467,7 +4361,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.20833333333333331,
           "entity_pages": 5,
-          "seg_fail_rate": 0.2
+          "seg_fail_rate": 0.2,
+          "cer_norm_micro": 0.37497433791829193,
+          "token_recall_micro": 0.28895663956639567,
+          "token_overextraction_micro": 0.714142091152815
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -3479,7 +4376,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.5
+          "seg_fail_rate": 0.5,
+          "cer_norm_micro": 0.7423529411764705,
+          "token_recall_micro": 0.0038461538461538464,
+          "token_overextraction_micro": 0.995
         },
         "marginalia": {
           "n": 2,
@@ -3491,7 +4391,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.8606676342525399,
+          "token_recall_micro": 0.01837270341207349,
+          "token_overextraction_micro": 0.9539473684210527
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -3503,7 +4406,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 3,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.9528868360277136,
+          "token_recall_micro": 0.0,
+          "token_overextraction_micro": 1.0
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -3515,7 +4421,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 5,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.9361702127659575,
+          "token_recall_micro": 0.0,
+          "token_overextraction_micro": 1.0
         },
         "suetterlin": {
           "n": 13,
@@ -3527,7 +4436,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 13,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.8816345392130974,
+          "token_recall_micro": 0.0008309098462816784,
+          "token_overextraction_micro": 0.9975278121137207
         },
         "table_registry": {
           "n": 3,
@@ -3539,7 +4451,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 3,
-          "seg_fail_rate": 0.6666666666666666
+          "seg_fail_rate": 0.6666666666666666,
+          "cer_norm_micro": 0.8100848256361922,
+          "token_recall_micro": 0.05054945054945055,
+          "token_overextraction_micro": 0.8217054263565892
         },
         "tidy_kurrent": {
           "n": 2,
@@ -3551,7 +4466,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 2,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.9112812429632966,
+          "token_recall_micro": 0.0,
+          "token_overextraction_micro": 1.0
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -3563,7 +4481,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 6,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.9096891626995239,
+          "token_recall_micro": 0.000847457627118644,
+          "token_overextraction_micro": 0.9961240310077519
         },
         "ugly_kurrent": {
           "n": 12,
@@ -3575,7 +4496,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.0,
           "entity_pages": 12,
-          "seg_fail_rate": 1.0
+          "seg_fail_rate": 1.0,
+          "cer_norm_micro": 0.905894519131334,
+          "token_recall_micro": 0.014166130070830651,
+          "token_overextraction_micro": 0.9421813403416557
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -3596,8 +4520,10 @@
       "engine": "Claude Fable 5.1 (claude-fable-5-1, effort max, Claude Code CLI)",
       "category": "frontier VLM reference, run 2026-10-31",
       "access": "commercial service",
+      "kind": "vlm",
+      "params": null,
       "run_id": "20261031-155542_fable51_max_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.054989816700611,
@@ -3608,7 +4534,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 1.0,
         "entity_pages": 53,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.09814387504120496,
+        "token_recall_micro": 0.8248640248640249,
+        "token_overextraction_micro": 0.19288375275602523,
+        "cer_norm_median_ci95": [
+          0.02268760907504363,
+          0.1345875542691751
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -3620,7 +4553,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.9508928571428572,
         "entity_pages": 33,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.10450292998869128,
+        "token_recall_micro": 0.7583108715184187,
+        "token_overextraction_micro": 0.24191616766467067
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -3633,7 +4569,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.011034695134469308,
+          "token_recall_micro": 0.9766260162601627,
+          "token_overextraction_micro": 0.06909912818856959
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -3645,7 +4584,10 @@
           "ro_cost_median": 0.00019481313580892862,
           "entity_recall_median": 0.9305555555555556,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.02588235294117647,
+          "token_recall_micro": 0.9538461538461539,
+          "token_overextraction_micro": 0.058823529411764705
         },
         "marginalia": {
           "n": 2,
@@ -3657,7 +4599,10 @@
           "ro_cost_median": 0.001253572832882209,
           "entity_recall_median": 0.42857142857142855,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.18626028059990324,
+          "token_recall_micro": 0.47506561679790027,
+          "token_overextraction_micro": 0.48579545454545453
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -3669,7 +4614,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.6666666666666666,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.11454965357967667,
+          "token_recall_micro": 0.790273556231003,
+          "token_overextraction_micro": 0.20245398773006135
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -3681,7 +4629,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.220949263502455,
+          "token_recall_micro": 0.7474048442906575,
+          "token_overextraction_micro": 0.28159645232815966
         },
         "suetterlin": {
           "n": 13,
@@ -3693,7 +4644,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.024161605492474255,
+          "token_recall_micro": 0.9318653926049024,
+          "token_overextraction_micro": 0.07771381578947369
         },
         "table_registry": {
           "n": 3,
@@ -3705,7 +4659,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.9375,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.15127238454288408,
+          "token_recall_micro": 0.6461538461538462,
+          "token_overextraction_micro": 0.3016627078384798
         },
         "tidy_kurrent": {
           "n": 2,
@@ -3717,7 +4674,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.07791038054492232,
+          "token_recall_micro": 0.8974739970282318,
+          "token_overextraction_micro": 0.09850746268656717
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -3729,7 +4689,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.9166666666666667,
           "entity_pages": 6,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.25357042845141414,
+          "token_recall_micro": 0.7805084745762711,
+          "token_overextraction_micro": 0.278778386844166
         },
         "ugly_kurrent": {
           "n": 12,
@@ -3741,7 +4704,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.7321428571428572,
           "entity_pages": 12,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.15776169137079168,
+          "token_recall_micro": 0.6716033483580167,
+          "token_overextraction_micro": 0.337567481740235
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -3759,8 +4725,10 @@
       "engine": "GPT-6-Astra (gpt-6-astra, reasoning effort max, Codex CLI)",
       "category": "frontier VLM reference, run 2026-11-06",
       "access": "commercial service",
+      "kind": "vlm",
+      "params": null,
       "run_id": "20261106-210056_gpt6_astra_max_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.07020057306590258,
@@ -3771,7 +4739,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.9333333333333333,
         "entity_pages": 53,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.10938965945685523,
+        "token_recall_micro": 0.8193473193473193,
+        "token_overextraction_micro": 0.18828419675159727,
+        "cer_norm_median_ci95": [
+          0.022964509394572025,
+          0.14541547277936961
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -3783,7 +4758,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.8697478991596639,
         "entity_pages": 33,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.1396627942839519,
+        "token_recall_micro": 0.744983528002396,
+        "token_overextraction_micro": 0.2514294312368342
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -3796,7 +4774,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.005389037158694313,
+          "token_recall_micro": 0.9854336043360433,
+          "token_overextraction_micro": 0.021527077026572486
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -3808,7 +4789,10 @@
           "ro_cost_median": 0.00019789412214167232,
           "entity_recall_median": 0.9305555555555556,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.027058823529411764,
+          "token_recall_micro": 0.9461538461538461,
+          "token_overextraction_micro": 0.06641366223908918
         },
         "marginalia": {
           "n": 2,
@@ -3820,7 +4804,10 @@
           "ro_cost_median": 0.000301819454247898,
           "entity_recall_median": 0.2857142857142857,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.24528301886792453,
+          "token_recall_micro": 0.5354330708661418,
+          "token_overextraction_micro": 0.42045454545454547
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -3832,7 +4819,10 @@
           "ro_cost_median": 0.012948703861790367,
           "entity_recall_median": 0.8,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.16166281755196305,
+          "token_recall_micro": 0.7720364741641338,
+          "token_overextraction_micro": 0.19365079365079366
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -3844,7 +4834,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.875,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.10656482996908528,
+          "token_recall_micro": 0.8281430219146482,
+          "token_overextraction_micro": 0.22462203023758098
         },
         "suetterlin": {
           "n": 13,
@@ -3856,7 +4849,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.05050171639820438,
+          "token_recall_micro": 0.9077690070627337,
+          "token_overextraction_micro": 0.09710743801652892
         },
         "table_registry": {
           "n": 3,
@@ -3868,7 +4864,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.8571428571428571,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.18567389255419417,
+          "token_recall_micro": 0.7736263736263737,
+          "token_overextraction_micro": 0.2651356993736952
         },
         "tidy_kurrent": {
           "n": 2,
@@ -3880,7 +4879,10 @@
           "ro_cost_median": 0.04068854707152579,
           "entity_recall_median": 1.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.08556631389326728,
+          "token_recall_micro": 0.8662704309063893,
+          "token_overextraction_micro": 0.12593703148425786
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -3892,7 +4894,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.8166666666666667,
           "entity_pages": 6,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.2843741248949874,
+          "token_recall_micro": 0.735593220338983,
+          "token_overextraction_micro": 0.30670926517571884
         },
         "ugly_kurrent": {
           "n": 12,
@@ -3904,7 +4909,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5975274725274725,
           "entity_pages": 12,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.19636906813742389,
+          "token_recall_micro": 0.6374758531873793,
+          "token_overextraction_micro": 0.35714285714285715
         }
       },
       "fabrication_proxy_unadjudicated": {
@@ -3925,8 +4933,10 @@
       "engine": "Kurrent Transcriber 1B (13fragments/kurrent-transcriber-1b, v1)",
       "category": "open VLM, fine-tuned on Kurrent; published by the benchmark maintainer",
       "access": "open weights",
+      "kind": "handwriting",
+      "params": 1005647872,
       "run_id": "20261117-114437_merge_gold_sealed",
-      "harness_commit": "8164af9b7f3dabad32338bc0611ec169fc96803b",
+      "harness_commit": "c6cb96d2b30f0c27d70e0cdeb527d0b0bd898f96",
       "overall": {
         "n": 53,
         "cer_norm_median": 0.07128169979437972,
@@ -3937,7 +4947,14 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.8333333333333334,
         "entity_pages": 53,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.09653371199634861,
+        "token_recall_micro": 0.7665112665112666,
+        "token_overextraction_micro": 0.21406947100063736,
+        "cer_norm_median_ci95": [
+          0.036571428571428574,
+          0.1495124593716143
+        ]
       },
       "hard_strata": {
         "n": 33,
@@ -3949,7 +4966,10 @@
         "ro_cost_median": 0.0,
         "entity_recall_median": 0.775,
         "entity_pages": 33,
-        "seg_fail_rate": 0.0
+        "seg_fail_rate": 0.0,
+        "cer_norm_micro": 0.11013159247455537,
+        "token_recall_micro": 0.6835879005690326,
+        "token_overextraction_micro": 0.2869415807560137
       },
       "per_stratum": {
         "degraded_fraktur": {
@@ -3962,7 +4982,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.029152124820365426,
+          "token_recall_micro": 0.9634146341463414,
+          "token_overextraction_micro": 0.03100511073253833
         },
         "latin_cursive_1940s": {
           "n": 2,
@@ -3974,7 +4997,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.7222222222222222,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.06294117647058824,
+          "token_recall_micro": 0.801923076923077,
+          "token_overextraction_micro": 0.21320754716981133
         },
         "marginalia": {
           "n": 2,
@@ -3986,7 +5012,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.42857142857142855,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.189163038219642,
+          "token_recall_micro": 0.4225721784776903,
+          "token_overextraction_micro": 0.5439093484419264
         },
         "mixed_print_handwriting": {
           "n": 3,
@@ -3998,7 +5027,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5714285714285714,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.11639722863741339,
+          "token_recall_micro": 0.7598784194528876,
+          "token_overextraction_micro": 0.22118380062305296
         },
         "nineteenth_c_civilian": {
           "n": 5,
@@ -4010,7 +5042,10 @@
           "ro_cost_median": 0.009955896264081832,
           "entity_recall_median": 0.8,
           "entity_pages": 5,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.16421167484997273,
+          "token_recall_micro": 0.7381776239907728,
+          "token_overextraction_micro": 0.28888888888888886
         },
         "suetterlin": {
           "n": 13,
@@ -4022,7 +5057,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 1.0,
           "entity_pages": 13,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.04423026142064959,
+          "token_recall_micro": 0.8782717075197342,
+          "token_overextraction_micro": 0.13254000820681167
         },
         "table_registry": {
           "n": 3,
@@ -4034,7 +5072,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.8571428571428571,
           "entity_pages": 3,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.2064090480678605,
+          "token_recall_micro": 0.5208791208791209,
+          "token_overextraction_micro": 0.33798882681564246
         },
         "tidy_kurrent": {
           "n": 2,
@@ -4046,7 +5087,10 @@
           "ro_cost_median": 0.03545894609724397,
           "entity_recall_median": 1.0,
           "entity_pages": 2,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.06800270209412294,
+          "token_recall_micro": 0.9078751857355126,
+          "token_overextraction_micro": 0.06431852986217458
         },
         "twentieth_century_kurrent": {
           "n": 6,
@@ -4058,7 +5102,10 @@
           "ro_cost_median": 0.0001693958215697386,
           "entity_recall_median": 0.7916666666666667,
           "entity_pages": 6,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.1879025483057967,
+          "token_recall_micro": 0.6677966101694915,
+          "token_overextraction_micro": 0.303886925795053
         },
         "ugly_kurrent": {
           "n": 12,
@@ -4070,7 +5117,10 @@
           "ro_cost_median": 0.0,
           "entity_recall_median": 0.5,
           "entity_pages": 12,
-          "seg_fail_rate": 0.0
+          "seg_fail_rate": 0.0,
+          "cer_norm_micro": 0.14558198322417557,
+          "token_recall_micro": 0.5804893754024468,
+          "token_overextraction_micro": 0.3852710535288101
         }
       },
       "fabrication_proxy_unadjudicated": {

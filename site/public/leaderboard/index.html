@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<main class="wide">
+<main class="wide scorecard-page">
   <header class="masthead">
     <div class="doc-header">
       <a class="doc-mark" href="/" aria-label="Kurrent Pages overview"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="5" y="2" width="22" height="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9h14M9 14h14M9 19h14M9 24h9" stroke="currentColor" stroke-width="2"/></svg></a>
@@ -46,9 +46,10 @@
     <section class="results" aria-labelledby="overall">
       <h2 id="overall"><span class="num">1.0</span> &nbsp;Overall</h2>
       <figure>
-        <p class="caption" id="table-1"><span class="figlabel">Table 1.</span>Scores on the 53 scored pages, sorted by median CER. Lower is better, except entity recall. Bold marks the best ranked value in each column.</p>
+        <p class="caption" id="table-1"><span class="figlabel">Table 1.</span>Scores on the 53 scored pages, ranked by median CER. Select a column heading to sort by it and an engine name for its details and its scores per stratum. Lower is better, except for word recall and entity recall. Bold marks the best ranked value in each column. The bar after each CER spans its 95% interval on a scale from 0 to 1; where two bars overlap, the order of the two engines is not settled.</p>
+        <div class="scorecard-controls" data-controls="scorecard"></div>
         <div class="table-scroll">
-          <table data-results="full" aria-labelledby="table-1">
+          <table id="scorecard" data-results="scorecard" aria-labelledby="table-1">
             <tbody><tr><td class="status">Loading the results.</td></tr></tbody>
           </table>
         </div>
@@ -97,11 +98,17 @@
     <section class="prose" aria-labelledby="metrics">
       <h2 id="metrics"><span class="num">3.0</span> &nbsp;Metrics</h2>
       <dl class="defs">
-        <dt>CER</dt><dd>Normalized character error rate against the private transcription. Lower is better.</dd>
+        <dt>CER</dt><dd>Normalized character error rate against the private transcription, the median over the 53 pages. Lower is better. The rank order uses this number.</dd>
+        <dt>95% interval</dt><dd>The range of the median CER over 10,000 resamples of the 20 source volumes. Pages from one volume share a hand and a scan, so whole volumes are drawn.</dd>
+        <dt>CER micro</dt><dd>All character errors divided by all reference characters. Long pages count more than short ones, and one runaway output can lift it above 1.</dd>
         <dt>Hard-strata CER</dt><dd>Median CER on the 33 pages in the hard strata.</dd>
+        <dt>Word recall</dt><dd>Share of the words in the transcription that the output also holds, in any order. It shows whether a full-text search would find the words.</dd>
+        <dt>Extra words</dt><dd>Share of the words in the output that the transcription does not hold: misreadings, repeats, and invented text.</dd>
         <dt>Entity recall</dt><dd>Share of the persons, places, and dates in the transcription that appear in the output.</dd>
         <dt>Seg-fail</dt><dd>Share of pages with a CER above 0.75 or an empty output.</dd>
+        <dt>Loop cuts</dt><dd>Pages where the output stopped at the token limit inside a repetition loop. The loop is cut before scoring.</dd>
         <dt>Fabrication flags</dt><dd>Pages where long insertions make up more than 10% of the text. A script sets this flag; nobody has reviewed the flagged pages.</dd>
+        <dt>Kind and size</dt><dd>What the engine was built for, and the parameter count of its pinned revision. Closed services have no count.</dd>
       </dl>
       <p class="note">Only aggregates are published. Page scores, engine outputs, and the transcriptions stay private. The <a href="https://github.com/13fragments/kurrent-pages/blob/main/BENCHMARK_PROTOCOL.md">protocol</a> has the full definitions.</p>
     </section>
@@ -116,6 +123,7 @@
     <span>Page 2 of 2</span>
   </footer>
 </main>
+<script src="/assets/scorecard.js" defer></script>
 <script src="/assets/results.js" defer></script>
 </body>
 </html>

@@ -70,6 +70,8 @@ def build(aggregates_dir: Path, spec: dict) -> dict:
                 "engine": row["engine"],
                 "category": row["category"],
                 "access": row["access"],
+                "kind": row["kind"],
+                "params": row["params"],
                 "run_id": public["run_id"],
                 "harness_commit": public["harness_commit"],
                 "overall": engine["overall"],
@@ -113,6 +115,39 @@ def overall_table(rows: list[dict]) -> list[str]:
     return lines
 
 
+KIND_LABELS = {
+    "handwriting": "handwriting model",
+    "ocr": "document OCR model",
+    "vlm": "general VLM",
+    "print": "print OCR engine",
+}
+
+
+def _params(count: int | None) -> str:
+    if count is None:
+        return "—"
+    return f"{count / 1e9:.2f}B" if count >= 1e8 else f"{count / 1e6:.1f}M"
+
+
+def board_table(rows: list[dict]) -> list[str]:
+    """Board metrics (§10, 2026-12-03): display only; the ranking stays the median cer_norm."""
+    lines = [
+        "| Engine | Kind | Parameters | `cer_norm` median (95 % CI) | `cer_norm` micro | Token recall | Token over-extraction | Loop-guard cuts | `cer_dipl` median |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for row in rows:
+        o = row["overall"]
+        ci = o.get("cer_norm_median_ci95")
+        ci_cell = f" ({_fmt(ci[0])}–{_fmt(ci[1])})" if ci else ""
+        lines.append(
+            f"| {row['engine']} | {KIND_LABELS[row['kind']]} | {_params(row['params'])} "
+            f"| {_fmt(o['cer_norm_median'])}{ci_cell} | {_fmt(o.get('cer_norm_micro'))} "
+            f"| {_fmt(o.get('token_recall_micro'))} | {_fmt(o.get('token_overextraction_micro'))} "
+            f"| {row['loop_guard_pages']} | {_fmt(o.get('cer_dipl_median'))} |"
+        )
+    return lines
+
+
 def stratum_table(rows: list[dict], key: str, header: str) -> list[str]:
     lines = [f"| Engine | {header} |", "|---|" + "---|" * len(STRATA)]
     for row in rows:
@@ -142,6 +177,18 @@ def render(board: dict) -> str:
         "## Overall and hard strata",
         "",
         *overall_table(rows),
+        "",
+        "## More metrics",
+        "",
+        "For reading only; the rank order stays the median `cer_norm`. Every section is in one table:",
+        "rows marked ‡ are frontier references and rows marked † are self-reported.",
+        "See the note \"More metrics (v1.0.9)\" for the definitions.",
+        "",
+        *board_table(
+            rows
+            + [{**r, "engine": r["engine"] + " ‡"} for r in frontier]
+            + [{**r, "engine": r["engine"] + " †"} for r in self_reported]
+        ),
     ]
     for title, key in (
         ("`cer_norm` median per stratum", "cer_norm_median"),
@@ -246,6 +293,21 @@ def render(board: dict) -> str:
         "  ran again. Every OCR metric is unchanged. Entity recall changed for German Genius (0.850 to",
         "  0.857), CHURRO 3B (0.588 to 0.611), Claude Fable 5.1 (0.944 to 1.000), and in some strata.",
         "  Entity recall from v1.0.8 does not compare with earlier releases.",
+        "- **More metrics (v1.0.9).** Harness v1.0.9 adds aggregates for reading only (§10,",
+        "  2026-12-03). Every row was scored again from its stored outputs, and every published",
+        "  number is unchanged.",
+        "  - *95 % CI*: the 2.5th and 97.5th percentiles of the median `cer_norm` over 10,000",
+        "    resamples of the 20 source volumes. Where two intervals overlap, the order of the two",
+        "    rows is not settled.",
+        "  - *`cer_norm` micro*: character errors summed over all 53 pages and divided by the summed",
+        "    reference length. Long pages count more, and one runaway output can lift it above 1.",
+        "  - *Token recall*: the share of reference words that the output also holds, in any order.",
+        "  - *Token over-extraction*: the share of output words that the reference does not hold.",
+        "  - *Loop-guard cuts*: pages whose output stopped at the token limit in a repetition loop",
+        "    and was cut (see Loop guard).",
+        "  - *Kind* and *Parameters*: labels from the maintainer, not scores. The parameter count is",
+        "    the weight count of the pinned revision, from its safetensors files or the CRNN",
+        "    checkpoint. Closed services and Tesseract have none.",
         "- **Entity recall is a median over pages.** A value of 1.000 means that the engine found",
         "  every gold person, place, and date on more than half of the pages with at least one gold",
         "  label. Claude Fable 5.1 found every label on 23 of those 45 pages, and 294 of 373 labels.",

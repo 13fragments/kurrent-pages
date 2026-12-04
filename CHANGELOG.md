@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.0.9
+
+Leaderboard and harness release; the benchmark version stays Kurrent Pages Benchmark v1.0. No page,
+ground truth, prompt, or existing metric changed, and no published score changed.
+
+- Harness: four aggregates for reading only (§10 2026-12-03), in `harness/board_metrics.py`. They
+  are `cer_norm_micro`, `token_recall_micro`, `token_overextraction_micro`, and
+  `cer_norm_median_ci95` (volume bootstrap, 10,000 resamples, fixed seed). `harness/scoring.py`
+  counts the words of each page (`tok_ref`, `tok_hyp`, `tok_matched`).
+- Leaderboard: every row rescored from its stored outputs. No engine ran again, and every v1.0.8
+  number is unchanged. `rows.yml` adds `kind` and `params`, and `LEADERBOARD.md` adds a "More
+  metrics" table.
+- Website and Space: a scorecard with the new columns and an interval bar per row. Columns sort, filters
+  select rows, and each engine opens a detail row (`site/public/assets/scorecard.js`, copied to
+  `deploy/hf-space/`).
+- Protocol: §10 entry for the metrics, the rescore, and this release.
+
 ## v1.0.8
 
 Scoring, leaderboard, and protocol release; the benchmark version stays Kurrent Pages Benchmark

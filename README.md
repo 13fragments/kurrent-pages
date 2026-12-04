@@ -80,6 +80,10 @@ Release v1.0.8 rescored every row from its stored outputs with tag `v1.0.8`, whi
 entity match (protocol §10, 2026-12-01). OCR scores stayed the same. Entity recall does not compare
 with earlier releases.
 
+Release v1.0.9 rescored every row with tag `v1.0.9`, which adds four aggregates for reading only:
+a 95 % interval of the median CER, a pooled CER, word recall, and extra words (protocol §10,
+2026-12-03). Every published number stayed the same, and the rank order still uses the median CER.
+
 | Document | Contents |
 |---|---|
 | [`leaderboard/LEADERBOARD.md`](leaderboard/LEADERBOARD.md) | per-engine and per-stratum aggregates |

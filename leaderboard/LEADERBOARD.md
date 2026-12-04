@@ -1,6 +1,6 @@
 # Leaderboard: Kurrent Pages Benchmark v1.0
 
-Held-out set of 53 scored pages, ground truth v1.0, scored with harness v1.0.8 (every row rescored from its stored outputs on 2026-12-01; each engine ran with the harness tag of the release that added it). Aggregates only: no page scores and no outputs are published. `cer_norm` is the normalized character error rate (protocol §4, §5); lower is better. Entity recall is the share of gold persons, places, and dates found in the output (§5.5). Seg-fail is the share of pages with `cer_norm` above 0.75 or an empty output (§5.4). Licence: CC BY 4.0.
+Held-out set of 53 scored pages, ground truth v1.0, scored with harness v1.0.9 (every row rescored from its stored outputs on 2026-12-03 and 2026-12-04; each engine ran with the harness tag of the release that added it). Aggregates only: no page scores and no outputs are published. `cer_norm` is the normalized character error rate (protocol §4, §5); lower is better. Entity recall is the share of gold persons, places, and dates found in the output (§5.5). Seg-fail is the share of pages with `cer_norm` above 0.75 or an empty output (§5.4). Licence: CC BY 4.0.
 
 ## Overall and hard strata
 
@@ -28,6 +28,40 @@ Held-out set of 53 scored pages, ground truth v1.0, scored with harness v1.0.8 (
 | Tesseract 5.5.2, deu_latf (tessdata_best) | open CRNN pipeline | 53 | **0.840** | 0.786 | 0.000 | 87% | 0.871 | 0.000 | 0 |
 | DeepSeek-OCR (deepseek-ai/DeepSeek-OCR, revision 9f30c71f), model card settings, "Free OCR." prompt | open OCR model, zero-shot; run by the maintainer | 53 | **0.868** | 1.505 | 0.000 | 70% | 0.868 | 0.000 | 5 |
 | Calamari 2.3.1, fraktur_historical | open CRNN pipeline | 53 | **0.907** | 0.836 | 0.000 | 89% | 0.914 | 0.000 | 0 |
+
+## More metrics
+
+For reading only; the rank order stays the median `cer_norm`. Every section is in one table:
+rows marked ‡ are frontier references and rows marked † are self-reported.
+See the note "More metrics (v1.0.9)" for the definitions.
+
+| Engine | Kind | Parameters | `cer_norm` median (95 % CI) | `cer_norm` micro | Token recall | Token over-extraction | Loop-guard cuts | `cer_dipl` median |
+|---|---|---|---|---|---|---|---|---|
+| LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), with the image step of Kurrent Transcriber 1B | handwriting model | 1.01B | 0.075 (0.046–0.181) | 0.115 | 0.752 | 0.236 | 1 | 0.078 |
+| LightOnOCR-HGH (b-straub/LightOnOCR-3-1B-Historic-German-Handwriting, revision 47931fbe), uncropped scans, maintainer settings | handwriting model | 1.01B | 0.090 (0.046–0.182) | 0.114 | 0.750 | 0.236 | 0 | 0.091 |
+| Transkribus German Genius (Super Model, model ID 265149) | handwriting model | — | 0.131 (0.089–0.199) | 0.228 | 0.748 | 0.226 | 0 | 0.132 |
+| Transkribus Text Titan II (model ID 579509) | handwriting model | — | 0.169 (0.087–0.222) | 0.253 | 0.711 | 0.261 | 0 | 0.171 |
+| CHURRO 3B (stanford-oval/churro-3B) | document OCR model | 3.75B | 0.258 (0.190–0.377) | 0.402 | 0.636 | 0.423 | 7 | 0.265 |
+| Gemma 4 31B (google/gemma-4-31B-it, revision 842da379), benchmark zero-shot settings | general VLM | 31.27B | 0.290 (0.170–0.363) | 0.229 | 0.626 | 0.383 | 0 | 0.294 |
+| Kraken 7.0, kraken-german-xix-v1 model (dh-unibe/kraken-german-xix-v1, revision 945658d6) | handwriting model | 4.1M | 0.292 (0.160–0.379) | 0.242 | 0.487 | 0.489 | 0 | 0.296 |
+| Qwen3.5-27B (Qwen/Qwen3.5-27B, revision 81a287ca), benchmark zero-shot settings | general VLM | 27.78B | 0.346 (0.242–0.461) | 0.305 | 0.575 | 0.428 | 2 | 0.350 |
+| LightOnOCR-3-1B (lightonai/LightOnOCR-3-1B, revision 23d54408), model card settings | document OCR model | 1.01B | 0.359 (0.247–0.518) | 0.321 | 0.535 | 0.444 | 5 | 0.380 |
+| LightOnOCR-3-4B (lightonai/LightOnOCR-3-4B, revision b71010f0), model card settings | document OCR model | 4.54B | 0.375 (0.228–0.459) | 0.299 | 0.552 | 0.398 | 5 | 0.397 |
+| olmOCR-2-7B-1025 (BF16) | document OCR model | 8.29B | 0.440 (0.291–0.510) | 0.325 | 0.510 | 0.453 | 1 | 0.462 |
+| Qwen3.5-4B | general VLM | 4.66B | 0.461 (0.343–0.529) | 0.364 | 0.477 | 0.482 | 7 | 0.459 |
+| Qwen3.5-4B, script-hint prompt | general VLM | 4.66B | 0.465 (0.345–0.543) | 0.458 | 0.479 | 0.546 | 4 | 0.476 |
+| GLM-OCR (zai-org/GLM-OCR, revision 2e85a628), GLM-OCR SDK 0.1.5 defaults | document OCR model | 1.33B | 0.538 (0.408–0.643) | 0.438 | 0.343 | 0.610 | 0 | 0.534 |
+| Qwen3-VL-4B-Instruct, script-hint prompt | general VLM | 4.44B | 0.540 (0.441–0.623) | 0.507 | 0.401 | 0.599 | 9 | 0.548 |
+| Qwen3-VL-4B-Instruct | general VLM | 4.44B | 0.581 (0.457–0.633) | 0.518 | 0.396 | 0.583 | 13 | 0.584 |
+| Kraken 7.0, rec_bohemica model (Zenodo 11673242) | handwriting model | 4.0M | 0.714 (0.581–0.749) | 0.609 | 0.098 | 0.907 | 0 | 0.726 |
+| dots.ocr (dots-studio/dots.ocr, revision c0111ce6), authors' parser defaults | document OCR model | 3.04B | 0.748 (0.460–0.873) | 64.645 | 0.377 | 0.494 | 9 | 0.753 |
+| DeepSeek-OCR-2 (deepseek-ai/DeepSeek-OCR-2, revision aaa02f38), "Free OCR." prompt | document OCR model | 3.39B | 0.802 (0.749–0.853) | 1.994 | 0.209 | 0.912 | 13 | 0.823 |
+| Tesseract 5.5.2, deu_latf (tessdata_best) | print OCR engine | — | 0.840 (0.816–0.891) | 0.670 | 0.221 | 0.716 | 0 | 0.861 |
+| DeepSeek-OCR (deepseek-ai/DeepSeek-OCR, revision 9f30c71f), model card settings, "Free OCR." prompt | document OCR model | 3.34B | 0.868 (0.778–0.911) | 1.422 | 0.266 | 0.832 | 24 | 0.871 |
+| Calamari 2.3.1, fraktur_historical | print OCR engine | 7.7M | 0.907 (0.822–0.938) | 0.763 | 0.072 | 0.839 | 0 | 0.919 |
+| Claude Fable 5.1 (claude-fable-5-1, effort max, Claude Code CLI) ‡ | general VLM | — | 0.055 (0.023–0.135) | 0.098 | 0.825 | 0.193 | 0 | 0.056 |
+| GPT-6-Astra (gpt-6-astra, reasoning effort max, Codex CLI) ‡ | general VLM | — | 0.070 (0.023–0.145) | 0.109 | 0.819 | 0.188 | 0 | 0.071 |
+| Kurrent Transcriber 1B (13fragments/kurrent-transcriber-1b, v1) † | handwriting model | 1.01B | 0.071 (0.037–0.150) | 0.097 | 0.767 | 0.214 | 0 | 0.076 |
 
 ## `cer_norm` median per stratum
 
@@ -206,6 +240,21 @@ General-purpose frontier models, each a single run on one date through the vendo
   ran again. Every OCR metric is unchanged. Entity recall changed for German Genius (0.850 to
   0.857), CHURRO 3B (0.588 to 0.611), Claude Fable 5.1 (0.944 to 1.000), and in some strata.
   Entity recall from v1.0.8 does not compare with earlier releases.
+- **More metrics (v1.0.9).** Harness v1.0.9 adds aggregates for reading only (§10,
+  2026-12-03). Every row was scored again from its stored outputs, and every published
+  number is unchanged.
+  - *95 % CI*: the 2.5th and 97.5th percentiles of the median `cer_norm` over 10,000
+    resamples of the 20 source volumes. Where two intervals overlap, the order of the two
+    rows is not settled.
+  - *`cer_norm` micro*: character errors summed over all 53 pages and divided by the summed
+    reference length. Long pages count more, and one runaway output can lift it above 1.
+  - *Token recall*: the share of reference words that the output also holds, in any order.
+  - *Token over-extraction*: the share of output words that the reference does not hold.
+  - *Loop-guard cuts*: pages whose output stopped at the token limit in a repetition loop
+    and was cut (see Loop guard).
+  - *Kind* and *Parameters*: labels from the maintainer, not scores. The parameter count is
+    the weight count of the pinned revision, from its safetensors files or the CRNN
+    checkpoint. Closed services and Tesseract have none.
 - **Entity recall is a median over pages.** A value of 1.000 means that the engine found
   every gold person, place, and date on more than half of the pages with at least one gold
   label. Claude Fable 5.1 found every label on 23 of those 45 pages, and 294 of 373 labels.

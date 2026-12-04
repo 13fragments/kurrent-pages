@@ -29,6 +29,10 @@ _PUBLIC_STATS = (
     "entity_recall_median",
     "entity_pages",
     "seg_fail_rate",
+    # board metrics, §10 2026-12-03 (display only; the ranking stays the median cer_norm)
+    "cer_norm_micro",
+    "token_recall_micro",
+    "token_overextraction_micro",
 )
 _GAP_KEYS = (
     "missing_pages",
@@ -65,8 +69,11 @@ def _engine(data: dict) -> dict:
     ]
     overall = aggregate["overall"]
     annex = aggregate["annex"]
+    overall_public = _group(overall)
+    if not overall_public.get("suppressed"):
+        overall_public["cer_norm_median_ci95"] = overall.get("cer_norm_median_ci95")
     return {
-        "overall": _group(overall),
+        "overall": overall_public,
         "hard_strata": _group(aggregate["hard_strata"]),
         "per_stratum": {
             name: _group(stats) for name, stats in aggregate["per_stratum"].items()
@@ -132,6 +139,21 @@ def render_public_report(public: dict) -> str:
         lines.append(f"| {name} | " + _row(engine["overall"], (
             "cer_norm_median", "cer_norm_mean", "cer_dipl_median", "wer_norm_median",
             "nls_norm_median", "entity_recall_median")))
+    lines += [
+        "",
+        "## Board metrics (§10 2026-12-03; display only)",
+        "",
+        "| engine | cer_norm median, 95 % CI (volume bootstrap) | cer_norm micro | token recall micro | token over-extraction micro | pages cut by the loop guard |",
+        "|---|---|---|---|---|---|",
+    ]
+    for name, engine in engines.items():
+        o = engine["overall"]
+        ci = o.get("cer_norm_median_ci95")
+        ci_cell = f"{_fmt(ci[0])}–{_fmt(ci[1])}" if ci else "—"
+        lines.append(
+            f"| {name} | {ci_cell} | {_fmt(o.get('cer_norm_micro'))} | {_fmt(o.get('token_recall_micro'))} "
+            f"| {_fmt(o.get('token_overextraction_micro'))} | {engine['gaps']['loop_guard_pages']} |"
+        )
     lines += [
         "",
         "## Hard strata (§8)",

@@ -7,6 +7,7 @@ from math import comb
 from statistics import mean, median
 
 from harness.adjudication_validation import canonical_identity
+from harness.board_metrics import median_ci95_by_volume, micro_rates
 from harness.gold import GoldPage, hard_strata_pages
 from harness.report_markdown import render_report as render_report
 
@@ -53,6 +54,7 @@ def _stats(pages_scores: list[dict]) -> dict:
     seg = [s["seg_fail"] for s in pages_scores if "seg_fail" in s]
     out["seg_fail_rate"] = (sum(seg) / len(seg)) if seg else None
     _add_diagnostic_micro_rates(out, pages_scores)
+    out.update(micro_rates(pages_scores))  # board metrics, §10 2026-12-03
     _add_adjudication_stats(out, pages_scores)
     return out
 
@@ -286,6 +288,11 @@ def aggregate(
     hard = [s for gid, s in page_scores.items() if gid in hard_ids]
     hard_stats = _stats(hard)
     overall = _stats(list(page_scores.values()))
+    by_volume: dict[str, list[float]] = {}
+    for gid, scores in page_scores.items():
+        if scores.get("cer_norm") is not None:
+            by_volume.setdefault(by_id[gid].source, []).append(scores["cer_norm"])
+    overall["cer_norm_median_ci95"] = median_ci95_by_volume(by_volume)  # §10 2026-12-03
     expected_scored = sum(page.scored for page in pages)
     expected_annex = len(pages) - expected_scored
 
