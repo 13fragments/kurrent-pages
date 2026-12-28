@@ -195,7 +195,7 @@
       return el("thead", {}, el("tr", {},
         ranked ? el("th", { scope: "col", class: "l", title: "Rank by median CER" }, "#") : null,
         cell("engine", "Engine", "Engine name; select a name for its details", "l"),
-        ...COLUMNS.map(([key, label, title, , , , numeric]) => cell(key, label, title, numeric ? "" : "l"))));
+        ...COLUMNS.map(([key, label, title, , , , numeric]) => cell(key, label, title, key === "cer" ? "ci" : numeric ? "" : "l"))));
     }
 
     let seq = 0;

@@ -4,13 +4,14 @@
 
    Rules:
    - Use the tokens. Do not write a hex value in a page.
-   - Type roles: Serif for reading, Sans for structure (headings, tables, captions),
-     Mono for labels, numbers, and code.
+   - Type roles: Serif for reading, Sans for structure (headings, labels, tables, captions),
+     Mono for item numbers, code, and the footer.
    - Links are --link with a light underline. Green text is only for links and
      section numbers.
    - --flag marks the rows that are not ranked because the maintainer built the model,
      and the disclosure that explains them. Use it for nothing else.
-   - When the 13fragments.com palette or type changes, change this file to match. */
+   - The shared core below is the same text as in site.css of 13fragments.com. It holds the colors,
+     the 4px spacing scale, the line roles, the controls, and the page frame. Change both together. */
 
 @font-face { font-family: "IBM Plex Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/ibm-plex-serif-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("/assets/fonts/ibm-plex-serif-latin-400-italic.woff2") format("woff2"); }
@@ -21,212 +22,304 @@
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
 
-/* ------------------------------------------------------------------ tokens */
+/* ================================================================== shared core: start
+   This block is identical in two files:
+     13fweb          dist/assets/site.css
+     kurrent-pages   site/public/assets/site.css
+   Change both together. Rules and reasons: docs/style-guide.md in 13fweb. */
 :root {
-  /* Ledger palette, as on 13fragments.com. */
+  /* Ledger palette. */
   --paper: #f3f4ef;            /* page background */
-  --surface: #fdfdfb;          /* header, figures, tables */
-  --surface-alt: #e9ebe3;      /* table heads, code */
+  --surface: #fdfdfb;          /* header, cards, figures, tables */
+  --surface-alt: #e9ebe3;      /* table heads, code, quotes */
   --row-hover: #f6f7f2;
-  --rule: #dde0d6;             /* lines inside a component */
-  --frame: #cdd1c5;            /* outer lines: header, footer */
-  --ink: #141815;
-  --ink-soft: #39403a;
-  --muted: #5b635c;
-  --faint: #8a918a;
-  --accent: #25604c;           /* rules, active states, focus */
+  --ink: #141815;              /* text */
+  --ink-soft: #39403a;         /* deks, secondary text */
+  --muted: #5b635c;            /* captions, labels, footers */
+  --faint: #8a918a;            /* inactive numbers, separators */
+  --accent: #25604c;           /* bookcloth green: section numbers, rules, active states */
+  --accent-text: #1d4d3d;      /* the accent on text */
+  --accent-tint: #e4ede7;      /* claim boxes, chips */
   --link: #1d4d3d;
   --link-hover: #25604c;
   --link-line: rgba(37, 96, 76, .38);
-  /* Kurrent Pages only: rows built by the maintainer, and the disclosure. */
-  --flag: #7a5300;
-  --flag-wash: #f6f1da;
+
+  /* Lines. The color tells what the line is for. */
+  --rule: #dde0d6;             /* divides content inside a component */
+  --frame: #cdd1c5;            /* the outer edge of a component or the page frame */
+  --control-line: #858c85;     /* the edge of a thing you can press or type in (3:1 on the surface) */
+
+  /* Space: steps of 4px. The name is the value. Use no other value for padding, margin, or gap. */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+
+  /* Space by role. */
+  --page-gutter: 20px;         /* page edge to content; 16px on phones */
+  --page-gap: 40px;            /* between sections; 32px on phones */
+  --inset: 20px;               /* container edge to content; 16px on phones */
+  --number-column: 48px;       /* section and item numbers; titles and items start after it */
+
+  --radius-container: 12px;    /* cards, figures, code blocks */
+  --radius-control: 4px;       /* buttons, fields, chips, inline code */
+
+  /* Type: eight sizes. The name is the value. Use no other size outside SVG figures and print. */
+  --text-12: 12px;             /* labels, table heads, footer, raised numbers */
+  --text-14: 14px;             /* captions, tables, notes, controls, item numbers */
+  --text-16: 16px;             /* rows of links, navigation, status text */
+  --text-18: 18px;             /* body text, card and entry names */
+  --text-22: 22px;             /* deks; section headings on phones */
+  --text-26: 26px;             /* section headings */
+  --text-36: 36px;             /* key numbers; titles on phones */
+  --text-50: 50px;             /* titles */
+
+  /* Icons: one chevron, drawn on a 12px grid. Turn it for down and up. */
+  --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M4 2l4 4-4 4'/%3E%3C/svg%3E");
+  --icon-sort: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M3 4.5l3-3 3 3M3 7.5l3 3 3-3'/%3E%3C/svg%3E");
 
   --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --measure: 660px;            /* reading width */
-  --wide: 940px;               /* tables on the leaderboard */
-  --wider: 1280px;             /* the scorecard */
+  --wide: 940px;               /* figures and tables in articles */
 }
 
-/* ------------------------------------------------------------------ base */
 * { box-sizing: border-box; }
 html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--serif); font-size: 18px; line-height: 1.7;
-  -webkit-font-smoothing: antialiased; font-kerning: normal; font-variant-numeric: lining-nums; }
-p, ul, ol, dl, pre { margin: 0; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--serif); font-size: var(--text-18); line-height: 1.7;
+  -webkit-font-smoothing: antialiased; font-kerning: normal; }
+p, pre { margin: 0; }
 p { text-wrap: pretty; }
-p + p { margin-top: 14px; }
 strong { font-weight: 600; }
-code { font-family: var(--mono); font-size: .8em; background: var(--surface-alt); color: var(--ink-soft); padding: 1px 5px; border-radius: 4px; }
-[id] { scroll-margin-top: 24px; }
+code { font-family: var(--mono); font-size: var(--text-14); background: var(--surface-alt); color: var(--ink-soft); padding: 2px var(--space-4);
+  border-radius: var(--radius-control); overflow-wrap: anywhere; }
+:is(table, figcaption, .caption, .note) code { font-size: var(--text-12); }
+[id] { scroll-margin-top: var(--space-24); }
 
-/* ------------------------------------------------------------------ links */
-a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--link-line); text-underline-offset: 3px; }
+/* Links are underlined. Buttons have an edge. Nothing else looks like either. */
+a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--link-line);
+  text-underline-offset: 3px; }
 a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-.links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--sans); font-size: 15px; font-weight: 500; }
+.links { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); font-family: var(--sans); font-size: var(--text-16); font-weight: 500; }
 
-/* ------------------------------------------------------------------ page frame */
-main { max-width: calc(var(--measure) + 60px); margin: 0 auto; padding: 40px 20px calc(48px + env(safe-area-inset-bottom));
-  display: flex; flex-direction: column; gap: 40px; min-height: 100svh; }
-main.wide { max-width: calc(var(--wide) + 40px); }
-main.wide > :not(.results, .masthead, footer) { max-width: var(--measure); }
+/* Controls: buttons, choices, and fields. Add class="control" to a label that acts as a button.
+   A selected choice is filled. The rule has no specificity, so a component can restyle a button that is part of its text. */
+:where(button, .control, input:not([type="radio"], [type="checkbox"])) { display: inline-flex; align-items: center; gap: var(--space-4); min-height: 32px;
+  padding: var(--space-4) var(--space-12); font-family: var(--sans); font-size: var(--text-14); line-height: 1.4; color: var(--ink-soft); background: var(--surface);
+  border: 1px solid var(--control-line); border-radius: var(--radius-control); }
+:where(button, .control) { cursor: pointer; }
+:where(button, .control):hover { border-color: var(--ink); color: var(--ink); }
+:where(button[aria-pressed="true"], input:checked + .control), :where(button[aria-pressed="true"], input:checked + .control):hover {
+  color: var(--surface); background: var(--accent); border-color: var(--accent); }
+@media (pointer: coarse) { :where(button, .control, input:not([type="radio"], [type="checkbox"])) { min-height: 40px; } }
+:is(a, button, input, summary, canvas, [tabindex]):focus-visible, input:focus-visible + .control { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.masthead { display: flex; flex-direction: column; gap: 12px; }
+/* Page frame. */
+main { max-width: calc(var(--measure) + 2 * var(--page-gutter)); margin: 0 auto;
+  padding: var(--space-40) var(--page-gutter) calc(var(--space-40) + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: var(--page-gap); min-height: 100svh; }
+.masthead { display: flex; flex-direction: column; gap: var(--space-12); }
 .doc-header { border: 1px solid var(--frame); background: var(--surface); display: flex; }
-.doc-header > div { flex: 1 1 0; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0;
-  font-family: var(--sans); font-size: 14px; line-height: 1.45; }
+.doc-header > div { flex: 1 1 0; padding: var(--space-12) var(--space-16); display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  font-family: var(--sans); font-size: var(--text-14); line-height: 1.45; }
 .doc-header > div + div { border-left: 1px solid var(--frame); }
 .doc-header a { color: var(--ink); }
-.doc-mark { flex: 0 0 58px; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--frame); color: var(--ink); text-decoration: none; }
+.doc-mark { flex: 0 0 58px; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--frame);
+  color: var(--ink); text-decoration: none; }
 .doc-mark svg { display: block; width: 26px; height: 26px; }
 .doc-mark:focus-visible { outline-offset: -4px; }
+.site-nav > * { padding: var(--space-4) 0; }
 .site-nav [aria-current="page"] { color: var(--ink); }
-
-.colophon { display: flex; flex-direction: column; gap: 8px; font-family: var(--sans); font-size: 14px; line-height: 1.6; color: var(--muted); }
-.colophon .links { font-size: 14px; }
-.colophon p + p { margin-top: 0; }
-footer { margin-top: auto; display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; padding-top: 12px; border-top: 1px solid var(--frame);
-  font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--muted); }
+footer { margin-top: auto; display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-12); padding-top: var(--space-12);
+  border-top: 1px solid var(--frame); font-family: var(--mono); font-size: var(--text-12); line-height: 1.6; color: var(--muted); }
 footer a { color: inherit; }
 footer > :last-child { justify-self: end; }
 footer > * { white-space: nowrap; }
 
-/* ------------------------------------------------------------------ text roles */
-.label { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+/* Text roles. */
+.label { font-family: var(--sans); font-size: var(--text-12); font-weight: 500; line-height: 1.4; color: var(--muted); }
 .muted { color: var(--muted); }
-.note { font-family: var(--sans); font-size: 14px; line-height: 1.6; color: var(--muted); }
+.note { font-family: var(--sans); font-size: var(--text-14); line-height: 1.6; color: var(--muted); }
+.figlabel { color: var(--ink); font-weight: 600; }
+
+/* A numbered heading hangs its number, so titles, wrapped lines, and numbered items share one left edge.
+   The .25em takes back the no-break space that the markup has after the number. */
+:is(h1, h2, h3):has(> .num) { position: relative; padding-left: calc(var(--number-column) - .25em); }
+:is(h1, h2, h3) > .num { position: absolute; left: 0; line-height: 1lh; font-size: var(--text-14); }
+
+/* A thing that opens in place has a chevron: right when closed, down when open. */
+:is(summary, .scorecard-expand)::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: var(--space-4); vertical-align: -1px;
+  background: var(--accent); -webkit-mask: var(--icon-chevron) center / 12px no-repeat; mask: var(--icon-chevron) center / 12px no-repeat; }
+:is(details[open] > summary, .scorecard-expand[aria-expanded="true"])::before { transform: rotate(90deg); }
+
+/* Containers. A container has one outer edge; a container inside a container has none. */
+figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-12); }
+pre { overflow-x: auto; padding: var(--space-16) var(--inset); background: var(--surface-alt); border-radius: var(--radius-container); }
+pre code { background: none; padding: 0; overflow-wrap: normal; }
+
+@media (max-width: 640px) {
+  :root { --page-gutter: 16px; --page-gap: 32px; --inset: 16px; }
+  main { padding-top: var(--space-24); }
+  .doc-header { flex-wrap: wrap; }
+  .doc-header > div { flex-basis: auto; padding: var(--space-12) var(--space-8); }
+  .doc-mark { flex-basis: 100%; justify-content: flex-start; padding: var(--space-12) var(--space-8); border-right: 0; border-bottom: 1px solid var(--frame); }
+  .doc-mark svg { width: 22px; height: 22px; }
+  footer { grid-template-columns: 1fr auto; row-gap: var(--space-4); }
+  footer > :first-child { grid-column: 1 / -1; }
+}
+@media print { .site-nav, .control { display: none; } }
+/* ================================================================== shared core: end */
+
+/* ------------------------------------------------------------------ tokens for this site only */
+:root {
+  /* Rows built by the maintainer, and the disclosure. */
+  --flag: #7a5300;
+  --flag-wash: #f6f1da;
+  --wider: 1280px;             /* the scorecard */
+}
+
+/* ------------------------------------------------------------------ base for this site only */
+body { font-variant-numeric: lining-nums; }
+ul, ol, dl { margin: 0; }
+main.scorecard-page { max-width: calc(var(--wider) + 2 * var(--page-gutter)); }
+main.scorecard-page > :not(.results, .masthead, footer) { max-width: var(--measure); }
+
+.colophon { display: flex; flex-direction: column; gap: var(--space-8); font-family: var(--sans); font-size: var(--text-14); line-height: 1.6; color: var(--muted); }
+.colophon .links { font-size: var(--text-14); }
 
 /* ------------------------------------------------------------------ title block */
-.title { display: flex; flex-direction: column; gap: 18px; }
-h1 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 50px; line-height: 1.08; letter-spacing: -.02em; }
-.dek { font-size: 21px; line-height: 1.55; color: var(--ink-soft); }
-.front-matter { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; align-items: baseline;
-  font-family: var(--sans); font-size: 15px; line-height: 1.5; }
-.front-matter dt { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.title { display: flex; flex-direction: column; gap: var(--space-20); }
+h1 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: var(--text-50); line-height: 1.08; letter-spacing: -.02em; }
+.dek { font-size: var(--text-22); line-height: 1.55; color: var(--ink-soft); }
+.front-matter { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-8) var(--space-20); align-items: baseline;
+  font-family: var(--sans); font-size: var(--text-14); line-height: 1.5; }
+.front-matter dt { font-family: var(--sans); font-size: var(--text-12); font-weight: 500; line-height: 1.4; color: var(--muted); }
 .front-matter dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.abstract .run-in { font-family: var(--sans); font-size: .93em; font-weight: 600; margin-right: .4em; }
+.abstract .run-in { font-family: var(--sans); font-weight: 600; margin-right: .4em; }
 
 /* ------------------------------------------------------------------ sections and numbering */
-section { display: flex; flex-direction: column; gap: 16px; }
-h2 { margin: 0; font-family: var(--sans); font-weight: 600; font-size: 26px; line-height: 1.25; letter-spacing: -.012em; }
-h2 > .num { font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: .04em; vertical-align: .3em; margin-right: .15em;
+section { display: flex; flex-direction: column; gap: var(--space-16); }
+h2 { margin: 0; font-family: var(--sans); font-weight: 600; font-size: var(--text-26); line-height: 1.25; letter-spacing: -.012em; }
+h2 > .num { font-family: var(--mono); font-weight: 500;
   color: var(--link); font-variant-numeric: tabular-nums; }
-.prose ul, .prose ol { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.prose ul, .prose ol { padding-left: var(--space-24); display: flex; flex-direction: column; gap: var(--space-8); }
 .prose li::marker { color: var(--muted); }
 
-dl.defs { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; align-items: baseline; }
-dl.defs dt { font-family: var(--sans); font-size: 15px; font-weight: 600; }
+dl.defs { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-8) var(--space-20); align-items: baseline; }
+dl.defs dt { font-family: var(--sans); font-size: var(--text-16); font-weight: 600; }
 dl.defs dd { margin: 0; }
 
 /* The disclosure: the one caveat a reader must not miss. Shaped like the 13fragments claim box. */
-.disclosure { background: var(--flag-wash); border-left: 3px solid var(--flag); border-radius: 0 12px 12px 0; padding: 14px 18px; color: var(--ink-soft); }
+.disclosure { background: var(--flag-wash); border-left: 3px solid var(--flag); border-radius: 0 var(--radius-container) var(--radius-container) 0;
+  padding: var(--space-16) var(--inset); color: var(--ink-soft); }
+.disclosure p + p { margin-top: var(--space-16); }
 
 /* ------------------------------------------------------------------ figures and tables */
 /* A results figure is a plate: the caption, the table, and the notes. */
-figure { margin: 0; display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
-  padding: 18px 22px 16px; }
-.caption, figcaption { font-family: var(--sans); font-size: 14px; line-height: 1.6; color: var(--muted); }
-.figlabel { color: var(--ink); font-weight: 600; margin-right: .35em; }
-figcaption p + p { margin-top: 4px; }
+figure { background: var(--surface); border: 1px solid var(--frame); border-radius: var(--radius-container); padding: var(--inset); }
+.caption, figcaption { font-family: var(--sans); font-size: var(--text-14); line-height: 1.6; color: var(--muted); }
+.figlabel { margin-right: .35em; }
+figcaption p + p { margin-top: var(--space-4); }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums lining-nums; }
-th { font-family: var(--mono); font-weight: 500; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
-  vertical-align: bottom; background: var(--surface-alt); padding: 8px 12px; border-bottom: 1px solid var(--rule); text-align: right; }
-td { vertical-align: top; padding: 9px 12px; border-top: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: var(--text-14); line-height: 1.45; font-variant-numeric: tabular-nums lining-nums; }
+th { font-weight: 500; font-size: var(--text-12); line-height: 1.4; color: var(--muted);
+  vertical-align: bottom; background: var(--surface-alt); padding: var(--space-8) var(--space-12); border-bottom: 1px solid var(--rule); text-align: right; }
+td { vertical-align: top; padding: var(--space-8) var(--space-12); border-top: 1px solid var(--rule); text-align: right; white-space: nowrap; }
 tbody:first-of-type tr:first-child td { border-top: 0; }
 th.l, td.l { text-align: left; }
+/* A table of words, not numbers: the cells wrap. */
+table.text { min-width: 600px; }
+table.text td { white-space: normal; }
 tbody tr:hover td { background: var(--row-hover); }
-thead small { display: block; font-size: inherit; font-weight: 400; letter-spacing: .04em; text-transform: none; color: var(--faint); }
-td.rank { width: 2.5rem; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+thead small { display: block; font-size: inherit; font-weight: 400; color: var(--muted); }
+td.rank { width: 2.5rem; font-family: var(--mono); font-size: var(--text-14); color: var(--muted); }
 td.engine { white-space: normal; min-width: 14rem; }
-.engine .detail { display: block; font-size: 13px; color: var(--muted); }
+.engine .detail { display: block; font-size: var(--text-12); color: var(--muted); }
 td.best { font-weight: 600; }
 th.indicative, td.indicative { color: var(--muted); }
-td.status { text-align: left; white-space: normal; padding: 16px 0; color: var(--muted); }
+td.status { text-align: left; white-space: normal; padding: var(--space-16) 0; color: var(--muted); }
 
 /* Rows that are not ranked: a group heading, then the rows. */
-tr.group th { padding-top: 16px; background: none; border-top: 1px solid var(--frame); border-bottom: 0; text-align: left; font-family: var(--sans);
-  font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+tr.group th { padding-top: var(--space-16); background: none; border-top: 1px solid var(--frame); border-bottom: 0; text-align: left; font-family: var(--sans);
+  font-size: var(--text-14); font-weight: 600; color: var(--ink-soft); }
 tr.group.flagged th { color: var(--flag); }
 tbody.flagged td, tbody.flagged tr:hover td { background: var(--flag-wash); }
 .mark { font-weight: 600; margin-left: .15em; }
 .mark.flag { color: var(--flag); }
 
 /* ------------------------------------------------------------------ scorecard (assets/scorecard.js) */
-main.wide.scorecard-page { max-width: calc(var(--wider) + 40px); }
-.scorecard-controls { display: flex; flex-wrap: wrap; gap: 10px 24px; font-family: var(--sans); font-size: 13px; }
-.scorecard-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.scorecard-filter-label { color: var(--muted); margin-right: 4px; }
-.scorecard-filter button { font: inherit; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px;
-  padding: 2px 9px; cursor: pointer; }
-.scorecard-filter button:hover { border-color: var(--frame); background: var(--row-hover); }
-.scorecard-filter button[aria-pressed="true"] { color: var(--surface); background: var(--accent); border-color: var(--accent); }
+.scorecard-controls { display: flex; flex-wrap: wrap; gap: var(--space-12) var(--space-20); font-family: var(--sans); font-size: var(--text-14); }
+.scorecard-filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.scorecard-filter-label { color: var(--muted); margin-right: var(--space-4); }
 th .scorecard-sort { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0;
-  cursor: pointer; text-align: inherit; }
+  display: inline; min-height: 0; text-align: inherit; }
 th .scorecard-sort:hover { color: var(--ink); }
 th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--ink); }
-.scorecard-arrow { display: inline-block; min-width: 1em; font-size: 8px; vertical-align: 1px; padding-left: 3px; }
-.ci-cell { display: inline-flex; align-items: center; gap: 8px; }
+/* Every column that sorts shows the sort icon; the sorted column shows its direction. scorecard.js writes a text arrow,
+   which this page hides. The icon hangs in the cell padding, so a heading ends where its numbers end. */
+.scorecard-arrow { display: inline-block; width: 0; font-size: 0; }
+.scorecard-arrow::before { content: ""; display: block; width: 12px; height: 12px; background: var(--faint);
+  -webkit-mask: var(--icon-sort) center / 12px no-repeat; mask: var(--icon-sort) center / 12px no-repeat; }
+.scorecard-sort:hover .scorecard-arrow::before { background: var(--ink); }
+th:is([aria-sort="ascending"], [aria-sort="descending"]) .scorecard-arrow::before { background: var(--ink); -webkit-mask-image: var(--icon-chevron); mask-image: var(--icon-chevron); transform: rotate(90deg); }
+th[aria-sort="ascending"] .scorecard-arrow::before { transform: rotate(-90deg); }
+/* The CER heading stands over the numbers, not over the interval bars (80px and a gap). */
+th.ci { padding-right: calc(var(--space-12) + 80px + var(--space-8)); }
+.ci-cell { display: inline-flex; align-items: center; gap: var(--space-8); }
 .ci-bar { flex: none; overflow: visible; }
 .ci-axis { stroke: var(--rule); stroke-width: 1; }
 .ci-range { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: var(--accent); stroke-width: .6; }
 .ci-median { stroke: var(--ink); stroke-width: 1.4; }
-.scorecard-expand { font: inherit; color: var(--link); background: none; border: 0; padding: 0; text-align: left; cursor: pointer;
-  text-decoration: underline; text-decoration-color: var(--link-line); text-underline-offset: 3px; }
-.scorecard-expand:hover { color: var(--link-hover); text-decoration-color: currentColor; }
-.scorecard-expand::before { content: "▸"; display: inline-block; width: 1em; color: var(--faint); text-decoration: none; }
-.scorecard-expand[aria-expanded="true"]::before { content: "▾"; }
+/* An engine name opens a detail row. It goes nowhere, so it is not underlined like a link. */
+.scorecard-expand { font: inherit; display: block; min-height: 0; color: var(--ink); background: none; border: 0;
+  padding: 0 0 0 var(--space-16); text-indent: calc(-1 * var(--space-16)); text-align: left; }
+.scorecard-expand:hover { color: var(--link-hover); }
+.scorecard-expand[aria-expanded="true"] { font-weight: 600; }
 .scorecard-mark { font-weight: 600; margin-left: .2em; }
-.scorecard-settings { display: block; padding-left: 1em; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.scorecard-settings { display: block; padding-left: var(--space-16); font-size: var(--text-12); line-height: 1.4; color: var(--muted); }
 tbody.flagged .scorecard-mark { color: var(--flag); }
 tr.scorecard-detail td, tr.scorecard-detail:hover td { background: var(--paper); text-align: left; white-space: normal; }
-.scorecard-detail-body { display: grid; grid-template-columns: minmax(16rem, 1fr) minmax(18rem, 26rem); gap: 16px 32px; padding: 6px 0 10px 1em; }
-.scorecard-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; font-size: 13px; }
+.scorecard-detail-body { display: grid; grid-template-columns: minmax(16rem, 1fr) minmax(18rem, 26rem); gap: var(--space-16) var(--space-32);
+  padding: var(--space-8) 0 var(--space-12) var(--space-16); }
+.scorecard-facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-4) var(--space-16); align-content: start; margin: 0; }
 .scorecard-facts dt { color: var(--muted); }
 .scorecard-facts dd { margin: 0; color: var(--ink-soft); }
-table.scorecard-strata { font-size: 13px; }
-table.scorecard-strata th { background: none; padding: 2px 8px; }
-table.scorecard-strata td { padding: 2px 8px; }
+table.scorecard-strata th { background: none; padding: var(--space-4) var(--space-8); }
+table.scorecard-strata td { padding: var(--space-4) var(--space-8); }
+table.scorecard-strata td:not(.l) { text-align: right; }
 @media (max-width: 760px) { .scorecard-detail-body { grid-template-columns: 1fr; } }
 
 /* ------------------------------------------------------------------ citation */
 .citation { position: relative; }
-.citation pre { font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--rule);
-  border-radius: 12px; padding: 16px 18px; overflow-x: auto; }
-.citation button { position: absolute; top: 10px; right: 10px; font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--link);
-  background: var(--surface-alt); border: 1px solid var(--frame); border-radius: 4px; padding: 2px 10px; cursor: pointer; }
-.citation button:hover { border-color: var(--accent); }
+.citation pre { font-family: var(--mono); font-size: var(--text-14); line-height: 1.6; color: var(--ink-soft); }
+.citation button { position: absolute; top: var(--space-12); right: var(--space-12); font-weight: 500; }
+
+/* ------------------------------------------------------------------ charts and scope cards */
+.chart-img { width: 100%; height: auto; display: block; }
+.asset-links { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); font-family: var(--sans); font-size: var(--text-14); color: var(--muted); }
+.scope-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-16); }
+.scope-card { background: var(--surface); border: 1px solid var(--frame); border-radius: var(--radius-container); padding: var(--space-16) var(--inset); }
+.scope-card h3 { margin: 0 0 var(--space-8); font-family: var(--sans); font-size: var(--text-18); line-height: 1.35; font-weight: 600; color: var(--ink); }
 
 /* ------------------------------------------------------------------ phones */
 @media (max-width: 640px) {
-  body { font-size: 17px; }
-  main { padding-top: 24px; gap: 32px; }
-  .doc-header { flex-wrap: wrap; }
-  .doc-header > div { padding: 10px; font-size: 13px; }
-  .doc-mark { flex-basis: 100%; justify-content: flex-start; padding: 10px; border-right: 0; border-bottom: 1px solid var(--frame); }
-  .doc-mark svg { width: 22px; height: 22px; }
-  h1 { font-size: 34px; }
-  h2 { font-size: 22px; }
-  .dek { font-size: 18px; }
+  h1 { font-size: var(--text-36); }
+  h2 { font-size: var(--text-22); }
+  .dek { font-size: var(--text-18); }
   .front-matter, dl.defs { grid-template-columns: 1fr; row-gap: 0; }
-  .front-matter dd, dl.defs dd { margin-bottom: 8px; }
-  figure { padding: 12px; border-radius: 10px; margin-left: -8px; margin-right: -8px; }
+  .front-matter dd, dl.defs dd { margin-bottom: var(--space-8); }
   td.engine { min-width: 10rem; }
-  footer { grid-template-columns: 1fr auto; row-gap: 4px; }
-  footer > :first-child { grid-column: 1 / -1; }
+  .scorecard-filter-label { flex-basis: 100%; }
+  .citation button { position: static; margin-bottom: var(--space-8); }
 }
 
 @media print {
-  .site-nav, .citation button { display: none; }
+  .citation button { display: none; }
   a { color: var(--ink); }
 }
-
-.chart-img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--rule); }
-.asset-links { display: flex; flex-wrap: wrap; gap: 14px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.scope-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-.scope-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 18px; }
-.scope-card h3 { margin: 0 0 8px; font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink); }
