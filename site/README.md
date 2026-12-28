@@ -57,10 +57,14 @@ scripts/render_social_card.sh
 ## Style
 
 The site uses the 13fragments.com document language: the Ledger palette,
-IBM Plex (Serif for reading, Sans for structure, Mono for labels and
-numbers), a ruled header, numbered sections, and a three-part footer.
-`public/assets/site.css` lists the rules. When the palette or the type on
-13fragments.com changes, change `site.css` and `social/og-image.html` to
-match, then render the link preview image again.
+IBM Plex (Serif for reading, Sans for structure and labels, Mono for
+item numbers and code), a ruled header, numbered sections, and a three-part footer.
+`public/assets/site.css` lists the rules. The block between `shared core: start`
+and `shared core: end` is the same text as in `dist/assets/site.css` of the
+13fragments.com repository (`10fra/13fweb`). It holds the palette, the spacing
+scale, the line roles, the controls, and the page frame. Change both files
+together. The rules, and a command that compares the two blocks, are in
+`docs/style-guide.md` there. When the palette or the type changes, also change
+`social/og-image.html` and render the link preview image again.
 
 Font: IBM Plex, SIL Open Font License (`public/assets/fonts/OFL.txt`).
