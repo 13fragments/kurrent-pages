@@ -12,7 +12,10 @@ abstract: >-
   source links and hashes, and the leaderboard. Code: Apache-2.0; protocol,
   documentation, and leaderboard: CC BY 4.0.
 authors:
-  - name: "13fragments"
+  - family-names: "Gruber"
+    given-names: "Christian"
+    affiliation: "13fragments"
+    orcid: "https://orcid.org/0009-0004-8520-1529"
 version: "1.0.9"
 date-released: "2026-12-04"
 doi: "10.5281/zenodo.24015417"
