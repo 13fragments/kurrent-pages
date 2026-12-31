@@ -1,8 +1,8 @@
 ---
 title: Kurrent Pages Leaderboard
 emoji: 📊
-colorFrom: indigo
-colorTo: blue
+colorFrom: green
+colorTo: gray
 sdk: static
 pinned: true
 license: cc-by-4.0

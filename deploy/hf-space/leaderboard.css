@@ -1,0 +1,88 @@
+/* Generated: the results tables and the scorecard of kurrentpages.org (site/public/assets/site.css). Do not edit this copy. */
+:root { --flag: #7a5300; --flag-wash: #f6f1da; --wider: 1280px; }
+main.space.scorecard-page { max-width: calc(var(--wider) + 2 * var(--page-gutter)); }
+dl.defs { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-8) var(--space-20); align-items: baseline; }
+dl.defs dt { font-family: var(--sans); font-size: var(--text-16); font-weight: 600; }
+dl.defs dd { margin: 0; }
+/* ------------------------------------------------------------------ figures and tables */
+/* A results figure is a plate: the caption, the table, and the notes. */
+figure { background: var(--surface); border: 1px solid var(--frame); border-radius: var(--radius-container); padding: var(--inset); }
+.caption, figcaption { font-family: var(--sans); font-size: var(--text-14); line-height: 1.6; color: var(--muted); }
+.figlabel { margin-right: .35em; }
+figcaption p + p { margin-top: var(--space-4); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: var(--text-14); line-height: 1.45; font-variant-numeric: tabular-nums lining-nums; }
+th { font-weight: 500; font-size: var(--text-12); line-height: 1.4; color: var(--muted);
+  vertical-align: bottom; background: var(--surface-alt); padding: var(--space-8) var(--space-12); border-bottom: 1px solid var(--rule); text-align: right; }
+td { vertical-align: top; padding: var(--space-8) var(--space-12); border-top: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+tbody:first-of-type tr:first-child td { border-top: 0; }
+th.l, td.l { text-align: left; }
+/* A table of words, not numbers: the cells wrap. */
+table.text { min-width: 600px; }
+table.text td { white-space: normal; }
+tbody tr:hover td { background: var(--row-hover); }
+thead small { display: block; font-size: inherit; font-weight: 400; color: var(--muted); }
+td.rank { width: 2.5rem; font-family: var(--mono); font-size: var(--text-14); color: var(--muted); }
+td.engine { white-space: normal; min-width: 14rem; }
+.engine .detail { display: block; font-size: var(--text-12); color: var(--muted); }
+td.best { font-weight: 600; }
+th.indicative, td.indicative { color: var(--muted); }
+td.status { text-align: left; white-space: normal; padding: var(--space-16) 0; color: var(--muted); }
+
+/* Rows that are not ranked: a group heading, then the rows. */
+tr.group th { padding-top: var(--space-16); background: none; border-top: 1px solid var(--frame); border-bottom: 0; text-align: left; font-family: var(--sans);
+  font-size: var(--text-14); font-weight: 600; color: var(--ink-soft); }
+tr.group.flagged th { color: var(--flag); }
+tbody.flagged td, tbody.flagged tr:hover td { background: var(--flag-wash); }
+.mark { font-weight: 600; margin-left: .15em; }
+.mark.flag { color: var(--flag); }
+
+/* ------------------------------------------------------------------ scorecard (assets/scorecard.js) */
+.scorecard-controls { display: flex; flex-wrap: wrap; gap: var(--space-12) var(--space-20); font-family: var(--sans); font-size: var(--text-14); }
+.scorecard-filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.scorecard-filter-label { color: var(--muted); margin-right: var(--space-4); }
+th .scorecard-sort { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0;
+  display: inline; min-height: 0; text-align: inherit; }
+th .scorecard-sort:hover { color: var(--ink); }
+th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--ink); }
+/* Every column that sorts shows the sort icon; the sorted column shows its direction. scorecard.js writes a text arrow,
+   which this page hides. The icon hangs in the cell padding, so a heading ends where its numbers end. */
+.scorecard-arrow { display: inline-block; width: 0; font-size: 0; }
+.scorecard-arrow::before { content: ""; display: block; width: 12px; height: 12px; background: var(--faint);
+  -webkit-mask: var(--icon-sort) center / 12px no-repeat; mask: var(--icon-sort) center / 12px no-repeat; }
+.scorecard-sort:hover .scorecard-arrow::before { background: var(--ink); }
+th:is([aria-sort="ascending"], [aria-sort="descending"]) .scorecard-arrow::before { background: var(--ink); -webkit-mask-image: var(--icon-chevron); mask-image: var(--icon-chevron); transform: rotate(90deg); }
+th[aria-sort="ascending"] .scorecard-arrow::before { transform: rotate(-90deg); }
+/* The CER heading stands over the numbers, not over the interval bars (80px and a gap). */
+th.ci { padding-right: calc(var(--space-12) + 80px + var(--space-8)); }
+.ci-cell { display: inline-flex; align-items: center; gap: var(--space-8); }
+.ci-bar { flex: none; overflow: visible; }
+.ci-axis { stroke: var(--rule); stroke-width: 1; }
+.ci-range { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: var(--accent); stroke-width: .6; }
+.ci-median { stroke: var(--ink); stroke-width: 1.4; }
+/* An engine name opens a detail row. It goes nowhere, so it is not underlined like a link. */
+.scorecard-expand { font: inherit; display: block; min-height: 0; color: var(--ink); background: none; border: 0;
+  padding: 0 0 0 var(--space-16); text-indent: calc(-1 * var(--space-16)); text-align: left; }
+.scorecard-expand:hover { color: var(--link-hover); }
+.scorecard-expand[aria-expanded="true"] { font-weight: 600; }
+.scorecard-mark { font-weight: 600; margin-left: .2em; }
+.scorecard-settings { display: block; padding-left: var(--space-16); font-size: var(--text-12); line-height: 1.4; color: var(--muted); }
+tbody.flagged .scorecard-mark { color: var(--flag); }
+tr.scorecard-detail td, tr.scorecard-detail:hover td { background: var(--paper); text-align: left; white-space: normal; }
+.scorecard-detail-body { display: grid; grid-template-columns: minmax(16rem, 1fr) minmax(18rem, 26rem); gap: var(--space-16) var(--space-32);
+  padding: var(--space-8) 0 var(--space-12) var(--space-16); }
+.scorecard-facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-4) var(--space-16); align-content: start; margin: 0; }
+.scorecard-facts dt { color: var(--muted); }
+.scorecard-facts dd { margin: 0; color: var(--ink-soft); }
+table.scorecard-strata th { background: none; padding: var(--space-4) var(--space-8); }
+table.scorecard-strata td { padding: var(--space-4) var(--space-8); }
+table.scorecard-strata td:not(.l) { text-align: right; }
+@media (max-width: 760px) { .scorecard-detail-body { grid-template-columns: 1fr; } }
+
+/* This page names the color of the best value, so the value has it. */
+td.best { color: var(--accent-text); }
+figure > .caption { max-width: none; }
+figure .ci-bar { width: 80px; height: 10px; }
+@media (max-width: 640px) { dl.defs { grid-template-columns: 1fr; row-gap: 0; } dl.defs dd { margin-bottom: var(--space-8); }
+  td.engine { min-width: 10rem; } .scorecard-filter-label { flex-basis: 100%; } }
