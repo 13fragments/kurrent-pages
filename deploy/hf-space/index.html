@@ -3,153 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f4ef">
 <title>Kurrent Pages Leaderboard</title>
 <meta name="description" content="Results of the Kurrent Pages Benchmark v1.0: 53 held-out pages of German handwriting and print from 1565 to 1948.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/ibm-plex.css">
 <link rel="stylesheet" href="space.css">
-<style>
-/* Leaderboard tables and chips. The shared style is in space.css. */
-:root {
-  /* Tailwind green, blue, amber: 700 for text on light, 400 on dark. */
-  --green-text: oklch(0.527 0.154 150.069);
-  --blue-text: oklch(0.488 0.243 264.376);
-  --amber-text: oklch(0.555 0.163 48.998);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --green-text: oklch(0.792 0.209 151.711);
-    --blue-text: oklch(0.707 0.165 254.624);
-    --amber-text: oklch(0.828 0.189 84.429);
-  }
-}
-:root[data-theme="dark"] {
-  --green-text: oklch(0.792 0.209 151.711);
-  --blue-text: oklch(0.707 0.165 254.624);
-  --amber-text: oklch(0.828 0.189 84.429);
-}
-section > h2 { margin: 8px 0 4px; }
-section > .note { margin-bottom: 10px; }
-section > .frame + .note { margin-top: 12px; }
-th, td { text-align: right; white-space: nowrap; }
-td { font-family: var(--font-mono); }
-th.l, td.l { text-align: left; }
-td.engine { font: 600 14px/1.35 var(--font-sans); white-space: normal; min-width: 220px; max-width: 360px; }
-.category { display: block; margin-top: 2px; font-weight: 400; font-size: 13px; color: var(--body-text-color-subdued); }
-.chip { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 6px; font: 400 12px/1.5 var(--font-mono);
-  color: var(--chip-text, var(--body-text-color-subdued));
-  background: color-mix(in oklch, var(--chip-hue, var(--body-text-color-subdued)) 10%, transparent);
-  border: 1px solid color-mix(in oklch, var(--chip-hue, var(--body-text-color-subdued)) 30%, transparent); }
-.chip.green { --chip-hue: oklch(0.723 0.219 149.579); --chip-text: var(--green-text); }
-.chip.blue { --chip-hue: oklch(0.623 0.214 259.815); --chip-text: var(--blue-text); }
-.chip.amber { --chip-hue: oklch(0.769 0.188 70.08); --chip-text: var(--amber-text); }
-td.rank { color: var(--body-text-color-subdued); width: 2.5em; }
-.best { font-weight: 600; color: var(--green-text); }
-.indicative { color: var(--body-text-color-subdued); opacity: 0.75; }
-th small { display: block; font-weight: 400; color: var(--body-text-color-subdued); }
-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0 0 12px; max-width: 90ch; }
-dt { font-weight: 600; }
-dd { margin: 0; }
-.status { padding: 16px; color: var(--body-text-color-subdued); text-align: left; }
-/* Scorecard (scorecard.js): filters, sortable headings, 95 % interval bars, detail rows. */
-.scorecard-controls { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 10px; font-size: 14px; }
-.scorecard-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.scorecard-filter-label { color: var(--body-text-color-subdued); margin-right: 4px; }
-.scorecard-filter button { font: inherit; font-size: 13px; color: var(--button-secondary-text-color); background: var(--button-secondary-background-fill);
-  border: 1px solid var(--border-color-primary); border-radius: 8px; padding: 1px 10px; cursor: pointer; }
-.scorecard-filter button:hover { background: var(--row-hover-fill); }
-.scorecard-filter button[aria-pressed="true"] { color: var(--block-label-text-color); background: var(--block-label-background-fill);
-  border-color: color-mix(in oklch, var(--link-text-color) 40%, transparent); }
-th .scorecard-sort { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
-th .scorecard-sort:hover { color: var(--link-text-color); }
-.scorecard-arrow { display: inline-block; min-width: 1em; font-size: 9px; padding-left: 3px; color: var(--link-text-color); }
-.ci-cell { display: inline-flex; align-items: center; gap: 8px; }
-.ci-bar { flex: none; overflow: visible; }
-.ci-axis { stroke: var(--border-color-primary); stroke-width: 1; }
-.ci-range { fill: color-mix(in oklch, var(--link-text-color) 22%, transparent); stroke: var(--link-text-color); stroke-width: .6; }
-.ci-median { stroke: var(--body-text-color); stroke-width: 1.4; }
-.scorecard-expand { font: inherit; color: var(--body-text-color); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
-.scorecard-expand:hover { color: var(--link-text-color); }
-.scorecard-expand::before { content: "▸"; display: inline-block; width: 1em; color: var(--body-text-color-subdued); }
-.scorecard-expand[aria-expanded="true"]::before { content: "▾"; }
-.scorecard-mark { margin-left: .2em; color: var(--amber-text); }
-.scorecard-settings { display: block; padding-left: 1em; font-weight: 400; font-size: 12.5px; color: var(--body-text-color-subdued); }
-tr.group th { text-align: left; font: 600 14px/1.4 var(--font-sans); color: var(--body-text-color-subdued); background: var(--table-head-fill); }
-tr.scorecard-detail td, tr.scorecard-detail:hover td { background: var(--background-fill-secondary); text-align: left; white-space: normal; font-family: var(--font-sans); }
-.scorecard-detail-body { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(280px, 400px); gap: 12px 28px; padding: 4px 0 8px 1em; }
-.scorecard-facts { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 0; font-size: 14px; max-width: none; }
-.scorecard-facts dt { font-weight: 400; color: var(--body-text-color-subdued); }
-table.scorecard-strata { font-size: 13px; }
-table.scorecard-strata th, table.scorecard-strata td { padding: 2px 8px; }
-@media (max-width: 760px) { .scorecard-detail-body { grid-template-columns: 1fr; } }
-@media (max-width: 640px) {
-  td.engine { min-width: 160px; }
-  dl { grid-template-columns: 1fr; }
-  dd { margin-bottom: 8px; }
-}
-</style>
-<script>
-const theme = new URLSearchParams(location.search).get("__theme");
-if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
-</script>
+<link rel="stylesheet" href="leaderboard.css">
 </head>
-<body>
-<main>
-  <header class="space-header">
-    <div class="space-header-text">
-      <h1>Kurrent Pages Leaderboard</h1>
-      <p>Results of the Kurrent Pages Benchmark v1.0: 53 held-out pages of German handwriting and print from 1565
-        to 1948.</p>
-      <p class="space-meta">Each engine reads the page image and returns the page text. We score that text against
-        a private ground truth.</p>
+<body class="space-page">
+<main class="space scorecard-page">
+  <header class="masthead">
+    <div class="doc-header">
+      <a class="doc-mark" href="https://huggingface.co/13fragments" target="_blank" rel="noopener noreferrer" aria-label="13fragments on Hugging Face"><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h5v5h-5zM7 0h5v5h-5zM21 0h5v5h-5zM7 7h5v5h-5zM14 7h5v5h-5zM21 7h5v5h-5zM0 14h5v5h-5zM7 14h5v5h-5zM14 14h5v5h-5zM0 21h5v5h-5zM7 21h5v5h-5zM14 21h5v5h-5zM21 21h5v5h-5z"/></svg><span class="doc-name">13fragments</span></a>
+      <div><span class="label">Document</span><span>Leaderboard</span></div>
+      <div><span class="label">Benchmark</span><span>Kurrent Pages v1.0</span></div>
+      <div><span class="label">License</span><span>CC BY 4.0</span></div>
     </div>
-    <img class="space-header-scan" src="banner.jpg"
-         alt="Part of a page of notes in Kurrent on Humboldt's lectures, 1827">
   </header>
-  <div class="space-notice">The ground truth is not published, so no model can have it in its training data. The
+  <div class="title">
+    <p class="kicker">Benchmark results</p>
+    <h1>Kurrent Pages Leaderboard</h1>
+    <p class="dek">Results of the Kurrent Pages Benchmark v1.0: 53 held-out pages of German handwriting and print from 1565 to 1948. Each engine reads the page image and returns the page text. We score that text against a private ground truth.</p>
+    <nav class="links" aria-label="Related pages">
+      <a href="https://kurrentpages.org/" target="_blank" rel="noopener noreferrer">Website</a>
+      <a href="https://github.com/13fragments/kurrent-pages" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/13fragments/kurrent-pages/blob/main/SUBMITTING.md" target="_blank" rel="noopener noreferrer">How to submit</a>
+      <a href="https://huggingface.co/datasets/13fragments/kurrent-pages-v1" target="_blank" rel="noopener noreferrer">Page images</a>
+      <a href="https://doi.org/10.5281/zenodo.24015417" target="_blank" rel="noopener noreferrer">Citation</a>
+    </nav>
+  </div>
+  <img class="space-scan" src="banner.jpg" alt="Part of a page of notes in Kurrent on Humboldt's lectures, 1827">
+  <p class="claim status">The ground truth is not published, so no model can have it in its training data. The
     pages come from 20 volumes in 10 strata. With about 1,700 lines, the set is as large as the READ 2016 test set,
-    which publishes its transcriptions and comes from one series of minutes.</div>
-  <nav class="space-links">
-    <a href="https://kurrentpages.org/" target="_blank" rel="noopener noreferrer">Website</a> |
-    <a href="https://github.com/13fragments/kurrent-pages" target="_blank" rel="noopener noreferrer">GitHub</a> |
-    <a href="https://github.com/13fragments/kurrent-pages/blob/main/SUBMITTING.md" target="_blank" rel="noopener noreferrer">How to submit</a> |
-    <a href="https://huggingface.co/datasets/13fragments/kurrent-pages-v1" target="_blank" rel="noopener noreferrer">Page images</a> |
-    <a href="https://doi.org/10.5281/zenodo.24015417" target="_blank" rel="noopener noreferrer">Citation</a>
-  </nav>
+    which publishes its transcriptions and comes from one series of minutes.</p>
 
-  <section>
-    <h2>Overall</h2>
-    <p class="note" id="meta">Lower CER is better. The best value in each column is green.</p>
-    <div class="scorecard-controls" id="overall-controls"></div>
-    <div class="frame"><table id="overall"><tbody><tr><td class="status">Loading the results.</td></tr></tbody></table></div>
+  <section class="section">
+    <h2><span class="num">1.0</span> &nbsp;Overall</h2>
+    <figure>
+      <p class="caption" id="meta">Lower CER is better. The best value in each column is green.</p>
+      <div class="scorecard-controls" id="overall-controls"></div>
+      <div class="table-scroll"><table id="overall"><tbody><tr><td class="status">Loading the results.</td></tr></tbody></table></div>
+    </figure>
   </section>
 
-  <section>
-    <h2>By stratum</h2>
-    <p class="note">Median CER for each stratum. Page counts are in brackets. Strata with three pages or fewer are in gray. Treat them as indicative. The best value in each column is green.</p>
-    <div class="frame"><table id="strata"><tbody><tr><td class="status">Loading the results.</td></tr></tbody></table></div>
+  <section class="section">
+    <h2><span class="num">2.0</span> &nbsp;By stratum</h2>
+    <figure>
+      <p class="caption">Median CER for each stratum. Page counts are in brackets. Strata with three pages or fewer are in gray. Treat them as indicative. The best value in each column is green.</p>
+      <div class="table-scroll"><table id="strata"><tbody><tr><td class="status">Loading the results.</td></tr></tbody></table></div>
+    </figure>
   </section>
 
-  <section id="frontier-section" hidden>
-    <h2>Frontier reference</h2>
-    <p class="note" id="frontier-note"></p>
-    <div class="frame"><table id="frontier"></table></div>
-    <p class="note">Median CER for each stratum.</p>
-    <div class="frame"><table id="frontier-strata"></table></div>
+  <section class="section" id="frontier-section" hidden>
+    <h2><span class="num">3.0</span> &nbsp;Frontier reference</h2>
+    <figure>
+      <p class="caption" id="frontier-note"></p>
+      <div class="table-scroll"><table id="frontier"></table></div>
+      <p class="caption">Median CER for each stratum.</p>
+      <div class="table-scroll"><table id="frontier-strata"></table></div>
+    </figure>
   </section>
 
-  <section id="self-reported-section" hidden>
-    <h2>Self-reported (benchmark maintainer)</h2>
-    <p class="note" id="self-reported-note"></p>
-    <div class="frame"><table id="self-reported"></table></div>
-    <p class="note">Median CER for each stratum.</p>
-    <div class="frame"><table id="self-reported-strata"></table></div>
+  <section class="section" id="self-reported-section" hidden>
+    <h2><span class="num">4.0</span> &nbsp;Self-reported (benchmark maintainer)</h2>
+    <figure>
+      <p class="caption" id="self-reported-note"></p>
+      <div class="table-scroll"><table id="self-reported"></table></div>
+      <p class="caption">Median CER for each stratum.</p>
+      <div class="table-scroll"><table id="self-reported-strata"></table></div>
+    </figure>
   </section>
 
-  <section class="space-panel">
-    <span class="space-label">Metrics</span>
-    <dl>
+  <section class="section">
+    <h2><span class="num">5.0</span> &nbsp;Metrics</h2>
+    <dl class="defs">
       <dt>CER</dt><dd>Normalized character error rate, the median over the 53 pages. Lower is better. The rank order uses this number.</dd>
       <dt>95% interval</dt><dd>The bar after each CER. It spans the range of the median over 10,000 resamples of the 20 source volumes, on a scale from 0 to 1. Where two bars overlap, the order of the two engines is not settled.</dd>
       <dt>CER micro</dt><dd>All character errors divided by all reference characters. Long pages count more, and one runaway output can lift it above 1.</dd>
@@ -161,15 +91,20 @@ if (theme === "dark" || theme === "light") document.documentElement.dataset.them
       <dt>Loop cuts</dt><dd>Pages where the output stopped at the token limit inside a repetition loop. The loop is cut before scoring.</dd>
       <dt>Fabrication flags</dt><dd>Pages where long insertions are more than 10% of the text. A script sets this flag. Nobody has reviewed the flagged pages.</dd>
       <dt>Kind and size</dt><dd>What the engine was built for, and the parameter count of its pinned revision. Closed services have no count.</dd>
-    </dl>
+        </dl>
     <p class="note">We publish aggregates only. Page scores, engine outputs, and the ground truth stay private. The benchmark protocol on GitHub has the full definitions.</p>
   </section>
 
-  <footer>
+  <div class="credits note">
     <p>13fragments maintains the Kurrent Pages Benchmark. The leaderboard data uses the CC BY 4.0 licence.
-      <a href="https://github.com/13fragments/kurrent-pages/blob/main/leaderboard/leaderboard.json">Download the source data</a>.</p>
+      <a href="https://github.com/13fragments/kurrent-pages/blob/main/leaderboard/leaderboard.json" target="_blank" rel="noopener noreferrer">Download the source data</a>.</p>
     <p>Header image: notes on Humboldt's lectures, 1827, Staatsbibliothek zu Berlin – Preußischer Kulturbesitz,
       Public Domain Mark 1.0. It is practice page P05 of the benchmark, not a held-out page.</p>
+  </div>
+  <footer>
+    <span><a href="https://13fragments.com/" target="_blank" rel="noopener noreferrer">13fragments</a> &middot; Leaderboard &middot; <a href="https://13fragments.com/legal/" target="_blank" rel="noopener noreferrer">Legal notice</a></span>
+    <span>&copy; 2026</span>
+    <span>Kurrent Pages v1.0</span>
   </footer>
 </main>
 <script src="scorecard.js"></script>
