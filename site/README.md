@@ -1,6 +1,8 @@
 # kurrentpages.org
 
-Static website for the benchmark: an overview page and the leaderboard. A
+Static website for the benchmark: an overview page, the leaderboard, and the
+privacy notice. Update the notice and its date in `public/privacy/index.html`
+when you change what the site stores or which companies receive data. A
 Cloudflare Worker serves `public/` on `kurrentpages.org` and redirects
 `www.kurrentpages.org`, `kurrentpages.com`, and `www.kurrentpages.com` there
 with a 301.
